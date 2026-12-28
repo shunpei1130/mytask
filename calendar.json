@@ -153,19 +153,22 @@
       "day": "2026-12-29",
       "account": "dachill_club",
       "time": "11:00",
-      "title": "走れメロス 第2話"
+      "title": "走れメロス 第2話",
+      "verifiedStage": "filed"
     },
     {
       "day": "2026-12-29",
       "account": "dachill_club",
       "time": "19:00",
-      "title": "走れメロス 第3話"
+      "title": "走れメロス 第3話",
+      "verifiedStage": "filed"
     },
     {
       "day": "2026-12-30",
       "account": "dachill_club",
       "time": "11:00",
-      "title": "走れメロス 第4話"
+      "title": "走れメロス 第4話",
+      "verifiedStage": "filed"
     }
   ]
 }
