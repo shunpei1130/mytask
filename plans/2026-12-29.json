@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T15:59:57+09:00",
+  "updatedAt": "2026-12-28T16:00:50+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -14,15 +14,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "入場券・スマホ・引換証を使う順に並べる",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1jpXL1tvHA15pr01ozX5irhbbySMiOKjd",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "推し活の困った、モビーが直す",
@@ -68,15 +69,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "初出勤の朝に曲を聴いて家を出られたと書く",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "今日のモビー",
@@ -89,15 +91,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "相手側へ傘を傾けた二人の濡れた肩を見せる",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "これ、何モビー？",
@@ -128,15 +131,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "客席を見上げた推しと最後のお辞儀で目が合う",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "恋のタイプ診断",
@@ -165,15 +169,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "次の停車駅と路線図を見比べ駅員に確認する",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1rVMWfjfDdaYjAqv0RvLZPeDa_G0qPIBW",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "モビーの推し活アプリ工場",
@@ -219,15 +224,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sending",
-      "updatedAt": "2026-12-28T15:59:57+09:00",
+      "stage": "sent",
+      "updatedAt": "2026-12-28T16:00:50+09:00",
       "answer": "対象の確認・専用セット購入・記入後の返送を示す",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T15:56:55+09:00",
       "checkedAt": "2026-12-28T15:57:01+09:00",
       "readyAt": "2026-12-28T15:58:54+09:00",
       "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
-      "sendingAt": "2026-12-28T15:59:57+09:00"
+      "sendingAt": "2026-12-28T15:59:57+09:00",
+      "sentAt": "2026-12-28T16:00:50+09:00"
     },
     {
       "series": "今日のモビー",
