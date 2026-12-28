@@ -67,7 +67,7 @@ export function health(data,now=Date.now()){
   const records=[]
   if(day!==jst(now)||day<'2026-12-28')return records
   if(data.runFailed) return [['実行記録を取得できません','通信状況を確認して再読み込みしてください。']]
-  if(day>='2026-12-29' && +new Date(now)>=time(day,'08:30') && run?.morning?.state!=='sent')
+  if(day>='2026-12-29' && +new Date(now)>=time(day,'09:30') && run?.morning?.state!=='sent')
     records.push(['朝のメールは送信を未確認','送信履歴を照合するまで再送しません。'])
   const aft=run?.afternoon
   if(+new Date(now)>=time(day,'15:30')) {

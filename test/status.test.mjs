@@ -46,10 +46,10 @@ test('A preflight does not count as a scheduled run, and old pages do not create
   assert.match(health(data,ts(day,'18:31'))[0][0],/2時間/)
   data.run.afternoon.finishedAt=ts(day,'17:50')
   assert.deepEqual(health(data,ts(day,'18:31')),[])
-  assert.deepEqual(health({...data,day:tomorrow},ts(tomorrow,'08:29')),[])
-  assert.match(health({...data,day:tomorrow},ts(tomorrow,'08:30'))[0][0],/メール/)
+  assert.deepEqual(health({...data,day:tomorrow},ts(tomorrow,'09:29')),[])
+  assert.match(health({...data,day:tomorrow},ts(tomorrow,'09:30'))[0][0],/メール/)
   data.run.morning={state:'sent'}
-  assert.deepEqual(health({...data,day:tomorrow},ts(tomorrow,'08:30')),[])
+  assert.deepEqual(health({...data,day:tomorrow},ts(tomorrow,'09:30')),[])
 })
 
 test('Distinguish an unknown send result from a pending response or missing move',()=>{
