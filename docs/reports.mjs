@@ -1,7 +1,7 @@
 import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from './core.mjs'
 import { SOURCES, observations, lookup, rate, compare, postURL } from './metrics.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
-import { health, freshness, planRows } from './status.mjs'
+import { health, freshness, planRows, pcNotice } from './status.mjs'
 import { read } from './client.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -132,6 +132,10 @@ export function alerts(data) {
   for(const it of data.openIssues||[])add(it)
   for(const p of [data.todayPlan,data.plan])for(const row of p?.slots||[])if(row.pause)add({...row.pause,target:fmtDate(p.day)+' '+data.names[row.account]+' '+row.time})
   for(const [label,targets] of grouped) area.append(alertBox('要対応　'+[...targets].join('・'),label))
+  if(data.day===jst() && Date.now()>=Date.parse(data.day+'T09:00:00+09:00')){
+    const pc=pcNotice(data.day,data.calendar,data.planFailed?undefined:data.plan)
+    if(pc)area.append(alertBox(pc.verify?'ダチルの進捗を確認中':pc.reason,pc.verify?pc.reason:pc.next))
+  }
   if (data.alertFailed)area.append(alertBox('対応待ちの情報を取得できませんでした','再読み込みで確認してください。'))
   for(const [title,detail] of health(data))area.append(alertBox(title,detail))
   const {morning,afternoon,updatedAt,summary}=data.run || {}

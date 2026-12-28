@@ -1,6 +1,7 @@
 // Daily operations are invoked by the existing jobs. No scheduler or credentials here.
 import { FIRST_DAY, HOME, STAGES, driveLink, expected, filled, isDay, isExempt, jst, offset, publicText, slotId, workId } from '../docs/core.mjs'
 import { instant, observations, validatePost } from '../docs/metrics.mjs'
+import { pcNotice } from '../docs/status.mjs'
 
 function check(test,reason) { if(!test)throw Error(reason) }
 function plain(s,n=250) {
@@ -243,14 +244,16 @@ export function appendBatch(day,previous,rows,calendar,now=new Date().toISOStrin
   doc.batch={...doc.batch,finishedAt:now,added:resumed+appended,excluded:issues.length}
   return {doc,appended,issues}
 }
-export function morning(day,cal,review,attention=[],status='unknown') {
+export function morning(day,cal,review,attention=[],status='unknown',nextPlan) {
   check(isDay(day),'対象日を確認')
   const total=expected(validateCalendar(cal),day).length
   const list=review?.day===day?review.entries.filter(r=>!isExempt(cal,day,r)):[]
   const owners=attention.filter(r=>r.owner===true&&!r.resolvedAt)
   const link=HOME+'?date='+day
   const subject='【mytask】'+day
+  const pc=pcNotice(day,cal,nextPlan)
   const body=[link,'',...new Set(owners.map(o=>'要対応　'+o.target+'　'+o.reason+'　'+o.next)),
+    ...(pc?[pc.reason+(pc.next?' '+pc.next:'')]:[]),
     review?.day===day?'レビュー '+list.length+' / '+total+'本　入力済み '+list.filter(filled).length+'本':'当日のレビューは取得できませんでした。',
     '作品名から開き、本人ログイン後に1〜5点かメモを入力できます。採点は任意です。','15時に直近7日間の変更を反映します。'].join('\n')
   return {subject,link,body,maySend:status==='verified_absent'}

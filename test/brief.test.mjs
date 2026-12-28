@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {brief,wanted} from '../ops/brief.mjs'
 import {slotId} from '../docs/core.mjs'
+import {pcNotice} from '../docs/status.mjs'
+import {morning} from '../ops/daily.mjs'
 const day='2026-12-29',before='2026-12-28'
 const slots=Array.from({length:16},(_,i)=>({account:i<2?'dachill_club':'team_'+Math.floor(i/2),slot:i%2?'02':'01',time:i%2?'19:00':'11:00',series:['枠']}))
 const calendar={slots,exempt:[[day,0],[day,1],['2026-12-30',0]].map(([day,i])=>({day,...slots[i]}))}
@@ -14,6 +16,46 @@ const make=(extra={},bad=[])=>async name=>{
     'attention.json':{items:[owner,{...owner,resolvedAt:day},{...owner,owner:false}]},
     ['reviews/'+day+'.json']:{day,entries:[review]},...extra})[name]??null
 }
+
+test('朝は翌日分だけを案内。先行3本は除外し、レビュー対象と混同しない',async()=>{
+  const lead=await brief('morning',before,make())
+  assert.equal(lead.windows,null)
+  const first=await brief('morning',day,make())
+  assert.equal(first.expected,14)
+  assert.deepEqual(first.windows.times,['19:00'])
+  assert.equal(first.windows.phrase,'ダチルPC 2026-12-30')
+  const full=await brief('morning','2026-12-30',make())
+  assert.equal(full.expected,15)
+  assert.deepEqual(full.windows.times,['11:00','19:00'])
+  assert.equal(full.windows.phrase,'ダチルPC 2026-12-31')
+  const yearEnd=pcNotice('2026-12-31',calendar,null)
+  assert.equal(yearEnd.phrase,'ダチルPC 2027-01-01')
+  const email=morning(day,calendar,null,[],'verified_absent',null)
+  assert.ok(email.body.startsWith(email.link+'\n'))
+  assert.ok(email.body.includes(first.windows.next))
+  assert.ok(!email.body.includes('11:00'))
+})
+
+test('PCで既に着手・保留・照合した枠の再開を二重で促さない',async()=>{
+  const path='plans/2026-12-30.json'
+  const plan=(...rows)=>({day:'2026-12-30',slots:rows.map(r=>({...slots[1],environment:'windows',stage:'planned',...r}))})
+  const run=async p=>(await brief('morning',day,make({[path]:p}))).windows
+  assert.deepEqual((await run(plan({}))).times,['19:00'])
+  for(const stage of ['creating','created','checked','ready','sending','sent','confirmed','filed','published'])
+    assert.equal(await run(plan({stage})),null)
+  for(const prop of [{claim:'seen'},{version:'original'},{pause:owner}])assert.equal(await run(plan(prop)),null)
+  const mixed=pcNotice('2026-12-30',calendar,{day:'2026-12-31',slots:[
+    {...slots[0],environment:'windows',stage:'filed'},{...slots[1],environment:'windows',stage:'pending'}]})
+  assert.deepEqual(mixed.times,['19:00'])
+  for(const item of [await run(plan({},{})),await run(plan({environment:'cloud'})),await run(plan()),
+    (await brief('morning',day,make({},[path]))).windows]){
+    assert.equal(item.verify,true)
+    assert.equal(item.phrase,undefined)
+  }
+  const pause=await brief('morning',day,make({[path]:plan({pause:owner})}))
+  assert.equal(pause.owners.length,1)
+  assert.ok(pause.owners[0].target.includes('2026-12-30 dachill_club/19:00'))
+})
 
 test('朝は本人要対応だけを統合し、登録数、未登録、前日未入力を分離。送信済みは照合のみ',async()=>{
   const data=await brief('morning',day,make({

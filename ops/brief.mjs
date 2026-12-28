@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join,resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { FIRST_DAY, HOME, allowedPath, expected, filled, isDay, offset, slotId, workId } from '../docs/core.mjs'
-import { validate } from '../docs/status.mjs'
+import { validate,pcNotice } from '../docs/status.mjs'
 import { compareReviews,validateCalendar } from './daily.mjs'
 
 const path=(kind,d)=>kind+'/'+d+'.json'
@@ -22,6 +22,7 @@ export function wanted(mode,day){
   if(mode==='morning'){
     set.add('tasks.json')
     add('plans',day)
+    add('plans',offset(day,1))
     add('reviews',day)
     add('reviews',offset(day,-1))
     add('runs',offset(day,-1))
@@ -48,11 +49,11 @@ export async function brief(mode,day,load,at15={}) {
   const get=(kind,d=day)=>docs[path(kind,d)]
   const run=get('runs'),out={day,unread}
   if(mode==='morning'){
-    const prev=offset(day,-1),plan=get('plans')
+    const prev=offset(day,-1),plan=get('plans'),next=get('plans',offset(day,1))
     const today=safeRows(day,cal,get('reviews')),yday=safeRows(prev,cal,get('reviews',prev))
     const tasks=docs['tasks.json']?.items
     if(!Array.isArray(tasks)&&!unread.includes('tasks.json'))unread.push('tasks.json')
-    const pauses=Array.isArray(plan?.slots)?plan.slots.filter(s=>s.pause).map(s=>({...s.pause,target:slotId(s)})):[]
+    const pauses=[plan,next].flatMap(p=>Array.isArray(p?.slots)?p.slots.filter(s=>s?.pause).map(s=>({...s.pause,target:(p===plan?'':p.day+' ')+slotId(s)})):[])
     const unique=new Map()
     for(const a of [...(Array.isArray(att)?att:[]),...pauses]){
       if(a?.owner!==true||a.resolvedAt)continue
@@ -65,7 +66,7 @@ export async function brief(mode,day,load,at15={}) {
     const wantedToday=expected(cal,day)
     const absent=wantedToday.filter(s=>!today.entries.some(r=>slotId(s)===slotId(r))).map(slotId)
     const state=run?.morning?.state
-    return {...out,link:HOME+'?date='+day,expected:wantedToday.length,
+    return {...out,link:HOME+'?date='+day,expected:wantedToday.length,windows:pcNotice(day,cal,next),
       registered:get('reviews')===undefined?null:today.entries.length,invalid:today.invalid,
       missing:absent,filled:get('reviews')===undefined?null:today.entries.filter(filled).length,
       previousUnfilled:!get('reviews',prev)?null:yday.entries.filter(r=>!filled(r)).length,

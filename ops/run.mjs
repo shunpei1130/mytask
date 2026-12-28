@@ -43,7 +43,7 @@ const commands={
   transition:x=>advance(x.plan,x.calendar,x.event),
   batch:x=>appendBatch(x.day,x.metrics,x.posts,x.calendar),
   register:x=>register(x.day,x.calendar,x.reviews?.[x.day],x.verified),
-  morning:x=>morning(x.day,x.calendar,x.reviews?.[x.day],x.attention,x.delivery)
+  morning:x=>morning(x.day,x.calendar,x.reviews?.[x.day],x.attention,x.delivery,x.plan)
 }
 const [cmd='scan',dir,day=jst()]=process.argv.slice(2)
 if(!Object.hasOwn(commands,cmd))throw Error('動作を指定してください')

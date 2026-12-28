@@ -51,6 +51,29 @@ export function planRows(calendar,day,plan) {
     return {...s,...item,advance:true,stage:item?.stage==='published'?'published':'filed',title:advance.title}
   }).filter(Boolean)
 }
+// The reminder is independent of today's reviews and never authorizes a booking.
+export function pcNotice(day,calendar,plan) {
+  if(day<'2026-12-29')return null
+  const target=offset(day,1)
+  const windows=calendar.slots.filter(s=>s.account==='dachill_club'&&!isExempt(calendar,target,s))
+  if(!windows.length)return null
+  const unknown={day:target,verify:true,reason:'ダチルの翌日枠を照合できません。予約や制作の重複を防ぐため、先に進捗を確認します。'}
+  if(plan!==null && (plan?.day!==target || !Array.isArray(plan.slots)))return unknown
+  const clocks=[]
+  for(const s of windows){
+    const matches=plan?.slots.filter(r=>r && slotId(r)===slotId(s))||[]
+    const row=matches[0]
+    if(plan && (matches.length!==1 || row.slot!==s.slot || !Object.hasOwn(STAGES,row.stage)
+      || row.advance || row.environment!=='windows'))return unknown
+    if(row && (!['pending','planned'].includes(row.stage) || row.pause || row.claim || row.version))continue
+    clocks.push(s.time)
+  }
+  if(!clocks.length)return null
+  const phrase='ダチルPC '+target
+  return {day:target,times:clocks.sort(),verify:false,phrase,
+    reason:'ダチル '+target+' '+clocks.join('・')+' の制作はWindowsで行います。',
+    next:'今日15時以降、WindowsのCodexでTikTokのプロジェクトを開き「'+phrase+'」と送ってください。'}
+}
 export function freshness(row,day,now=Date.now()) {
   if(!row || row.pause || ['filed','published'].includes(row.stage))return null
   const age=(+new Date(now)-Date.parse(row.updatedAt))/MIN
