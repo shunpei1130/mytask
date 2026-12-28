@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T16:21:47+09:00",
+  "updatedAt": "2026-12-28T16:22:06+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -39,18 +39,13 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "ready",
-      "updatedAt": "2026-12-28T16:16:57+09:00",
+      "updatedAt": "2026-12-28T16:22:06+09:00",
       "answer": "昼夜ラベルで2公演を分ける開発案",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T16:09:43+09:00",
       "checkedAt": "2026-12-28T16:10:09+09:00",
       "readyAt": "2026-12-28T16:10:43+09:00",
-      "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
-      "pause": {
-        "reason": "連絡先が一時的に送信受付を停止中",
-        "next": "受付再開後に未依頼と空きを再照合",
-        "owner": false
-      }
+      "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -211,18 +206,13 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "ready",
-      "updatedAt": "2026-12-28T16:16:57+09:00",
+      "updatedAt": "2026-12-28T16:22:06+09:00",
       "answer": "表裏を1組でめくる開発案",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T16:12:54+09:00",
       "checkedAt": "2026-12-28T16:12:59+09:00",
       "readyAt": "2026-12-28T16:13:26+09:00",
-      "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
-      "pause": {
-        "reason": "連絡先が一時的に送信受付を停止中",
-        "next": "受付再開後に未依頼と空きを再照合",
-        "owner": false
-      }
+      "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
