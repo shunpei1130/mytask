@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "updatedAt": "2026-12-28T16:14:39+09:00",
+  "updatedAt": "2026-12-28T16:17:01+09:00",
   "preflight": {
     "checkedAt": "2026-12-28T13:31:22+09:00",
     "status": "未確認あり",
@@ -424,7 +424,7 @@
   "afternoon": {
     "startedAt": "2026-12-28T15:00:21+09:00",
     "target": "2026-12-29",
-    "updatedAt": "2026-12-28T16:14:39+09:00",
+    "updatedAt": "2026-12-28T16:17:01+09:00",
     "metricsRequest": {
       "state": "sent",
       "startedAt": "2026-12-28T15:03:26+09:00",
@@ -448,10 +448,10 @@
     "confirmed": 11,
     "filed": 11,
     "published": 0,
-    "paused": 0,
-    "next": "確定報告待ち1本は再依頼禁止。送信可能になり次第、未依頼の10:30と18:30のみ直前照合。",
+    "paused": 3,
+    "next": "送信再開を確認後、未依頼2本のみ照合。20時は再送しない。",
     "verification": {
-      "checkedAt": "2026-12-28T16:14:39+09:00",
+      "checkedAt": "2026-12-28T16:17:01+09:00",
       "reviewFeedbackMatched": 48,
       "metricsPreserved": 18,
       "metricsAdded": 23,
