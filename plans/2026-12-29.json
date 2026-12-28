@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T16:16:57+09:00",
+  "updatedAt": "2026-12-28T16:21:25+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -276,8 +276,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sent",
-      "updatedAt": "2026-12-28T16:16:57+09:00",
+      "stage": "confirmed",
+      "updatedAt": "2026-12-28T16:21:25+09:00",
       "answer": "別れ道で二人ともほどけていないと分かる",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T16:01:13+09:00",
@@ -286,11 +286,7 @@
       "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
       "sendingAt": "2026-12-28T16:02:58+09:00",
       "sentAt": "2026-12-28T16:03:29+09:00",
-      "pause": {
-        "reason": "依頼済み。予約結果の照合待ち",
-        "next": "再依頼せず結果と設定を確認",
-        "owner": false
-      }
+      "confirmedAt": "2026-12-28T16:21:25+09:00"
     },
     {
       "series": "モビー図鑑",
