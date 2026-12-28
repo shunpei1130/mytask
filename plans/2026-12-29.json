@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T15:13:10+09:00",
+  "updatedAt": "2026-12-28T15:17:45+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -90,8 +90,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-28T15:13:10+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-28T15:17:45+09:00",
       "answer": "誘いたくなる一言を4タイプで比べる"
     },
     {
@@ -120,8 +120,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-28T15:13:10+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-28T15:17:45+09:00",
       "answer": "準備の有無と話し方から四つの理由を示す"
     },
     {
@@ -211,8 +211,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-28T15:13:10+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-28T15:17:45+09:00",
       "answer": "残る理由を友達の口ぐせで比較する"
     },
     {
@@ -241,8 +241,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-28T15:13:10+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-28T15:17:45+09:00",
       "answer": "4タイプの別れ際の一言と理由を4位から示す"
     }
   ]
