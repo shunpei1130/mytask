@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "updatedAt": "2026-12-28T15:29:26+09:00",
+  "updatedAt": "2026-12-28T15:30:15+09:00",
   "preflight": {
     "checkedAt": "2026-12-28T13:31:22+09:00",
     "status": "未確認あり",
@@ -424,7 +424,7 @@
   "afternoon": {
     "startedAt": "2026-12-28T15:00:21+09:00",
     "target": "2026-12-29",
-    "updatedAt": "2026-12-28T15:29:26+09:00",
+    "updatedAt": "2026-12-28T15:30:15+09:00",
     "metricsRequest": {
       "state": "sent",
       "startedAt": "2026-12-28T15:03:26+09:00",
@@ -460,7 +460,15 @@
       "advanceFiled": 2,
       "videoVoiceTracks": 10,
       "reauthRequired": 0
-    }
+    },
+    "unentered": 0,
+    "unconfirmed": 0,
+    "metricsCompared": 0,
+    "metricsUnlinked": 5,
+    "scripted": 14,
+    "voice": 10,
+    "sampled": 10,
+    "workFoldersVerified": 14
   },
   "summary": "12/28 評価16件取込、午後実績23件追加。12/29 先行2本、写真4本は依頼済み・結果待ち、動画10本は音源確認待ち。"
 }
