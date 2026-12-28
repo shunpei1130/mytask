@@ -1,6 +1,7 @@
 import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from './core.mjs'
 import { observations, lookup, rate, compare, postURL } from './metrics.mjs'
-import { $, el, icon, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
+import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
+import { health, freshness, planRows } from './status.mjs'
 import { read } from './client.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -9,8 +10,10 @@ const paragraph = (label,s)=>el('p','idea',el('b','',label),s)
 const num = (label,value)=>el('div','',el('small','',label),el('strong','',value))
 function stats(groups,row) {
   const cmp=compare(groups,row)
-  const metric=row.goal || 'コメント'
-  const notes=el('div','metricnums',num('再生数',number(row.views)),num(metric+'数',number(metric==='保存'?row.saves:row.comments)),num(metric+'率',percent(rate(row,metric))))
+  const metric=row.goal
+  const notes=el('div','metricnums',num('再生数',number(row.views)),...(
+    metric?[num(metric+'数',number(metric==='保存'?row.saves:row.comments)),num(metric+'率',percent(rate(row,metric)))]:
+    [num('コメント',number(row.comments)),num('保存',number(row.saves))]))
   const summary=meta('公開 '+when(row.publishedAt)+'　計測 '+when(row.measuredAt)+'（'+number(cmp.hours)+'時間後）')
   const comparison=cmp.viewsN || cmp.rateN
     ? '同条件の中央値　再生 '+number(cmp.viewsMedian)+'（'+cmp.viewsN+'本） ・ '+metric+'率 '+percent(cmp.rateMedian)+'（'+cmp.rateN+'本）'+(cmp.provisional?'　暫定':'')
@@ -27,14 +30,14 @@ export async function metrics(data,active) {
   const dates=Array.from({length:7},(_,i)=>offset(latest,-i)).filter(d=>d>='2026-12-26' && d<=jst())
   const res=await Promise.allSettled(dates.map(d=>read('metrics/'+d+'.json')))
   if(!active())return
-  const docs=res.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value)
+  const docs=res.filter((r,i)=>r.status==='fulfilled'&&r.value?.day===dates[i]&&Array.isArray(r.value.posts)).map(r=>r.value)
   const {groups,issues}=observations(docs)
-  const missed=res.some(r=>r.status==='rejected')
+  const missed=res.some((r,i)=>r.status==='rejected' || r.value && (r.value.day!==dates[i] || !Array.isArray(r.value.posts)))
   const visible=expected(calendar,day).map(s=>entries.find(e=>slotId(e)===slotId(s))).filter(Boolean)
   const matched=visible.filter(e=>lookup(groups,e,day)).length
   const head=intro('実績と改善','評価した作品に公開後の実績を照合。比較対象が5本未満の指標は暫定です。',meter(matched,visible.length,'実績を照合'))
   panel.replaceChildren(head)
-  if (data.feedbackFailed || missed || issues || data.reviewFailed) panel.append(alertBox('一部を照合できませんでした','読み取れない箇所や投稿IDが一致しないものは、集計に含めていません。'))
+  if (data.feedbackFailed || missed || issues || data.reviewFailed || data.reviewIssues) panel.append(alertBox('一部を照合できませんでした','読み取れない箇所や投稿IDが一致しないものは、集計に含めていません。'))
   const report=docs.find(x=>x.day===day)
   if(report?.note)panel.append(el('p','fine',report.note))
   const grid=el('div','cards')
@@ -64,17 +67,30 @@ export async function metrics(data,active) {
   }
 }
 export function plan(data) {
-  const {day,calendar,names,plan}=data
-  const t=offset(day,1)
+  renderPlan(data)
+}
+function renderPlan(data) {
+  const {day,calendar,names}=data
+  const nextDay=offset(day,1)
+  const t=data.showPlan || (data.todayPlan && !data.plan && day>=jst()?day:nextDay)
+  const plan=t===day?data.todayPlan:data.plan
+  const failed=t===day?data.todayPlanFailed:data.planFailed
   const panel=$('panel')
-  const records=plan?.slots || []
+  const records=planRows(calendar,t,plan)
   const confirmed=records.filter(r=>['confirmed','filed','published'].includes(r.stage)).length
   const remaining=expected(calendar,t).length
   const count=calendar.slots.length
-  panel.replaceChildren(intro(fmtDate(t)+'の制作と予約','全'+count+'枠のうち、通常制作は'+remaining+'本。予約の確認と公開の確認を分けて表示します。',meter(confirmed,count,'予約ID確認')))
-  if (data.planFailed) panel.append(alertBox('制作状況を取得できません','空き枠の判定はしていません。'))
-  else if (!plan)panel.append(meta('対象日の記録は未登録です。時刻は通常の投稿枠を表示しています。'))
-  else {
+  const switcher=el('div','filters')
+  for(const d of [day,nextDay]){
+    const b=button((d===day?'当日':'翌日')+'　'+fmtDate(d),'',()=>{data.showPlan=d;renderPlan(data)})
+    b.setAttribute('aria-pressed',String(t===d))
+    switcher.append(b)
+  }
+  const advance=count-remaining
+  panel.replaceChildren(intro(fmtDate(t)+'の制作と予約','全'+count+'枠。'+(advance?'通常制作 '+remaining+'本、先行予約済み '+advance+'本。':'')+'予約と公開は別に確認します。',meter(confirmed,count,'予約ID確認')),switcher)
+  if (failed) panel.append(alertBox('制作状況を一部取得できません','空き枠の判定はしていません。'))
+  else if (!plan)panel.append(meta((advance?'先行分以外の':'対象日の')+'制作記録は未登録です。時刻は通常の投稿枠を表示しています。'))
+  if(plan){
     const summary=el('div','tags',tag('更新 '+when(plan.updatedAt)))
     for(const [key,label] of [['created','制作済み'],['checked','検品済み'],['sent','依頼済み'],['filed','04移動'],['published','公開確認']]) {
       const stages=Object.keys(STAGES)
@@ -93,6 +109,8 @@ export function plan(data) {
     if(row?.opening)card.append(paragraph('冒頭と本編の答え',row.opening))
     if(row?.experiment)card.append(paragraph('今回の改善',row.experiment))
     if(row?.pause)card.append(alertBox((row.pause.owner?'要対応 ・ ':'保留 ・ ')+row.pause.reason,row.pause.next))
+    const late=freshness(row,t)
+    if(late)card.append(alertBox('確認中',late))
     if(row?.updatedAt)card.append(meta('最終確認 '+when(row.updatedAt)))
     grid.append(card)
   }
@@ -109,8 +127,9 @@ export function alerts(data) {
     grouped.get(key).add(issue.target||'運用')
   }
   for(const it of data.openIssues||[])add(it)
-  for(const row of data.plan?.slots||[])if(row.pause)add({...row.pause,target:data.names[row.account]+' '+row.time})
+  for(const p of [data.todayPlan,data.plan])for(const row of p?.slots||[])if(row.pause)add({...row.pause,target:fmtDate(p.day)+' '+data.names[row.account]+' '+row.time})
   for(const [label,targets] of grouped) area.append(alertBox('要対応　'+[...targets].join('・'),label))
   if (data.alertFailed)area.append(alertBox('対応待ちの情報を取得できませんでした','再読み込みで確認してください。'))
-  if (data.run?.summary)area.append(el('p','fine',when(data.run.updatedAt)+'　'+data.run.summary))
+  for(const [title,detail] of health(data))area.append(alertBox(title,detail))
+  if (typeof data.run?.summary==='string')area.append(el('p','fine',when(data.run.updatedAt)+'　'+data.run.summary))
 }

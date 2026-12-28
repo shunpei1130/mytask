@@ -136,7 +136,7 @@ export function startPlan(input,now=new Date().toISOString()) {
       input:inputs[key],stage:'pending',updatedAt:now}
     if(advance) {
       row.advance=true;row.title=advance.title
-      if(input.verifiedAdvance?.includes(key))row.stage='filed'
+      if(advance.verifiedStage==='filed'||input.verifiedAdvance?.includes(key))row.stage='filed'
       else row.pause={owner:false,reason:'先行予約を再照合中',next:'照合のみ。作り直し・再依頼は行わない'}
     }
     return row

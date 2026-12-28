@@ -1,4 +1,5 @@
-import { isDay, jst, offset, FIRST_DAY, slotId, driveLink } from './core.mjs'
+import { isDay, jst, offset, FIRST_DAY } from './core.mjs'
+import { validate } from './status.mjs'
 import { session, logout, signIn, finishLogin, read } from './client.mjs'
 import { $, el, icon, empty, notice, errorText, fmtDate } from './ui.mjs'
 import { reviews, hasDrafts, flushDrafts } from './reviews.mjs'
@@ -69,14 +70,6 @@ async function render(){
   catch {if(active())panel.replaceChildren(empty('表示できませんでした','データ形式をご確認ください。'))}
   finally{if(active())panel.setAttribute('aria-busy','false')}
 }
-function validate(data) {
-  const {calendar,entries}=data
-  if(calendar?.slots?.length!==16 || !Array.isArray(calendar.exempt) || new Set(calendar.slots.map(slotId)).size!==16)throw Error('calendar')
-  if (!Array.isArray(entries) || new Set(entries.map(slotId)).size!==entries.length || entries.some(e=>
-    !calendar.slots.some(s=>slotId(s)===slotId(e)) || !e.version || !e.title || !driveLink(e.media) || !Number.isInteger(e.rev))) {
-    data.reviewFailed=true;data.entries=[]
-  }
-}
 async function load(){
   const id=++generation
   model=null;loading=true
@@ -89,23 +82,19 @@ async function load(){
   const target=offset(day,1)
   const files={
     calendar:'calendar.json',review:'reviews/'+day+'.json',feedback:'feedback/'+day+'.json',plan:'plans/'+target+'.json',
-    run:'runs/'+day+'.json',task:'tasks.json',alert:'attention.json'
+    run:'runs/'+day+'.json',task:'tasks.json',alert:'attention.json',todayPlan:'plans/'+day+'.json'
   }
-  const data={day,login}
+  const data={day,login,loadedAt:Date.now()}
   try {
     await Promise.all(Object.entries(files).map(async([k,p])=>{
       try {
         const doc=await read(p)
-        if (doc && ['review','feedback','plan','run'].includes(k) && doc.day!==(k==='plan'?target:day))throw Error('day')
+        if (doc && ['review','feedback','plan','run','todayPlan'].includes(k) && doc.day!==(k==='plan'?target:day))throw Error('day')
         if(!doc && ['calendar','task','alert'].includes(k))throw Error('required')
         data[k]=doc
       } catch {data[k+'Failed']=true}
     }))
     if(id!==generation)return
-    data.entries=data.review?.entries||[]
-    data.feedback=data.feedback?.records||[]
-    data.tasks=data.task?.items||[]
-    data.openIssues=data.alert?.items||[]
     validate(data)
     data.names=Object.fromEntries(data.calendar.slots.map(s=>[s.account,s.name]))
     model=data
@@ -138,10 +127,35 @@ addEventListener('beforeunload',event=>{
 })
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)flushDrafts()
-  else authButton()
+  else {authButton();checkStatus()}
 })
 addEventListener('online',()=>{if(hasDrafts())notice('接続が戻りました。未保存の入力を確認してください。')})
 addEventListener('offline',()=>notice('オフラインです。保存を確認するまで、このタブを閉じないでください。'))
+// Read status only, keeping the open editor, review filter and local drafts intact.
+async function checkStatus(){
+  const snapshot=model
+  if (!snapshot || loading || document.hidden || $('editor').open || hasDrafts() || day!==jst()
+    || snapshot.refreshing || Date.now()-snapshot.loadedAt<5*60000)return
+  snapshot.refreshing=true
+  const tomorrow=offset(day,1)
+  try{
+    const [run,todayPlan,nextPlan,alert]=await Promise.all([read('runs/'+day+'.json'),read('plans/'+day+'.json'),read('plans/'+tomorrow+'.json'),read('attention.json')])
+    if(model!==snapshot)return
+    if((run && run.day!==day)||(todayPlan && todayPlan.day!==day)||(nextPlan && nextPlan.day!==tomorrow)||!Array.isArray(alert?.items))throw Error()
+    const partial=validate({day,calendar:model.calendar,plan:nextPlan,todayPlan,alert})
+    Object.assign(model,{run,runFailed:false,alertFailed:partial.alertFailed,openIssues:partial.openIssues,plan:partial.plan,planFailed:partial.planFailed,
+      todayPlan:partial.todayPlan,todayPlanFailed:partial.todayPlanFailed})
+  }catch{if(model===snapshot)model.runFailed=true}
+  finally{
+    snapshot.refreshing=false
+    snapshot.loadedAt=Date.now()
+    if(snapshot===model){
+      alerts(model)
+      if(view==='plan' && !$('panel').contains(document.activeElement))plan(model)
+    }
+  }
+}
+setInterval(checkStatus,60000)
 try {
   const original=await finishLogin()
   if(original){day=original.day;view=viewKey(original.view);notice('本人としてログインしました。変更内容と履歴は公開されます。',true)}

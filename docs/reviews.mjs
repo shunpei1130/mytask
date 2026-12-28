@@ -172,6 +172,7 @@ export function reviews(data) {
   const guide=session()?'作品名でDriveを開けます。点数・メモは片方だけでも自動保存されます。':'作品名でDriveを開けます。点数やメモは本人のGitHubログインで編集できます。'
   panel.replaceChildren(intro('TikTokのレビュー',guide,box))
   if(reviewFailed) {panel.append(alertBox('評価を読み込めませんでした','再読み込みしてください。'));return}
+  if(data.reviewIssues)panel.append(alertBox('照合が必要な記録が '+data.reviewIssues+' 件あります','作品の版や素材を特定できない記録だけ、入力を保留しています。'))
   const skip=calendar.slots.length-slots.length
   if(skip || remaining || day<offset(jst(),-6)) {
     const notices=el('div','tags')
@@ -181,7 +182,7 @@ export function reviews(data) {
     panel.append(notices)
   }
   if (!list.length) {
-    panel.append(empty('確認できる作品はまだありません','作品と素材を照合できたものから、ここに表示されます。'))
+    panel.append(empty('確認できる作品はまだありません',data.todayPlan?'「制作・予約」で各枠の状況を確認できます。':'作品と素材を照合できたものから、ここに表示されます。'))
     return
   }
   let blank=false
@@ -191,8 +192,8 @@ export function reviews(data) {
   account.setAttribute('aria-label','担当を選ぶ')
   option(account,'','すべての担当')
   for(const id of new Set(list.map(x=>x.account)))option(account,id,names[id])
-  const all=button('すべて','',()=>{})
-  const unfilled=button('未入力のみ','',()=>{})
+  const all=button('すべて','',()=>{if(!hasDrafts()){blank=false;render()}else flushDrafts()})
+  const unfilled=button('未入力のみ','',()=>{if(!hasDrafts()){blank=true;render()}else flushDrafts()})
   const render=()=>{
     if(hasDrafts()){flushDrafts();return false}
     grid.replaceChildren()
@@ -204,8 +205,6 @@ export function reviews(data) {
     if(!grid.childElementCount) grid.append(empty('入力できる作品はすべて確認済みです','「すべて」で見直せます。'))
     return true
   }
-  all.onclick=()=>{if(!hasDrafts()){blank=false;render()}else flushDrafts()}
-  unfilled.onclick=()=>{if(!hasDrafts()){blank=true;render()}else flushDrafts()}
   let last=''
   account.onchange=()=>{if(render()) last=account.value;else account.value=last}
   filters.append(all,unfilled,account)

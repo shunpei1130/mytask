@@ -8,7 +8,7 @@
 | --- | --- |
 | [レビュー](https://shunpei1130.github.io/mytask/?view=review) | 作品名からDriveを開き、1〜5点やメモを入力。片方だけでも保存 |
 | [実績と改善](https://shunpei1130.github.io/mytask/?view=metrics) | 同じ作品の評価・実績・次に試すことを確認 |
-| [翌日の制作](https://shunpei1130.github.io/mytask/?view=plan) | 翌日分の16枠の進み具合と、止まった理由を確認 |
+| [制作・予約](https://shunpei1130.github.io/mytask/?view=plan) | 当日と翌日の16枠を切り替えて、制作の進み具合と止まった理由を確認 |
 | [他のタスク](https://shunpei1130.github.io/mytask/?view=tasks) | 仕事を追加して、期限・状態・次にすることを更新 |
 
 ## 使い方

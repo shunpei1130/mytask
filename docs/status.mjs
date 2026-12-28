@@ -1,0 +1,82 @@
+import { jst, offset, slotId, driveLink, isExempt, STAGES, STATES } from './core.mjs'
+const MIN = 60_000
+const time = (day,clock)=>Date.parse(day+'T'+clock+':00+09:00')
+const object = v=>v!==null && typeof v==='object' && !Array.isArray(v)
+const nonBlank = v=>typeof v==='string' && v.trim().length>0
+const list = v=>Array.isArray(v) && v.every(nonBlank)
+const count = (rows,field,v)=>rows.filter(x=>x?.[field]===v).length
+
+// Keep unambiguous rows available. A duplicate must never "win" by array order.
+export function validate(data) {
+  const {calendar,day}=data
+  if (!Array.isArray(calendar?.slots) || calendar.slots.length!==16 || !Array.isArray(calendar.exempt)
+      || calendar.slots.some(s=>!s || !nonBlank(s.account) || !nonBlank(s.time) || !list(s.series))
+      || new Set(calendar.slots.map(slotId)).size!==16) throw Error('calendar')
+  const known = e=>object(e) && calendar.slots.some(s=>slotId(s)===slotId(e))
+  const unique = (rows,e)=>known(e) && rows.filter(x=>x&&slotId(x)===slotId(e)).length===1
+  const rows=data.review?.entries
+  if(data.review!=null && !Array.isArray(rows))data.reviewFailed=true
+  data.entries=Array.isArray(rows)?rows.filter(e=>unique(rows,e) && !isExempt(calendar,day,e)
+    && nonBlank(e.version) && count(rows,'version',e.version)===1 && nonBlank(e.folder) && count(rows,'folder',e.folder)===1
+    && nonBlank(e.title) && nonBlank(e.series) && ['コメント','保存'].includes(e.goal) && driveLink(e.media)
+    && Number.isSafeInteger(e.rev) && e.rev>=0 && (e.score===null || Number.isInteger(e.score) && e.score>0 && e.score<=5)
+    && typeof e.note==='string' && list(e.keep??[]) && list(e.change??[])): []
+  data.reviewIssues=Array.isArray(rows)?rows.length-data.entries.length:0
+  for(const [key,from,field,accept] of [
+    ['feedback','feedback','records',r=>known(r) && nonBlank(r.version) && Number.isSafeInteger(r.rev) && nonBlank(r.idea)],
+    ['tasks','task','items',r=>object(r)&&nonBlank(r.title)&&nonBlank(r.id)&&STATES.includes(r.status)],
+    ['openIssues','alert','items',r=>object(r)&&nonBlank(r.reason)&&nonBlank(r.next)]
+  ]) {
+    const doc=data[from],src=doc?.[field]
+    data[key]=Array.isArray(src)?src.filter(accept):[]
+    if(doc && (!Array.isArray(src)||data[key].length!==src.length)) data[from+'Failed']=true
+  }
+  for(const key of ['plan','todayPlan']){
+    const doc=data[key]
+    if(!doc)continue
+    if(!Array.isArray(doc.slots)){data[key]=null;data[key+'Failed']=true;continue}
+    const slots=doc.slots.filter(r=>unique(doc.slots,r) && Object.hasOwn(STAGES,r.stage))
+    if(slots.length!==doc.slots.length)data[key+'Failed']=true
+    data[key]={...doc,slots}
+  }
+  return data
+}
+
+export function planRows(calendar,day,plan) {
+  return calendar.slots.map(s=>{
+    const item=plan?.slots.find(r=>slotId(r)===slotId(s))
+    const advance=calendar.exempt.find(x=>x.day===day && slotId(x)===slotId(s))
+    if(!advance)return item
+    if(advance.verifiedStage!=='filed')return item
+    return {...s,...item,advance:true,stage:item?.stage==='published'?'published':'filed',title:advance.title}
+  }).filter(Boolean)
+}
+export function freshness(row,day,now=Date.now()) {
+  if(!row || row.pause || ['filed','published'].includes(row.stage))return null
+  const age=(+new Date(now)-Date.parse(row.updatedAt))/MIN
+  if(row.stage==='sending')return '送信結果を照合しています。再送は保留です。'
+  if(row.stage==='sent' && age>=60)return '依頼から1時間以上経過しました。返信とStudioを再確認します。'
+  if(row.stage==='confirmed' && age>=60)return '予約IDを照合済みです。Driveの保管先を再確認します。'
+  if(+new Date(now)>=time(day,row.time) && !['confirmed','sent'].includes(row.stage))
+    return '予定時刻を過ぎました。予約状況の照合が必要です。'
+  if(age>=120)return '2時間以上、工程の更新がありません。'
+  return null
+}
+export function health(data,now=Date.now()){
+  const {day,run,plan,calendar}=data
+  const records=[]
+  if(day!==jst(now)||day<'2026-12-28')return records
+  if(data.runFailed) return [['実行記録を取得できません','通信状況を確認して再読み込みしてください。']]
+  if(day>='2026-12-29' && +new Date(now)>=time(day,'08:30') && run?.morning?.state!=='sent')
+    records.push(['朝のメールは送信を未確認','送信履歴を照合するまで再送しません。'])
+  const aft=run?.afternoon
+  if(+new Date(now)>=time(day,'15:30')) {
+    if(!aft?.startedAt)records.push(['15時の開始記録がありません','実行履歴を確認し、完了した工程はそのまま残します。'])
+    else if(!data.planFailed && planRows(calendar,offset(day,1),plan).length!==calendar.slots.length)
+      records.push(['翌日分の記録が揃っていません','確認できていない枠は予約可能と判断しません。'])
+    if(aft?.startedAt && !aft.finishedAt && !run.summary && !data.planFailed &&
+      +new Date(now)-Math.max(...[run.updatedAt,plan?.updatedAt,aft.startedAt].map(v=>Date.parse(v)||0))>=120*MIN)
+      records.push(['15時の処理は2時間以上更新がありません','最後に確認した工程から再開します。送信状況は再送前に照合します。'])
+  }
+  return records
+}
