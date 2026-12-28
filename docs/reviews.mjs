@@ -12,7 +12,7 @@ function track(key,fn) {
   $('pending').textContent='保存を確認できていない入力が '+waiting.size+' 件あります。'
 }
 function makeCard(data,entry,refreshCount) {
-  const {day,feedback,names}=data
+  const {day,names}=data
   const key=day+'/'+workId(entry)
   const stamp=el('span','stamp')
   stamp.setAttribute('role','status')
@@ -49,7 +49,7 @@ function makeCard(data,entry,refreshCount) {
     for (const b of rating.children) b.setAttribute('aria-pressed',String(+b.textContent===score))
   }
   function savedLabel() {
-    const applied=reviewed(feedback,entry)
+    const applied=reviewed(data.feedback,entry)
     stamp.className='stamp'+(filled(entry)?' ok':'')
     stamp.replaceChildren(...(filled(entry)?[icon('check'),'保存済み']:['未入力']))
     status.replaceChildren()
@@ -75,6 +75,7 @@ function makeCard(data,entry,refreshCount) {
   }
   function pending() {
     card.classList.add('dirty')
+    status.hidden=true
     stamp.className='stamp warn'
     stamp.textContent=busy?'保存中…':'未保存'
     draft.put(key,snapshot())
@@ -98,6 +99,7 @@ function makeCard(data,entry,refreshCount) {
   }
   function failed(err) {
     card.classList.add('issue')
+    status.hidden=true
     conflict=err.status===409
     track(key,null)
     stamp.className='stamp error'
@@ -152,6 +154,10 @@ function makeCard(data,entry,refreshCount) {
   if(editable)card.append(note)
   else if(entry.note)card.append(el('p','memo',entry.note))
   card.append(message,status)
+  // Only refresh the label. Replacing a textarea here would drop focus or pending IME input.
+  card.addEventListener('feedbackchange',()=>{
+    if(!busy && !composing && !waiting.has(key) && !differs())savedLabel()
+  })
   savedLabel()
   if(restored) {
     failed({status:restored.rev!==entry.rev?409:503,message:'このタブに保存前の入力が残っています。内容を確認してください。'})

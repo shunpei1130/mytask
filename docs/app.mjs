@@ -138,11 +138,24 @@ async function checkStatus(){
     || snapshot.refreshing || Date.now()-snapshot.loadedAt<5*60000)return
   snapshot.refreshing=true
   const tomorrow=offset(day,1)
+  const priorStatus=JSON.stringify([snapshot.run?.updatedAt,snapshot.run?.afternoon,snapshot.feedback,snapshot.feedbackFailed])
   try{
-    const [run,todayPlan,nextPlan,alert]=await Promise.all([read('runs/'+day+'.json'),read('plans/'+day+'.json'),read('plans/'+tomorrow+'.json'),read('attention.json')])
+    const [run,todayPlan,nextPlan,alert,feedback]=await Promise.all([
+      read('runs/'+day+'.json'),read('plans/'+day+'.json'),read('plans/'+tomorrow+'.json'),read('attention.json'),
+      read('feedback/'+day+'.json').catch(()=>undefined)
+    ])
     if(model!==snapshot)return
     if((run && run.day!==day)||(todayPlan && todayPlan.day!==day)||(nextPlan && nextPlan.day!==tomorrow)||!Array.isArray(alert?.items))throw Error()
     const partial=validate({day,calendar:model.calendar,plan:nextPlan,todayPlan,alert})
+    if(feedback===undefined || (feedback && feedback.day!==day) || (!feedback && model.feedback.length)){
+      model.feedbackFailed=true
+    }else{
+      const checked=validate({day,calendar:model.calendar,feedback})
+      const unchanged=model.feedback.every(prev=>checked.feedback.some(f=>f.account===prev.account &&
+        f.time===prev.time && f.version===prev.version && f.rev===prev.rev))
+      if(!checked.feedbackFailed && unchanged)model.feedback=checked.feedback
+      model.feedbackFailed=!!checked.feedbackFailed || !unchanged
+    }
     Object.assign(model,{run,runFailed:false,alertFailed:partial.alertFailed,openIssues:partial.openIssues,plan:partial.plan,planFailed:partial.planFailed,
       todayPlan:partial.todayPlan,todayPlanFailed:partial.todayPlanFailed})
   }catch{if(model===snapshot)model.runFailed=true}
@@ -151,7 +164,15 @@ async function checkStatus(){
     snapshot.loadedAt=Date.now()
     if(snapshot===model){
       alerts(model)
-      if(view==='plan' && !$('panel').contains(document.activeElement))plan(model)
+      const panel=$('panel')
+      const changed=priorStatus!==JSON.stringify([model.run?.updatedAt,model.run?.afternoon,model.feedback,model.feedbackFailed])
+      if(view==='review' && changed){
+        for(const card of panel.querySelectorAll('article.card'))card.dispatchEvent(new Event('feedbackchange'))
+      }
+      if(!panel.contains(document.activeElement) && !panel.querySelector('details[open]')){
+        if(view==='plan')plan(model)
+        if(view==='metrics' && changed)await render()
+      }
     }
   }
 }

@@ -131,5 +131,14 @@ export function alerts(data) {
   for(const [label,targets] of grouped) area.append(alertBox('要対応　'+[...targets].join('・'),label))
   if (data.alertFailed)area.append(alertBox('対応待ちの情報を取得できませんでした','再読み込みで確認してください。'))
   for(const [title,detail] of health(data))area.append(alertBox(title,detail))
-  if (typeof data.run?.summary==='string')area.append(el('p','fine',when(data.run.updatedAt)+'　'+data.run.summary))
+  const {morning,afternoon,updatedAt,summary}=data.run || {}
+  if(morning || afternoon){
+    const times=[]
+    if(morning?.state==='sent')times.push('朝の案内　送信済み '+when(morning.sentAt))
+    if(morning?.state==='sending')times.push('朝の案内　送信結果を確認中')
+    if(afternoon?.startedAt)times.push('午後の処理　'+when(afternoon.startedAt)+' 開始')
+    if(afternoon?.finishedAt)times.push(when(afternoon.finishedAt)+' 終了')
+    if(times.length)area.append(el('div','tags run-times',...times.map(t=>tag(t))))
+  }
+  if (typeof summary==='string')area.append(el('p','fine',when(updatedAt)+'　'+summary))
 }

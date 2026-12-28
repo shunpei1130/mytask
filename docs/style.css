@@ -103,6 +103,7 @@ progress::-moz-progress-bar{background:var(--act)}
 .memo{white-space:pre-wrap;font-size:14px;background:#f6f7fa;padding:9px 12px;border-radius:9px}
 .footerline{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--muted)}
 .tags{gap:6px;flex-wrap:wrap}
+.run-times{margin-bottom:12px}
 .tag{border-radius:7px;padding:3px 9px;line-height:1.65;background:#f0f2f7}
 .tag.ok{background:#e7f7ef}
 .tag.warn{background:#fff1df}
