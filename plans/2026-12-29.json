@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T16:10:09+09:00",
+  "updatedAt": "2026-12-28T16:10:43+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -38,12 +38,14 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "checked",
-      "updatedAt": "2026-12-28T16:10:09+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-28T16:10:43+09:00",
       "answer": "昼夜ラベルで2公演を分ける開発案",
       "musicAt": "2026-12-28T15:51:37+09:00",
       "createdAt": "2026-12-28T16:09:43+09:00",
-      "checkedAt": "2026-12-28T16:10:09+09:00"
+      "checkedAt": "2026-12-28T16:10:09+09:00",
+      "readyAt": "2026-12-28T16:10:43+09:00",
+      "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi"
     },
     {
       "series": "30秒でドパガキ昔話",
