@@ -151,5 +151,93 @@
       }
     },
     "note": "本番収集、企画、制作、予約依頼、Drive保存、外部送信は未実施。既存preflightほかの欄は保持。"
+  },
+  "renderTest": {
+    "checkedAt": "2026-12-28T13:54:04+09:00",
+    "status": "試験完了・WebGL2未確認",
+    "mode": "15時前のため工程別の描画環境試験のみ",
+    "archives": {
+      "status": "成功",
+      "outerSha256Matched": 4,
+      "manifestMatched": 4,
+      "items": [
+        {
+          "name": "01_7担当の手順と制作履歴_20261228a.zip",
+          "sha256": "10f6a5fc5dd1aa26d4af824aa106ef601549cd375d60a03da406246af775f27f",
+          "files": 337,
+          "manifestEntries": 336
+        },
+        {
+          "name": "02_写真の組版と公式素材.zip",
+          "sha256": "dba473404a045ca83a634fb8736454f5eaf77164bc1e68a08fbb3be242b550f6",
+          "files": 46,
+          "manifestEntries": 45
+        },
+        {
+          "name": "03_動画の背景と公式便箋.zip",
+          "sha256": "33c85a5720ae0250f9849d5e541dbd522bede6182f9372691ecbbb7b9c1875a2",
+          "files": 20,
+          "manifestEntries": 19
+        },
+        {
+          "name": "04_動画の描画と音声処理.zip",
+          "sha256": "5311e0d9365073971c90e4214c13d373f6a867d8541eb2c76b128a40a50f11fc",
+          "files": 70,
+          "manifestEntries": 69
+        }
+      ]
+    },
+    "nodeCanvas": {
+      "status": "成功",
+      "japaneseText": "メモリ上の描画と画素確認に成功",
+      "webp": "02の写真素材を読込成功",
+      "png": "02の写真素材、03の背景と便箋を読込成功",
+      "output": "投稿用の文章・絵・ファイルは生成せず"
+    },
+    "code": {
+      "status": "成功",
+      "photoCjsSyntax": "成功",
+      "videoJsSyntax": "成功",
+      "videoPythonSyntax": "成功",
+      "relativeImports": {
+        "checked": 124,
+        "missing": 0
+      },
+      "three": {
+        "version": "0.180.0",
+        "status": "一時領域で公式npmパッケージを確認"
+      }
+    },
+    "ffmpeg": {
+      "status": "成功",
+      "version": "7.1.6",
+      "detail": "libx264で無地の短い縦動画をnull出力へエンコード"
+    },
+    "threeD": {
+      "egl": {
+        "status": "成功",
+        "renderer": "Mesa llvmpipe",
+        "detail": "GPU不要のstandalone EGLで無地8×8画素を確認"
+      },
+      "webgl2": {
+        "status": "未確認",
+        "cause": "Playwright対応Chromium実体が未配置。システムのChromiumも起動ラッパーのみで本体欠落",
+        "officialInstall": "公式Playwright Chromiumの一時取得はネットワーク制限で403",
+        "variants": [
+          "ANGLE SwiftShader",
+          "EGL",
+          "desktop"
+        ],
+        "result": "Chromium起動前に停止したためWebGL2とThree.js立方体は未実行",
+        "security": "サンドボックスを弱める指定は不使用"
+      }
+    },
+    "driveReport": {
+      "status": "成功",
+      "name": "動作確認_1228.txt",
+      "created": 1,
+      "readBack": "内容と保存先を再確認"
+    },
+    "note": "既存preflight・runtimeTest・他の欄は保持。企画、制作、実績取得、予約、公開、連絡、ブラウザ操作は未実施。"
   }
 }
