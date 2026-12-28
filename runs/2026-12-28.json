@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "updatedAt": "2026-12-28T13:31:22+09:00",
+  "updatedAt": "2026-12-28T14:10:58+09:00",
   "preflight": {
     "checkedAt": "2026-12-28T13:31:22+09:00",
     "status": "未確認あり",
@@ -377,5 +377,48 @@
       "reason": "probeが本番用日本語フォントへ依存していた点と、同梱Three.js r180の限定エクスポートへ未対応だった点を試験専用分岐で修正。既存ファイルは未変更"
     },
     "scope": "実績・企画・投稿用作品・過去作・音声合成・予約・公開・外部連絡・ブラウザ操作・アカウント接続は未実施"
+  },
+  "voiceOfflineTest": {
+    "checkedAt": "2026-12-28T14:10:58+09:00",
+    "status": "成功",
+    "environment": "Linux x86_64 / 空の一時領域",
+    "command": "python3 -B voice/voice_offline.py --approved-vvm-0164-and-ort-1173",
+    "package": {
+      "name": "07_音声環境.zip",
+      "sha256": "1cb28fcf682e5c88137f677db73cf6e186bf04cbbfb74d71a9140d2f99cf7831",
+      "hashMatched": true,
+      "vvm": "0.16.4 / 0.vvm",
+      "onnxRuntime": "1.17.3"
+    },
+    "repair": {
+      "required": true,
+      "reason": "句読点休止が辞書形式で返る環境差",
+      "file": "vcore_linux_pause_compat_2026-12-28.py",
+      "driveFileId": "1RTZt3bYOLJ4zVV45S7WFCZNuVFlvJt7C",
+      "sha256": "74042d75338fbefb8f67be98ca114a3259b204dbde5292c11a363c242de10f2f",
+      "readBackMatched": true
+    },
+    "phrase": "音声の、確認です。",
+    "voices": [
+      {
+        "voice": "ずんだもん",
+        "seconds": 1.92,
+        "sampleRate": 24000,
+        "peak": 10084
+      },
+      {
+        "voice": "四国めたん",
+        "seconds": 1.685,
+        "sampleRate": 24000,
+        "peak": 11005
+      },
+      {
+        "voice": "春日部つむぎ",
+        "seconds": 1.728,
+        "sampleRate": 24000,
+        "peak": 13633
+      }
+    ],
+    "scope": "音声環境試験のみ。音声・モデルは公開せず、制作・予約・投稿・外部連絡なし"
   }
 }
