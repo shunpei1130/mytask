@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "updatedAt": "2026-12-28T15:25:00+09:00",
+  "updatedAt": "2026-12-28T15:29:26+09:00",
   "preflight": {
     "checkedAt": "2026-12-28T13:31:22+09:00",
     "status": "未確認あり",
@@ -424,7 +424,7 @@
   "afternoon": {
     "startedAt": "2026-12-28T15:00:21+09:00",
     "target": "2026-12-29",
-    "updatedAt": "2026-12-28T15:25:00+09:00",
+    "updatedAt": "2026-12-28T15:29:26+09:00",
     "metricsRequest": {
       "state": "sent",
       "startedAt": "2026-12-28T15:03:26+09:00",
@@ -438,7 +438,7 @@
     "planned": 14,
     "created": 4,
     "checked": 4,
-    "summary": "新規写真4枠を予約依頼済み。結果照合待ち。動画10枠は音声と試作。",
+    "summary": "12/28 評価16件取込、午後実績23件追加。12/29 先行2本、写真4本は依頼済み・結果待ち、動画10本は音源確認待ち。",
     "creating": 10,
     "metrics": 23,
     "metricsExisting": 18,
@@ -446,6 +446,21 @@
     "registered": 4,
     "sent": 4,
     "confirmed": 0,
-    "filed": 0
-  }
+    "filed": 0,
+    "published": 0,
+    "paused": 10,
+    "next": "写真4本は予約結果の照合後に移動。動画10本は使用可能な本人音源を照合して試作・全編検品。",
+    "verification": {
+      "checkedAt": "2026-12-28T15:29:26+09:00",
+      "reviewFeedbackMatched": 48,
+      "metricsPreserved": 18,
+      "metricsAdded": 23,
+      "photoFilesMatched": 16,
+      "photoEntriesMatched": 4,
+      "advanceFiled": 2,
+      "videoVoiceTracks": 10,
+      "reauthRequired": 0
+    }
+  },
+  "summary": "12/28 評価16件取込、午後実績23件追加。12/29 先行2本、写真4本は依頼済み・結果待ち、動画10本は音源確認待ち。"
 }
