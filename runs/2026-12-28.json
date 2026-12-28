@@ -239,5 +239,72 @@
       "readBack": "内容と保存先を再確認"
     },
     "note": "既存preflight・runtimeTest・他の欄は保持。企画、制作、実績取得、予約、公開、連絡、ブラウザ操作は未実施。"
+  },
+  "voiceTest": {
+    "checkedAt": "2026-12-28T13:59:37+09:00",
+    "status": "未完了",
+    "mode": "15時前のため音声合成と指定ブラウザのログイン状態のみ確認",
+    "package": {
+      "name": "05_VOICEVOXクラウド用の接続設定.zip",
+      "sha256": "8b495ed662b0eb48f44186bb9a4282d408a97c906d31ada72375547d8cd98ec2",
+      "hashMatched": true,
+      "files": [
+        "voice/voice_setup.py",
+        "voice/vcore.py"
+      ],
+      "manifestChecked": 2,
+      "manifestMismatch": 0,
+      "contentReview": "成功"
+    },
+    "approvedVersions": {
+      "corePython": "0.17.2 CPU",
+      "vvm": "0.16.4 / 0.vvm",
+      "vvmSha256": "917e592cae92a02fb7668bd9e168df4e39c8ab2f5302c2be71906c70ec4e2df2",
+      "onnxRuntime": "1.17.3",
+      "openJtalkDictionary": "open_jtalk_dic_utf_8-1.11"
+    },
+    "setup": {
+      "command": "python3 voice/voice_setup.py --approved-vvm-0164-and-ort-1173",
+      "environment": "Linux x86_64の空の一時領域",
+      "status": "失敗",
+      "attempts": 2,
+      "reason": "公式ダウンローダーが配布物取得時にDNS接続エラーとなり、固定版のセットアップを完了できなかった",
+      "temporaryFix": "一時コピーでプロキシ環境変数だけを継承する修正を試したが同じ接続エラー",
+      "externalSharing": false,
+      "additionalCost": false
+    },
+    "synthesis": {
+      "status": "未実施",
+      "phrase": "音声の確認です。",
+      "voices": [
+        "ずんだもん",
+        "四国めたん",
+        "春日部つむぎ"
+      ],
+      "reason": "Core・VVM・ONNX Runtimeの固定版セットアップ未完了のため、WAVを生成していない"
+    },
+    "browser": {
+      "muse": {
+        "loggedIn": false,
+        "status": "ログイン画面へ遷移"
+      },
+      "tiktokStudio": {
+        "loggedIn": false,
+        "status": "ログイン画面へ遷移"
+      },
+      "mcpIntegration": {
+        "provided": false,
+        "status": "利用可能なMuse MCP連携は検出されず"
+      },
+      "directLoginHandoff": {
+        "available": true,
+        "status": "本人がクラウドブラウザを直接操作できる引き継ぎ機能あり"
+      },
+      "loginPersistence": {
+        "available": true,
+        "status": "クラウドブラウザの継続プロファイル機構あり。両サービスのログイン継続は現在未設定"
+      }
+    },
+    "scope": "企画、制作物、Drive保存、予約照合、投稿、実績取得、Gemini依頼、外部連絡は未実施"
   }
 }
