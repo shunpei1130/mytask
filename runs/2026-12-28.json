@@ -65,5 +65,91 @@
       }
     },
     "note": "15時前のため事前確認のみ。企画・制作・実績取得・投稿・予約依頼・外部送信は未実施。"
+  },
+  "runtimeTest": {
+    "checkedAt": "2026-12-28T13:42:45+09:00",
+    "status": "試験完了・一部未確認",
+    "mode": "15時前のため実行環境試験のみ",
+    "operationsSource": {
+      "status": "成功",
+      "title": "TikTok運用ドキュメント.md",
+      "modifiedAt": "2026-12-28T13:35:25+09:00",
+      "read": "全文確認"
+    },
+    "archive": {
+      "status": "成功",
+      "name": "01_7担当の手順と制作履歴_20261228a.zip",
+      "sha256": "10f6a5fc5dd1aa26d4af824aa106ef601549cd375d60a03da406246af775f27f",
+      "hashMatched": true,
+      "entries": 337,
+      "recordedFiles": 336,
+      "manifest": "SHA256SUMS.txt",
+      "manifestChecked": 336,
+      "manifestMismatch": 0,
+      "missing": 0,
+      "zipRead": "成功",
+      "locations": {
+        "sevenAccounts": "7担当すべての制作履歴と代表作品を確認",
+        "operations": "TikTok運用ドキュメント.md",
+        "usage": "制作履歴/使い方.md"
+      }
+    },
+    "script": {
+      "status": "成功",
+      "name": "クラウド動作確認.py",
+      "sha256": "e9879a84c83c19c66feb8ac8b7c6e2480c6d892ac4f1d8fb81b3a62187a044d3",
+      "hashMatched": true,
+      "safety": "固定ハッシュの公開配布物確認、ローカル描画試験のみ。認証、送信、秘密の複製、外部サイト操作、契約処理なし",
+      "command": "python3 クラウド動作確認.py --offline-gl --release-check",
+      "result": {
+        "photoRaster": "成功",
+        "japaneseFonts": "成功",
+        "h264": "成功",
+        "nodeCanvas": "成功",
+        "egl": "利用不可",
+        "webgl2": "レンダラー利用不可",
+        "museLinux061": "一時領域で固定ハッシュ照合後に版確認成功",
+        "voicevoxDownloader": "一時領域で固定ハッシュ照合後にヘルプ確認成功",
+        "voicevoxCore": "未導入",
+        "voiceModel": "未導入"
+      }
+    },
+    "environment": {
+      "codeRuntime": {
+        "os": "Linux x86_64",
+        "python": "3.12.16",
+        "node": "24.24.0",
+        "canvas": "利用可",
+        "playwright": "Pythonモジュール利用可",
+        "openglEgl": "共有ライブラリあり、描画デバイスなし",
+        "pythonPackages": {
+          "numpy": true,
+          "PIL": true,
+          "playwright": true,
+          "voicevox_core": false,
+          "moderngl": false,
+          "cv2": false
+        }
+      },
+      "browser": {
+        "separatedFromCodeRuntime": true,
+        "geminiTask": "本人アカウントの画面を開き、Task選択状態を確認。依頼・会話・外部送信なし"
+      },
+      "officialSources": {
+        "github": "取得成功",
+        "pypi": "到達成功",
+        "npm": "到達成功"
+      },
+      "driveTransfer": {
+        "toCodeRuntime": "ZIPとスクリプトの取得成功",
+        "fromCodeRuntime": "アップロード機能の仕様のみ確認。保存操作は未実施"
+      },
+      "persistence": {
+        "workspace": "作業領域は利用可・書込可",
+        "loginRetention": "継続実行での保持は未確認",
+        "museIntegration": "常設連携は未検出。Linux版CLIは一時実行のみ"
+      }
+    },
+    "note": "本番収集、企画、制作、予約依頼、Drive保存、外部送信は未実施。既存preflightほかの欄は保持。"
   }
 }
