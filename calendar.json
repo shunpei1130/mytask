@@ -1,0 +1,171 @@
+{
+  "slots": [
+    {
+      "account": "mobby_oshi",
+      "name": "遠征モビー",
+      "time": "08:00",
+      "slot": "01",
+      "series": [
+        "遠征前の最終チェック"
+      ]
+    },
+    {
+      "account": "matsuru_mobby",
+      "name": "エンジニアモビー",
+      "time": "10:30",
+      "slot": "01",
+      "series": [
+        "推し活の困った、モビーが直す"
+      ]
+    },
+    {
+      "account": "dachill_club",
+      "name": "ダチル",
+      "time": "11:00",
+      "slot": "01",
+      "series": [
+        "30秒でドパガキ昔話"
+      ]
+    },
+    {
+      "account": "oshiponte",
+      "name": "Oshi-Ponte",
+      "time": "11:30",
+      "slot": "01",
+      "series": [
+        "推しに言えなかったこと"
+      ]
+    },
+    {
+      "account": "mobbyofficial",
+      "name": "モビー公式",
+      "time": "12:00",
+      "slot": "01",
+      "series": [
+        "診断したら、住みついた。",
+        "今日のモビー"
+      ]
+    },
+    {
+      "account": "shigeru_oshi",
+      "name": "シゲル",
+      "time": "12:30",
+      "slot": "01",
+      "series": [
+        "これ、何モビー？"
+      ]
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "name": "祀る",
+      "time": "13:00",
+      "slot": "01",
+      "series": [
+        "推し活、ほんの一場面"
+      ]
+    },
+    {
+      "account": "chokan_uranai",
+      "name": "占い",
+      "time": "17:30",
+      "slot": "01",
+      "series": [
+        "恋のタイプ診断"
+      ]
+    },
+    {
+      "account": "mobby_oshi",
+      "name": "遠征モビー",
+      "time": "18:00",
+      "slot": "02",
+      "series": [
+        "もしも遠征先でやらかしたら"
+      ]
+    },
+    {
+      "account": "matsuru_mobby",
+      "name": "エンジニアモビー",
+      "time": "18:30",
+      "slot": "02",
+      "series": [
+        "モビーの推し活アプリ工場"
+      ]
+    },
+    {
+      "account": "dachill_club",
+      "name": "ダチル",
+      "time": "19:00",
+      "slot": "02",
+      "series": [
+        "ドパガキ昔話｜主人公の言い分"
+      ]
+    },
+    {
+      "account": "oshiponte",
+      "name": "Oshi-Ponte",
+      "time": "19:30",
+      "slot": "02",
+      "series": [
+        "推しに手紙が届くまで"
+      ]
+    },
+    {
+      "account": "mobbyofficial",
+      "name": "モビー公式",
+      "time": "20:00",
+      "slot": "02",
+      "series": [
+        "モビーの街で暮らしてみた",
+        "今日のモビー"
+      ]
+    },
+    {
+      "account": "shigeru_oshi",
+      "name": "シゲル",
+      "time": "20:30",
+      "slot": "02",
+      "series": [
+        "モビー別の反応",
+        "モビー図鑑"
+      ]
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "name": "祀る",
+      "time": "21:00",
+      "slot": "02",
+      "series": [
+        "もしも推しがいる世界で"
+      ]
+    },
+    {
+      "account": "chokan_uranai",
+      "name": "占い",
+      "time": "21:45",
+      "slot": "02",
+      "series": [
+        "恋のタイプ別ランキング"
+      ]
+    }
+  ],
+  "exempt": [
+    {
+      "day": "2026-12-29",
+      "account": "dachill_club",
+      "time": "11:00",
+      "title": "走れメロス 第2話"
+    },
+    {
+      "day": "2026-12-29",
+      "account": "dachill_club",
+      "time": "19:00",
+      "title": "走れメロス 第3話"
+    },
+    {
+      "day": "2026-12-30",
+      "account": "dachill_club",
+      "time": "11:00",
+      "title": "走れメロス 第4話"
+    }
+  ]
+}

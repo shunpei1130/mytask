@@ -1,0 +1,195 @@
+{
+  "day": "2026-12-26",
+  "records": [
+    {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "version": "72d681cb14e748703d04",
+      "rev": 1,
+      "score": 4,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "朝のホテルで出発直前に見返す3点を、最後に一画面にまとめる。"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "10:30",
+      "version": "3be1c92198e5614f44c5",
+      "rev": 15,
+      "score": 2,
+      "note": "理解しにくい。もっとシンプルで伝えたいことを明確にしてほしい。あとストーリーとして話が繋がってないしビジュアルも動いてるだけでインパクトがない",
+      "keep": [],
+      "change": [
+        "企画",
+        "冒頭",
+        "結末・答え",
+        "悩みへの共感",
+        "答えやすさ"
+      ],
+      "idea": "同じ写真の操作前後を並べ、何が解決したか音なしでも伝える。機能は実装範囲に限る。"
+    },
+    {
+      "account": "dachill_club",
+      "time": "11:00",
+      "version": "ecd2106a0f4f56098a78",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "最初の矛盾と実際の結末をつなぎ、見た人が自分ならどちらを選ぶか考えられるようにする。"
+    },
+    {
+      "account": "oshiponte",
+      "time": "11:30",
+      "version": "20cc437eeef78201bba2",
+      "rev": 5,
+      "score": 1,
+      "note": "日本語がわかりにくい。保存かコメントする理由が弱すぎる",
+      "keep": [],
+      "change": [
+        "企画"
+      ],
+      "idea": "誰が何をしたのかを自然な日本語で書き、現場で言えなかった一言までつなげる。"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "12:00",
+      "version": "b18c786962d469760e5c",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "診断で来た住民を最初に見せ、記念品や反応まで実機で一続きに見せる。"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "12:30",
+      "version": "4e1d2e56f7ed197d0554",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "身近な行動を選べば、すぐ自分の診断結果を見つけられる配置を保つ。"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "13:00",
+      "version": "ed9d9d20c53a6c019251",
+      "rev": 10,
+      "score": 1,
+      "note": "人間の事を理解して無さ過ぎ。コメントする理由がない。コメントの多い投稿をもっと探して学習して",
+      "keep": [],
+      "change": [
+        "企画"
+      ],
+      "idea": "「何回目で合いそう？」を避け、久々の再会など自分の経験を数字で語れる場面を選ぶ。コメントの多い実例と比較。"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "17:30",
+      "version": "8013d0f2608f72bb4516",
+      "rev": 24,
+      "score": 2,
+      "note": "質問が選びにくい。感覚で選べる質問にして。考えさせると相手は嫌がるし、先に選びたいと思わせる動機が必要",
+      "keep": [],
+      "change": [
+        "企画",
+        "結果への興味",
+        "答えやすさ"
+      ],
+      "idea": "何がわかるかを最初に示し、考えずに選べる日常の二択にする。"
+    },
+    {
+      "account": "mobby_oshi",
+      "time": "18:00",
+      "version": "0d3caf7f7a3f6f2c62a2",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "同名ホテルの違いのように、失敗が伝わる証拠を見せてから対処まで描く。"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "18:30",
+      "version": "e5d9b924a7d79831e82c",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "直す前と後を冒頭に並べ、どんな困り事を解決するのかを一目で示す。"
+    },
+    {
+      "account": "dachill_club",
+      "time": "19:00",
+      "version": "1ee0845932fa19e1d1fc",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "主人公の迷いを一つに絞り、結末を見せてから自分ならどうするかを聞く。"
+    },
+    {
+      "account": "oshiponte",
+      "time": "19:30",
+      "version": "9203596925baa5072bb6",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "疑問に早く答え、手紙を書く日に見返せる手順を一画面に残す。"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "20:00",
+      "version": "cf72b7f62e17a0ddef76",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "小さな日常の行動を性格が表れるオチにつなぐ。実機の挙動と創作を分ける。"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "20:30",
+      "version": "ea3632c027fc368d7980",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "友達と順位を見返せるよう、自分の位置と比較基準がすぐにわかる表を残す。"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "21:00",
+      "version": "d3a2e874ca3882d87139",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "二人の思い出の品を一つに絞り、最後にその品の意味が変わる物語を候補にする。"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "21:45",
+      "version": "264a38ff593ecc9c0ef7",
+      "rev": 3,
+      "score": 5,
+      "note": "これ最高に良い",
+      "keep": [],
+      "change": [],
+      "idea": "「これ最高に良い」。順位をすぐ探せる構成を次の恋のタイプ別ランキングに生かす。現行の狙いはコメント。"
+    }
+  ]
+}

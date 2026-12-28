@@ -1,0 +1,181 @@
+{
+  "day": "2026-12-27",
+  "records": [
+    {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "version": "ceebc7b08fab3f791a93",
+      "rev": 1,
+      "score": 4,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "0〜3秒の点灯→色切替を保ち、最後の3点一覧を出発前に一目で見返せる配置にする。"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "10:30",
+      "version": "4365265906cf24f7d345",
+      "rev": 1,
+      "score": 3,
+      "note": "冒頭の意味がわかりにくい",
+      "keep": [],
+      "change": [],
+      "idea": "冒頭0〜1秒で「写真3枚／記録1枚」を左右に固定し、数字1→3の変化を1秒以内に先に見せる。"
+    },
+    {
+      "account": "oshiponte",
+      "time": "11:30",
+      "version": "896dc6ab9011ea7f5968",
+      "rev": 1,
+      "score": 1,
+      "note": "コメント、保存をする理由がない。",
+      "keep": [],
+      "change": [],
+      "idea": "0〜1秒に「言えなかった一言」の具体例を出し、最後は自由回答でなく「あなたなら何と返す？」の一言回答にする。"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "12:00",
+      "version": "55882b9c3df425c26132",
+      "rev": 1,
+      "score": 3,
+      "note": "内容はいいが話す速度が遅いから1.5倍くらいでいい。",
+      "keep": [],
+      "change": [],
+      "idea": "全編を約1.5倍テンポにし、0〜3秒の導入と8.63〜14.41秒の設置→反応を詰め、会話全文の読める時間だけ確保する。"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "12:30",
+      "version": "eb2096122d54e54621d4",
+      "rev": 1,
+      "score": 2,
+      "note": "冬の遊園地というテーマが局所すぎて自分事になりにくい。初めに持てるランキングとか、恋愛要素のランキングを出して2枚目以降に診断を出す構成がいい",
+      "keep": [],
+      "change": [],
+      "idea": "1枚目を恋愛・学校で自分事化できるランキングにし、2枚目以降で4文字診断を出す。冬の遊園地のような局所テーマは避ける。"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "13:00",
+      "version": "cac0b07806297cfe01df",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "名札が裏返った瞬間を0〜1秒で見せ、最後は「半年ぶりに覚えてくれていたら何と言う？」の一言回答に絞る。"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "17:30",
+      "version": "7cadf77ef94594157008",
+      "rev": 1,
+      "score": 4,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "1枚目で感覚的に選べる行動2択、2枚目でタイプと「好きな人にだけ出るクセ」を即確認できる配置を保つ。"
+    },
+    {
+      "account": "mobby_oshi",
+      "time": "18:00",
+      "version": "d1fd1fca89de68f23f5f",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "物販でチケットを聞かれた誤解の瞬間を冒頭で示し、失敗→対処→答えの一本線を維持する。"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "18:30",
+      "version": "76d36efb5209f1db0d8a",
+      "rev": 1,
+      "score": 4,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "冒頭で「来月の予定／今日の思い出」を並べ、操作後に日付が正しく分かれる変化を1画面で見せる。"
+    },
+    {
+      "account": "oshiponte",
+      "time": "19:30",
+      "version": "0529311f5d168640ab72",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "冒頭で手紙の現在地を示し、発送→受取→返礼までを保存できる一画面の流れにまとめる。"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "20:00",
+      "version": "59d7ff78db1e9ccd30e1",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "6席の配置と住民の反応を冒頭から続け、街で暮らす変化が一目で分かる構成を維持する。"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "20:30",
+      "version": "c15c9ee10b193b74242c",
+      "rev": 1,
+      "score": 3,
+      "note": "12:30のメモと同じように治すべき。",
+      "keep": [],
+      "change": [],
+      "idea": "1枚目を恋愛・性格の広いランキング表にし、2枚目以降でモビー診断へつなぐ。局所的な絶叫マシン題材は外す。"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "21:00",
+      "version": "85607906ca09d7680eaa",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "0〜3秒で21:59のアラームと「休止中も消せない」を同時に示し、再開日の1分差（21:58→21:59）を結末に短くつなぐ。"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "21:45",
+      "version": "f4edc52f14fae6df9976",
+      "rev": 1,
+      "score": 4,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "1枚目の2問で自分のタイプを引け、2枚目で1〜4位と理由を確認できる構成を維持する。問いは友達と本命の差に絞る。"
+    },
+    {
+      "account": "dachill_club",
+      "time": "11:00",
+      "version": "ba0840a5c76e27c8fb58",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "0〜3秒の布と表情の変化を保ち、27秒の「帰る／残る」二択まで因果を一本でつなぐ。"
+    },
+    {
+      "account": "dachill_club",
+      "time": "19:00",
+      "version": "27d64840686f88673d96",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "0〜1秒の狐の手と人間の手の違いを保ち、店主なら何と声を掛けるかの一問に絞る。"
+    }
+  ]
+}
