@@ -59,6 +59,25 @@ test('追加と訂正の各版を1回だけ取り込み、未入力・未取得�
   assert.equal(register(d,calendar,review,[draft]).doc.entries[0].score,5)
   assert.equal(register(d,calendar,review,[{...draft,folder:'other0001'}]).issues.length,1)
 })
+test('読取中の訂正は翌回へ。締切前の同一作品の評価だけを今回に使用',()=>{
+  const x=structuredClone(input)
+  x.at15=structuredClone(x.reviews)
+  change(x.reviews[d],{...row,kind:'review',day:d,score:3,note:'訂正'},now)
+  const ready=compareReviews(x)
+  assert.equal(ready.changes.length,1)
+  assert.equal(ready.changes[0].entry.score,5)
+  const saved=applyReviews(x,{[ready.changes[0].id]:'評価に沿って変更'},now)
+  assert.equal(saved.output[d].records[0].rev,1)
+  x.feedback=saved.output
+  assert.equal(compareReviews(x).changes.length,0)
+  const wrong=structuredClone(x)
+  wrong.at15[d].entries[0].version='drive:wrong0000'
+  assert.ok(compareReviews(wrong).issues.some(r=>r.reason==='締切時点の作品版が不一致'))
+  const tomorrow=compareReviews({...x,day:t,at15:{}})
+  assert.equal(tomorrow.changes.length,1)
+  assert.equal(tomorrow.changes[0].entry.score,3)
+  assert.equal(tomorrow.changes[0].entry.note,'訂正')
+})
 test('合格していない枠、時刻超過、PCでの7担当制作、版違いを止める',()=>{
   let plan=startPlan(input,now)
   assert.throws(()=>advance(plan,calendar,{...event,stage:'ready'},now))
@@ -101,6 +120,31 @@ test('当日の実測値だけ追記。未取得・ゼロ・経過時間・重�
   assert.ok(lookup(found.groups,row,d))
   assert.equal(lookup(found.groups,row,t),null)
   assert.equal(observations([{day:d,posts:[snap,{...snap,publishedAt:pre}]}]).issues,1)
+})
+test('公式公開画面の計測と作品照合を分け、略記や内部指標を取り込まない',()=>{
+  const pub={account:snap.account,kind:'video',postId:snap.postId,title:snap.title,source:'tiktok',
+    publishedAt:snap.publishedAt,measuredAt:d+'T15:11:20+09:00',views:150,likes:0}
+  const invalid=[{source:'toString'},{views:'1.2K'},{averageWatchSeconds:3},{publishedAt:d},{likes:null,views:null}]
+  for(const patch of invalid)assert.equal(observations([{day:d,posts:[{...pub,...patch}]}]).issues,1)
+  const got=observations([{day:d,posts:[snap,pub]}])
+  assert.equal(got.issues,0)
+  assert.equal(got.groups.length,1)
+  assert.equal(got.groups[0][0].views,150)
+  assert.equal(lookup(got.groups,row,d).views,100)
+})
+test('当日朝の記録を残し、午後の中断後は未集計の公開IDだけを追記',()=>{
+  const past={...snap,measuredAt:pre}
+  const a=appendBatch(d,{day:d,posts:[past]},[snap],calendar,now)
+  assert.equal(a.doc.posts.length,2)
+  const later=d+'T15:12:00+09:00'
+  const other={...snap,postId:'7720000000000000123',version:'drive:otherfolder',measuredAt:later}
+  const partial={...a.doc,batch:{startedAt:now}}
+  const b=appendBatch(d,partial,[{...snap,measuredAt:later},other],calendar,later)
+  assert.equal(b.appended,1)
+  assert.equal(b.doc.posts.length,3)
+  assert.equal(b.doc.batch.added,2)
+  assert.equal(b.doc.batch.startedAt,now)
+  assert.equal(appendBatch(d,b.doc,[other],calendar,later).appended,0)
 })
 test('同経過・同形式・同シリーズの投稿ごとの中央値。5件未満は暫定',()=>{
   const peers=[100,80,10,1000,0,5].map((views,i)=>({...snap,postId:'772000000000000000'+i,version:'drive:sample000'+i,views,saves:1}))

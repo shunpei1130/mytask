@@ -1,5 +1,7 @@
 import {isDay, jst, sameWork} from './core.mjs'
 
+export const SOURCES=Object.freeze({studio:'TikTok Studio',muse:'Muse',tiktok:'TikTok 公開画面'})
+
 export function instant(value) {
   return typeof value==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(value) && isDay(value.slice(0,10)) && Number.isFinite(Date.parse(value))
 }
@@ -19,7 +21,9 @@ export function validatePost(p,day) {
   const invalid = msg=>{ throw Error('実績データを確認してください。'+msg) }
   if (!/^[a-z0-9_]+$/.test(p.account) || typeof p.postId!=='string' || !/^\d{12,25}$/.test(p.postId)) invalid('アカウントか投稿IDが不明です')
   if (!instant(p.publishedAt) || !instant(p.measuredAt) || elapsed(p)<0 || jst(p.measuredAt)!==day) invalid('公開日時か計測日時が不正です')
-  if (!['video','photo'].includes(p.kind) || !['studio','muse'].includes(p.source) || !p.title?.trim()) invalid('形式・出典・題名が必要です')
+  if (!['video','photo'].includes(p.kind) || typeof p.source!=='string' || !Object.hasOwn(SOURCES,p.source) || !p.title?.trim()) invalid('形式・出典・題名が必要です')
+  if (p.source==='tiktok' && (['completion','averageWatchSeconds','retention3','insightDay'].some(k=>p[k]!=null) ||
+    !['views','comments','likes','saves','shares'].some(k=>p[k]!=null))) invalid('公開画面で確認した実数だけを記録してください')
   if (p.version || p.workDay || p.time) {
     if (!p.version || !isDay(p.workDay) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.time) || !p.series || !['コメント','保存'].includes(p.goal)) invalid('元の作品との対応が不明です')
   }
@@ -56,7 +60,12 @@ export function observations(docs) {
   return {groups:[...posts.values()],issues:invalid+conflicting.size}
 }
 export function lookup(groups,item,day) {
-  return groups.find(rows=>rows[0].workDay===day && sameWork(rows[0],item))?.[0] || null
+  // An unlinked observation must not hide or inherit a previously verified work.
+  for (const rows of groups) {
+    const match=rows.find(row=>row.workDay===day && sameWork(row,item))
+    if (match) return match
+  }
+  return null
 }
 export function compare(groups,post) {
   const h=elapsed(post)

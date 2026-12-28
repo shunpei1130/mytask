@@ -33,7 +33,7 @@ export function wanted(mode,day){
   return [...set]
 }
 
-export async function brief(mode,day,load) {
+export async function brief(mode,day,load,at15={}) {
   const docs={},unread=[],paths=wanted(mode,day)
   for(const name of paths){
     need(allowedPath(name),'対象外')
@@ -74,7 +74,7 @@ export async function brief(mode,day,load) {
       delivery:unread.includes(path('runs',day))?'unknown':state??(run?.morning?'unknown':'check-gmail'),
       checkOnly:!!run?.morning||unread.includes(path('runs',day))}
   }
-  const input={day,calendar:cal,reviews:{},feedback:{},unavailable:[]}
+  const input={day,calendar:cal,reviews:{},feedback:{},unavailable:[],at15}
   for(let i=0;i<7;i++){
     const d=offset(day,-i)
     if(d<FIRST_DAY)continue
@@ -95,11 +95,18 @@ export async function brief(mode,day,load) {
     changes:changes.length,byDay,inputs,issues}
 }
 
+export async function readCutoff(dir,day) {
+  let doc
+  try{doc=JSON.parse(await readFile(join(dir,'cutoff.json'),'utf8'))}
+  catch(err){if(err.code==='ENOENT')return {};throw err}
+  need(doc.day===day&&doc.reviews&&/^[a-f0-9]{40}$/.test(doc.head),'締切時点の版を確認')
+  return doc.reviews
+}
 export async function fromDirectory(mode,dir,day) {
   return brief(mode,day,async name=>{
     try{return JSON.parse(await readFile(join(dir,name),'utf8'))}
     catch(err){if(err.code==='ENOENT')return null;throw err}
-  })
+  },mode==='afternoon'?await readCutoff(dir,day):{})
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {

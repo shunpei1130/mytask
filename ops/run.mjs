@@ -4,6 +4,7 @@
 import {readFile} from 'node:fs/promises'
 import {stdin} from 'node:process'
 import {join} from 'node:path'
+import {readCutoff} from './brief.mjs'
 import {allowedPath,isDay,jst,offset,FIRST_DAY} from '../docs/core.mjs'
 import {compareReviews,applyReviews,startPlan,advance,register,appendBatch,morning} from './daily.mjs'
 
@@ -25,6 +26,7 @@ export async function loadData(dir,day) {
   }
   input.plan=await get('plans/'+offset(day,1)+'.json')
   input.metrics=await get('metrics/'+day+'.json')
+  input.at15=await readCutoff(dir,day)
   input.attention=(await get('attention.json'))?.items||[]
   return input
 }

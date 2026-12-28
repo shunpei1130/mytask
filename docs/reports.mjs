@@ -1,5 +1,5 @@
 import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from './core.mjs'
-import { observations, lookup, rate, compare, postURL } from './metrics.mjs'
+import { SOURCES, observations, lookup, rate, compare, postURL } from './metrics.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
 import { health, freshness, planRows } from './status.mjs'
 import { read } from './client.mjs'
@@ -19,7 +19,7 @@ function stats(groups,row) {
     ? '同条件の中央値　再生 '+number(cmp.viewsMedian)+'（'+cmp.viewsN+'本） ・ '+metric+'率 '+percent(cmp.rateMedian)+'（'+cmp.rateN+'本）'+(cmp.provisional?'　暫定':'')
     : '比較できる同シリーズ・同形式・同程度の公開時間の投稿はまだありません。'
   const detail=el('details','',el('summary','','視聴指標と出典'),el('p','',
-    (row.source==='studio'?'TikTok Studio':'Muse')+' ・ '+(row.kind==='photo'?'写真':'動画')+'\nいいね '+number(row.likes)+'　保存 '+number(row.saves)+'　コメント '+number(row.comments)+'\n平均視聴 '+(row.averageWatchSeconds==null?'未取得':number(row.averageWatchSeconds)+'秒')+'　完視聴 '+percent(row.completion)+'　3秒維持 '+percent(row.retention3)),
+    SOURCES[row.source]+' ・ '+(row.kind==='photo'?'写真':'動画')+'\nいいね '+number(row.likes)+'　保存 '+number(row.saves)+'　コメント '+number(row.comments)+'\n平均視聴 '+(row.averageWatchSeconds==null?'未取得':number(row.averageWatchSeconds)+'秒')+'　完視聴 '+percent(row.completion)+'　3秒維持 '+percent(row.retention3)),
     row.insightDay?meta('視聴指標の更新日 '+row.insightDay):null,external(postURL(row),'公開投稿を開く ↗','small'))
   return [notes,summary,meta(comparison),detail]
 }
@@ -56,7 +56,10 @@ export async function metrics(data,active) {
   }
   if(!visible.length)grid.append(empty('対象日のレビューはまだありません','実績を照合できた作品から表示します。'))
   panel.append(grid)
-  const other=groups.flatMap(rows=>rows.filter(p=>jst(p.measuredAt)===day && (!p.version||p.workDay!==day||!visible.some(e=>workId(e)===workId(p)))).slice(0,1))
+  const other=groups.flatMap(rows=>{
+    if(rows.some(p=>p.workDay===day && visible.some(e=>workId(e)===workId(p))))return []
+    return rows.filter(p=>jst(p.measuredAt)===day).slice(0,1)
+  })
   if (other.length) {
     panel.append(el('h2','','この日に取得した他の公開投稿'),meta('レビュー対象外の作品も実績に含みます。公開からの経過時間は作品ごとに異なります。'))
     const more=el('div','cards')

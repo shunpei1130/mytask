@@ -57,7 +57,7 @@ export function register(day,cal,doc,verified) {
   entries.sort((a,b)=>a.time.localeCompare(b.time))
   return {doc:{day,entries},issues}
 }
-export function compareReviews({day,calendar,reviews={},feedback={},unavailable=[]}) {
+export function compareReviews({day,calendar,reviews={},feedback={},unavailable=[],at15={}}) {
   validateCalendar(calendar)
   check(isDay(day),'対象日を指定')
   const changes=[],issues=[],today=new Map()
@@ -75,9 +75,22 @@ export function compareReviews({day,calendar,reviews={},feedback={},unavailable=
       const rows=doc.entries.filter(row=>slotId(row)===key)
       try{
         check(rows.length===1,'作品登録を確認')
-        const row=rows[0]
+        let row=rows[0]
         validEntry(row,calendar,d)
         check(doc.entries.filter(r=>r.version===row.version||r.folder===row.folder).length===1,'作品重複')
+        // A correction during the job should not erase the earlier eligible score.
+        if(Date.parse(row.updatedAt)>at(day,'15:00') && row.rev>1 && at15[d]) {
+          const cut=at15[d]
+          check(cut.day===d&&Array.isArray(cut.entries),'締切時点の評価を確認')
+          const same=cut.entries.filter(e=>slotId(e)===key||e.folder===row.folder||e.version===row.version)
+          if(same.length){
+            const old=same[0]
+            check(same.length===1 && old.folder===row.folder && workId(old)===workId(row),'締切時点の作品版が不一致')
+            validEntry(old,calendar,d)
+            check(old.rev<row.rev || old.rev===row.rev&&sameInput(old,row),'締切時点の訂正番号が不一致')
+            if(filled(old)&&Date.parse(old.updatedAt)<=at(day,'15:00')) row=old
+          }
+        }
         const records=(prev?.records||[]).filter(r=>slotId(r)===key)
         check(records.every(e=>e.version===row.version),'版違い')
         const last=records.at(-1)
@@ -207,8 +220,10 @@ export function appendBatch(day,previous,rows,calendar,now=new Date().toISOStrin
   check(jst(now)===day && (!previous || previous.day===day),'実績取得の基準日が違います')
   if(previous?.batch?.finishedAt)return {doc:previous,appended:0,issues:[]}
   const doc=structuredClone(previous||{day,posts:[]}),issues=[]
+  const existingBatch=doc.posts.filter(p=>instant(p.measuredAt) && Date.parse(p.measuredAt)>=at(day,'15:00') && jst(p.measuredAt)===day)
+  const seen=new Set(existingBatch.map(p=>p.account+'/'+p.postId))
+  const resumed=seen.size
   let appended=0
-  const seen=new Set()
   for(const p of rows) {
     try {
       check(calendar.slots.some(s=>s.account===p.account),'対象外')
@@ -220,14 +235,12 @@ export function appendBatch(day,previous,rows,calendar,now=new Date().toISOStrin
       if(safe.version)check(/^(?:drive:[\w-]{8,}|[a-f\d]{20})$/.test(safe.version)&&p.matched===true,'作品との一致を確認')
       if(safe.insightDay)check(isDay(safe.insightDay),'視聴指標の更新日不明')
       const k=safe.account+'/'+safe.postId
-      if (seen.has(k))continue
-      const exists=doc.posts.find(r=>r.account===safe.account&&r.postId===safe.postId&&r.measuredAt===safe.measuredAt)
-      if(exists)continue
       check(!observations([{day,posts:[...doc.posts,safe]}]).issues,'投稿ID不一致')
+      if (seen.has(k))continue
       doc.posts.push(safe);seen.add(k);appended++
     }catch(err){issues.push(err.message)}
   }
-  doc.batch={finishedAt:now,added:appended,excluded:issues.length}
+  doc.batch={...doc.batch,finishedAt:now,added:resumed+appended,excluded:issues.length}
   return {doc,appended,issues}
 }
 export function morning(day,cal,review,attention=[],status='unknown') {
