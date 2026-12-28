@@ -16,7 +16,7 @@ function base64(bytes) {
 const bytes = s=>Uint8Array.from(atob(s), c=>c.charCodeAt(0))
 const deny = ()=>new Problem(403,'本人のGitHubアカウントで認証してください')
 const unauthorized = ()=>new Problem(401,'編集の有効期限が切れました。再ログインしてください')
-const unavailable = ()=>new Problem(503,'GitHubに接続できません。時間をおいて再試行してください')
+const unavailable = (code='GH')=>new Problem(503,'GitHubに接続できません。時間をおいて再試行してください（'+code+'）')
 const ready = env => !!(env.CLIENT_ID && env.CLIENT_SECRET && env.SESSION_KEY)
 const key = env=>crypto.subtle.importKey('raw',bytes(env.SESSION_KEY),'AES-GCM',false,['encrypt','decrypt'])
 const aad = encoder.encode(HOME + '|' + PROJECT + '|v1')
@@ -39,7 +39,7 @@ async function session(req,env) {
 }
 async function git(url, token, payload) {
   const res = await fetch(url,{
-    redirect:'error',
+    redirect:'manual',
     headers:{...HEADERS,Authorization:'Bearer ' + token,'Content-Type':'application/json','Cache-Control':'no-cache'},
     method:payload?'PUT':'GET', body:payload && JSON.stringify(payload)
   })
@@ -47,26 +47,27 @@ async function git(url, token, payload) {
   if (res.status === 403 && res.headers.get('x-ratelimit-remaining') !== '0') throw deny()
   if (res.status === 409 || res.status === 422) throw new Problem(409,'同時更新です。保存状況を確認してください')
   if (res.status === 404) throw new Problem(404,'未登録です')
-  if (!res.ok) throw unavailable()
+  if (!res.ok) throw unavailable((url===REPO?'R':url.endsWith('/user')?'U':'D')+res.status)
   return res.json()
 }
 async function login(env,input) {
   if (!/^[\w-]{10,128}$/.test(input.code || '') || !/^[A-Za-z0-9._~-]{43,128}$/.test(input.verifier || '')) throw deny()
   const res = await fetch('https://github.com/login/oauth/access_token',{
-    method:'POST',redirect:'error',headers:{'Accept':'application/json','User-Agent':'mytask-pages'},
+    method:'POST',redirect:'manual',headers:{'Accept':'application/json','User-Agent':'mytask-pages','Content-Type':'application/x-www-form-urlencoded'},
     body:new URLSearchParams({client_id:env.CLIENT_ID,client_secret:env.CLIENT_SECRET,redirect_uri:HOME,
-      code:input.code,code_verifier:input.verifier})
-  })
-  if (!res.ok) throw unavailable()
-  const credentials = await res.json()
+      code:input.code,code_verifier:input.verifier}).toString()
+  }).catch(()=>{throw unavailable('OAuth')})
+  if (!res.ok) throw unavailable('O'+res.status)
+  const credentials = await res.json().catch(()=>{throw unavailable('JSON')})
   const token = credentials.access_token
   if (!token) throw deny()
-  const user = await git('https://api.github.com/user',token)
+  const user = await git('https://api.github.com/user',token).catch(e=>{throw e instanceof Problem?e:unavailable('User')})
   if (user.id !== OWNER || user.login !== 'shunpei1130') throw deny()
-  const repo = await git(REPO,token)
+  const repo = await git(REPO,token).catch(e=>{throw e instanceof Problem?e:unavailable('Repo')})
   if (repo.id !== PROJECT || repo.owner?.id !== OWNER || !repo.permissions?.push) throw deny()
   const exp = Date.now() + Math.min(21600,Number(credentials.expires_in) || 21600)*1000
-  return {session:await seal(env,{id:OWNER,exp,token}),exp}
+  const session=await seal(env,{id:OWNER,exp,token}).catch(()=>{throw unavailable('Session')})
+  return {session,exp}
 }
 async function read(path,token) {
   if (!allowedPath(path)) throw deny()
@@ -141,7 +142,7 @@ export default {
       if (url.pathname === '/read') return json({doc:(await read((await body(req)).path,token)).doc})
       throw deny()
     } catch (e) {
-      const err = e instanceof Problem ? e : unavailable()
+      const err = e instanceof Problem ? e : unavailable('処理')
       return json({error:err.message},err.status)
     }
   }
