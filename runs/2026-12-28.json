@@ -306,5 +306,76 @@
       }
     },
     "scope": "企画、制作物、Drive保存、予約照合、投稿、実績取得、Gemini依頼、外部連絡は未実施"
+  },
+  "graphicsTest": {
+    "checkedAt": "2026-12-28T14:04:46+09:00",
+    "status": "成功",
+    "mode": "15時前のためWebブラウザ不要のオフライン描画試験のみ",
+    "sources": {
+      "archive": {
+        "name": "04_動画の描画と音声処理.zip",
+        "sha256": "5311e0d9365073971c90e4214c13d373f6a867d8541eb2c76b128a40a50f11fc",
+        "hashMatched": true
+      },
+      "script": {
+        "name": "06_cloud_canvas.mjs",
+        "sha256": "4e4ecd9187efe3f1245bcfd595bff4661de894914555a8dbcd50c8e20645f928",
+        "hashMatched": true
+      }
+    },
+    "runtime": {
+      "os": "Linux x86_64",
+      "node": "24.24.0",
+      "npm": "11.21.3",
+      "packages": {
+        "webgl-node": "1.7.1",
+        "native-gles": "0.7.4",
+        "@napi-rs/canvas": "1.2.1"
+      },
+      "nativeGlesRelease": {
+        "platform": "linux-x64",
+        "sha256": "56633f6d40408a2fa9f239bf2cf7a6f49505662870b7e8b8a64040469a7f7306",
+        "hashMatched": true
+      },
+      "settings": [
+        "EGL_PLATFORM=surfaceless",
+        "LIBGL_ALWAYS_SOFTWARE=1"
+      ]
+    },
+    "threeD": {
+      "status": "成功",
+      "renderer": "Mesa llvmpipe (LLVM 19.1.7, 256 bits)",
+      "api": "WebGL 2.0 (native-gles)",
+      "tests": [
+        {
+          "threeRevision": "178",
+          "scene": "無地の立方体",
+          "angles": 2,
+          "nonBackgroundPixels": true,
+          "rotationDifference": true
+        },
+        {
+          "threeRevision": "180",
+          "scene": "無地の立方体",
+          "angles": 2,
+          "nonBackgroundPixels": true,
+          "rotationDifference": true
+        }
+      ]
+    },
+    "twoD": {
+      "status": "成功",
+      "engine": "@napi-rs/canvas 1.2.1",
+      "test": "無地の矩形をメモリ上で描画して画素差を確認",
+      "changedPixels": 837
+    },
+    "correctedScript": {
+      "created": true,
+      "name": "06b_cloud_canvas.mjs",
+      "sha256": "0701aea1833de40bf9585843f2e7ace50d0e9c20fc33a3da05b7ba4d4c8e2718",
+      "readBack": "成功",
+      "reason": "probeが本番用日本語フォントへ依存していた点と、同梱Three.js r180の限定エクスポートへ未対応だった点を試験専用分岐で修正。既存ファイルは未変更"
+    },
+    "scope": "実績・企画・投稿用作品・過去作・音声合成・予約・公開・外部連絡・ブラウザ操作・アカウント接続は未実施"
   }
 }
