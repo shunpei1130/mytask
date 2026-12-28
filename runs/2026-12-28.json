@@ -1,0 +1,69 @@
+{
+  "day": "2026-12-28",
+  "updatedAt": "2026-12-28T13:31:22+09:00",
+  "preflight": {
+    "checkedAt": "2026-12-28T13:31:22+09:00",
+    "status": "未確認あり",
+    "checks": {
+      "reviewRead": {
+        "status": "成功",
+        "day": "2026-12-28",
+        "count": 16
+      },
+      "previousFeedbackRead": {
+        "status": "成功",
+        "day": "2026-12-27",
+        "count": 16
+      },
+      "githubDataWrite": {
+        "status": "成功",
+        "branch": "data",
+        "path": "runs/2026-12-28.json"
+      },
+      "operationsSource": {
+        "status": "成功",
+        "modifiedAt": "2026-12-28T08:59:11+09:00"
+      },
+      "cloudProductionDocs": {
+        "status": "成功",
+        "files": 2
+      },
+      "geminiTaskNewScreen": {
+        "status": "成功",
+        "detail": "本人アカウントの新規画面でTask選択を確認"
+      },
+      "museAnalyticsBoard": {
+        "status": "未確認",
+        "reason": "指定URLがMuseログイン画面へ遷移し、管理画面を読取できない"
+      },
+      "museManagementBoard": {
+        "status": "未確認",
+        "reason": "指定URLがMuseログイン画面へ遷移し、管理画面を読取できない"
+      },
+      "ffmpeg": {
+        "status": "成功",
+        "detail": "libx264で短い縦動画のエンコード試験に成功"
+      },
+      "japaneseFonts": {
+        "status": "成功"
+      },
+      "twoD": {
+        "status": "成功",
+        "detail": "Pillowで画像生成と再読に成功"
+      },
+      "webgl": {
+        "status": "未確認",
+        "reason": "クラウドブラウザでWebGL対応は示されるが無効または利用不可"
+      },
+      "voicevox": {
+        "status": "未確認",
+        "reason": "VOICEVOX Coreと音声モデルを実行環境で確認できない"
+      },
+      "museCli061": {
+        "status": "未確認",
+        "reason": "Muse CLI実行ファイルを環境で確認できない"
+      }
+    },
+    "note": "15時前のため事前確認のみ。企画・制作・実績取得・投稿・予約依頼・外部送信は未実施。"
+  }
+}
