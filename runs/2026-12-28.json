@@ -423,6 +423,7 @@
   },
   "afternoon": {
     "startedAt": "2026-12-28T15:00:21+09:00",
+    "completedAt": "2026-12-28T16:44:53+09:00",
     "target": "2026-12-29",
     "updatedAt": "2026-12-28T16:44:53+09:00",
     "metricsRequest": {
@@ -473,7 +474,7 @@
       "videoHashesMatched": 10,
       "videoMusicOriginsMatched": 10,
       "videoPrivateChecksMatched": 10,
-      "listOnly": 2,
+      "listOnly": 0,
       "fullDayFiled": 16,
       "videoReservations": 10,
       "waitingFolders": 0,
