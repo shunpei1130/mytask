@@ -1,7 +1,7 @@
 {
   "day": "2026-12-29",
   "scheduledFor": "2026-12-28",
-  "updatedAt": "2026-12-28T15:37:01+09:00",
+  "updatedAt": "2026-12-28T15:40:14+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -147,8 +147,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sent",
-      "updatedAt": "2026-12-28T15:37:01+09:00",
+      "stage": "confirmed",
+      "updatedAt": "2026-12-28T15:40:14+09:00",
       "answer": "準備の有無と話し方から四つの理由を示す",
       "pause": {
         "reason": "予約作業後の記録保存が本人承認待ち。2本の予約結果の詳細が未照合。",
@@ -300,8 +300,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "sent",
-      "updatedAt": "2026-12-28T15:37:01+09:00",
+      "stage": "confirmed",
+      "updatedAt": "2026-12-28T15:40:14+09:00",
       "answer": "4タイプの別れ際の一言と理由を4位から示す",
       "pause": {
         "reason": "予約作業後の記録保存が本人承認待ち。2本の予約結果の詳細が未照合。",
