@@ -3,7 +3,7 @@ import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from 
 import { SOURCES, lookup, rate, compare, postURL } from './metrics.mjs'
 import { evaluate, nextPlan, currentPlan } from './decisions.mjs'
 import { measurements } from './review-history.mjs'
-import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
+import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox, option } from './ui.mjs'
 import { health, freshness, planRows, pcNotice } from './status.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
@@ -17,7 +17,7 @@ function stats(groups,row) {
     metric?[num(metric+'数',number(metric==='保存'?row.saves:row.comments)),num(metric+'率',percent(rate(row,metric)))]:
     [num('コメント',number(row.comments)),num('保存',number(row.saves))]))
   const summary=meta('公開 '+when(row.publishedAt)+'　計測 '+when(row.measuredAt)+'（'+number(cmp.hours)+'時間後）')
-  const comparison=cmp.viewsN || cmp.rateN
+  const comparison=!row.series?'シリーズ未照合のため、同条件の比較には使いません。':cmp.viewsN || cmp.rateN
     ? '同条件の中央値　再生 '+number(cmp.viewsMedian)+'（'+cmp.viewsN+'本） ・ '+metric+'率 '+percent(cmp.rateMedian)+'（'+cmp.rateN+'本）'+(cmp.provisional?'　暫定':'')
     : '比較できる同シリーズ・同形式・同程度の公開時間の投稿はまだありません。'
   const detail=el('details','',el('summary','','視聴指標と出典'),el('p','',
@@ -48,6 +48,24 @@ export async function metrics(data,active) {
   if (data.feedbackFailed || missed || issues || data.reviewFailed || data.reviewIssues) panel.append(alertBox('一部を照合できませんでした','読み取れない箇所や投稿IDが一致しないものは、集計に含めていません。'))
   const report=docs.find(x=>x.day===day)
   if(report?.note)panel.append(el('p','fine',report.note))
+  const unresolved=docs.flatMap(d=>Array.isArray(d.backfill?.pending)?d.backfill.pending:[])
+    .filter(r=>r&&names[r.account]&&r.day===day)
+  if(unresolved.length) {
+    const box=el('details','period',el('summary','','初回照合で保留した枠　'+unresolved.length+'件'))
+    for(const r of unresolved)box.append(meta(r.time+' '+names[r.account]+' ・ '+r.reason))
+    panel.append(box)
+  }
+  const filters=el('div','filters')
+  const account=el('select')
+  account.setAttribute('aria-label','実績の担当を選ぶ')
+  option(account,'','すべての担当')
+  for(const [id,name] of Object.entries(names))option(account,id,name)
+  const choose=button('3点のみ','',()=>{threeOnly=!threeOnly;filter()})
+  let threeOnly=false
+  const count=meta('')
+  const cards=[]
+  filters.append(account,choose,count)
+  panel.append(filters)
   const grid=el('div','cards')
   for (const item of visible) {
     const rec=reviewed(feedback,item)
@@ -57,8 +75,9 @@ export async function metrics(data,active) {
     const current=currentPlan(data,item)
     if(current?.experiment)card.append(paragraph('今回の変更',current.experiment))
     if(row)card.append(...stats(groups,row))
-    else card.append(meta('公開実績は未取得'))
-    if(filled(item))card.append(paragraph(hold?'3点・判断保留':'次回の判断目安',action))
+    else card.append(meta(unresolved.some(v=>slotId(v)===slotId(item))?'投稿との対応を確認中':'公開実績は未取得'))
+    if(row?.views===0)card.append(meta('再生0回。露出と公開状況を確認するまで、内容の良否は判断できません。'))
+    if(filled(item))card.append(paragraph(hold?'再生数の確認状況':'次回の判断目安',action))
     if (rec?.idea)card.append(paragraph('制作担当の改善案',rec.idea))
     else card.append(meta(data.feedbackFailed?'改善記録を確認できません':filled(item)?'取込待ち':'入力なし'))
     const next=nextPlan(data,item,rec)
@@ -70,21 +89,40 @@ export async function metrics(data,active) {
     const prev=feedback.filter(x=>workId(x)===workId(item) && x.rev!==item.rev)
     if(prev.length)card.append(el('details','',el('summary','','過去の改善案　'+prev.length+'件'),...prev.map(x=>el('p','',(x.score?x.score+'点　':'')+(x.note||'')+'\n'+x.idea))))
     grid.append(card)
+    cards.push({item,card})
   }
   if(!visible.length)grid.append(empty('対象日のレビューはまだありません','実績を照合できた作品から表示します。'))
   panel.append(grid)
   const other=groups.flatMap(rows=>{
     if(rows.some(p=>p.workDay===day && visible.some(e=>workId(e)===workId(p))))return []
-    return rows.filter(p=>jst(p.measuredAt)===day).slice(0,1)
+    return rows.slice(0,1)
   })
-  if (other.length) {
-    panel.append(el('h2','','この日に取得した他の公開投稿'),meta('レビュー対象外の作品も実績に含みます。公開からの経過時間は作品ごとに異なります。'))
-    const more=el('div','cards')
-    for(const post of other.sort((a,b)=>(b.views??-1)-(a.views??-1))) {
-      more.append(el('article','card',el('div','pair',el('strong','',names[post.account]||post.account),tag('公開確認済み','ok')),el('h3','',post.title),...stats(groups,post)))
-    }
-    panel.append(more)
+  const more=el('div','cards')
+  const title=el('summary','')
+  const archive=el('details','period',title,meta('1投稿につき直近の計測値を表示します。公開からの経過時間は作品ごとに異なります。'),more)
+  const renderArchive=()=>{
+    const subset=other.filter(p=>!account.value||p.account===account.value)
+    archive.hidden=threeOnly||!subset.length
+    title.textContent='期間中のほかの公開投稿　'+subset.length+'本'
+    more.replaceChildren()
+    if(!archive.open||archive.hidden)return
+    for(const post of subset.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)))
+      more.append(el('article','card',el('div','pair',el('strong','',names[post.account]||post.account),tag(fmtDate(jst(post.publishedAt)),'blue')),el('h3','',post.title),...stats(groups,post)))
   }
+  function filter() {
+    choose.setAttribute('aria-pressed',String(threeOnly))
+    let shown=0
+    for(const {item,card} of cards) {
+      card.hidden=!!account.value&&account.value!==item.account||threeOnly&&item.score!==3
+      if(!card.hidden)shown++
+    }
+    count.textContent=shown+'本'
+    renderArchive()
+  }
+  account.onchange=filter
+  archive.ontoggle=renderArchive
+  panel.append(archive)
+  filter()
 }
 export function plan(data) {
   renderPlan(data)
