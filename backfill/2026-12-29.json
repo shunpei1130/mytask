@@ -3,6 +3,7 @@
   "from": "2026-12-16",
   "through": "2026-12-29",
   "scope": "初回の公開実績補完のみ",
-  "state": "sending",
-  "startedAt": "2026-12-29T04:33:18Z"
+  "state": "sent",
+  "startedAt": "2026-12-29T04:33:18Z",
+  "confirmedAt": "2026-12-29T13:33:41+09:00"
 }
