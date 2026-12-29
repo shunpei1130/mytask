@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:43:32.000+09:00",
+  "updatedAt": "2026-12-29T15:43:48.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -213,8 +213,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:43:32.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:43:48.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1iOouOhGRf--vC6sMqebWQ0xPPJ5kTE6h",
@@ -247,7 +247,8 @@
       "claim": "2026-12-30/shigeru_oshi/12:30/drive:1s-iwvpTt5CUuxZ8qZJ6M889tPlaHSh56",
       "startedSendingAt": "2026-12-29T15:30:19.000+09:00",
       "sentAt": "2026-12-29T15:31:18.000+09:00",
-      "confirmedAt": "2026-12-29T15:43:32.000+09:00"
+      "confirmedAt": "2026-12-29T15:43:32.000+09:00",
+      "filedAt": "2026-12-29T15:43:48.000+09:00"
     },
     {
       "series": "推し活、ほんの一場面",
@@ -462,8 +463,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:43:32.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:43:48.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jv0JFwuB-AxcCRPzemHP42btWHQ_XsJ-",
@@ -478,7 +479,8 @@
       "claim": "2026-12-30/shigeru_oshi/20:30/drive:1l2TwjzYw6Nu_RSZ6pbuLSkuEkSmm1IWl",
       "startedSendingAt": "2026-12-29T15:30:19.000+09:00",
       "sentAt": "2026-12-29T15:31:18.000+09:00",
-      "confirmedAt": "2026-12-29T15:43:32.000+09:00"
+      "confirmedAt": "2026-12-29T15:43:32.000+09:00",
+      "filedAt": "2026-12-29T15:43:48.000+09:00"
     },
     {
       "series": "もしも推しがいる世界で",
