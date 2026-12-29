@@ -133,6 +133,12 @@ progress::-moz-progress-bar{background:var(--act)}
 .idea b{display:block;color:var(--act);font-size:12px;margin-bottom:3px}
 details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
 details>p{font-size:13px;margin:6px 0;white-space:pre-wrap}
+.review-history{border-top:1px solid var(--line);padding-top:8px;font-size:13px;overflow-wrap:anywhere}
+.review-history summary,.period summary{color:var(--act);padding:5px 0}
+.review-history p{margin:9px 0;white-space:pre-wrap}
+.review-history b{display:block;font-size:12px;color:var(--muted)}
+.period{background:white;border:1px solid var(--line);border-radius:14px;padding:9px 16px;margin:12px 0;font-size:14px}
+.period .pair{border-top:1px solid var(--line);padding:6px 0}
 .tasktitle{font-size:17px;font-weight:700}
 .done .tasktitle{color:var(--muted);text-decoration:line-through}
 .taskbottom{margin-top:auto;display:flex;justify-content:flex-end;gap:7px}

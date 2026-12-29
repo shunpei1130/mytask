@@ -5,6 +5,8 @@ import {readFile} from 'node:fs/promises'
 import {stdin} from 'node:process'
 import {join} from 'node:path'
 import {readCutoff} from './brief.mjs'
+import {metricDays} from '../docs/decisions.mjs'
+import {evidence} from './evidence.mjs'
 import {allowedPath,isDay,jst,offset,FIRST_DAY} from '../docs/core.mjs'
 import {compareReviews,applyReviews,startPlan,advance,register,appendBatch,morning} from './daily.mjs'
 
@@ -25,7 +27,8 @@ export async function loadData(dir,day) {
     }catch{input.unavailable.push(d)}
   }
   input.plan=await get('plans/'+offset(day,1)+'.json')
-  input.metrics=await get('metrics/'+day+'.json')
+  input.metricDocs=await Promise.all(metricDays(day).map(d=>get('metrics/'+d+'.json')))
+  input.metrics=input.metricDocs[0]
   input.at15=await readCutoff(dir,day)
   input.attention=(await get('attention.json'))?.items||[]
   return input
@@ -37,7 +40,8 @@ async function piped(){
   return text.trim()?JSON.parse(text):{}
 }
 const commands={
-  scan:x=>compareReviews(x),
+  scan:x=>{const {eligible,...scan}=compareReviews(x);return scan},
+  evidence:x=>evidence(x,compareReviews(x)),
   apply:x=>applyReviews(x,x.ideas),
   plan:x=>startPlan(x),
   transition:x=>advance(x.plan,x.calendar,x.event),
@@ -48,6 +52,6 @@ const commands={
 const [cmd='scan',dir,day=jst()]=process.argv.slice(2)
 if(!Object.hasOwn(commands,cmd))throw Error('動作を指定してください')
 const source=dir&&dir!=='-'?await loadData(dir,day):{}
-const args=(dir&&dir!=='-'&&['scan','morning'].includes(cmd))?{}:await piped()
+const args=(dir&&dir!=='-'&&['scan','morning','evidence'].includes(cmd))?{}:await piped()
 const output=commands[cmd]({...source,...args})
 process.stdout.write(JSON.stringify(output,null,2)+'\n')

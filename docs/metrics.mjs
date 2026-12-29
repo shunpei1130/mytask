@@ -22,12 +22,13 @@ export function validatePost(p,day) {
   if (!/^[a-z0-9_]+$/.test(p.account) || typeof p.postId!=='string' || !/^\d{12,25}$/.test(p.postId)) invalid('アカウントか投稿IDが不明です')
   if (!instant(p.publishedAt) || !instant(p.measuredAt) || elapsed(p)<0 || jst(p.measuredAt)!==day) invalid('公開日時か計測日時が不正です')
   if (!['video','photo'].includes(p.kind) || typeof p.source!=='string' || !Object.hasOwn(SOURCES,p.source) || !p.title?.trim()) invalid('形式・出典・題名が必要です')
-  if (p.source==='tiktok' && (['completion','averageWatchSeconds','retention3','insightDay'].some(k=>p[k]!=null) ||
+  if (p.source==='tiktok' && (['completion','averageWatchSeconds','retention3','insightDay','averagePhotos','newFollowers'].some(k=>p[k]!=null) ||
     !['views','comments','likes','saves','shares'].some(k=>p[k]!=null))) invalid('公開画面で確認した実数だけを記録してください')
   if (p.version || p.workDay || p.time) {
     if (!p.version || !isDay(p.workDay) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.time) || !p.series || !['コメント','保存'].includes(p.goal)) invalid('元の作品との対応が不明です')
   }
-  for (const k of ['views','likes','comments','saves','shares']) if (p[k]!=null && (!Number.isSafeInteger(p[k]) || p[k]<0)) invalid(k)
+  for (const k of ['views','likes','comments','saves','shares','newFollowers']) if (p[k]!=null && (!Number.isSafeInteger(p[k]) || p[k]<0)) invalid(k)
+  if(p.averagePhotos!=null && (p.kind!=='photo'||!Number.isFinite(p.averagePhotos)||p.averagePhotos<0))invalid('平均閲覧枚数')
   for (const k of ['completion','retention3','averageWatchSeconds']) if (p[k]!=null && (!Number.isFinite(p[k]) || p[k]<0 || (k!=='averageWatchSeconds' && p[k]>100))) invalid(k)
   return p
 }
@@ -37,12 +38,14 @@ export function postURL(p) {
 }
 // A verified public post may have many observations but counts only once.
 export function observations(docs) {
-  const posts=new Map(), conflicting=new Set(), works=new Map()
+  const posts=new Map(), conflicting=new Set(), works=new Map(), ids=new Map()
   let invalid=0
   for (const doc of docs) for (const raw of doc?.posts || []) {
     let p
     try { p=validatePost(raw,doc.day) }catch { invalid++;continue }
     const k=p.account+'/'+p.postId
+    if(ids.has(p.postId)&&ids.get(p.postId)!==k){conflicting.add(k);conflicting.add(ids.get(p.postId))}
+    ids.set(p.postId,k)
     const list=posts.get(k)||[]
     if (list.some(x=>Date.parse(x.publishedAt)!==Date.parse(p.publishedAt) || x.kind!==p.kind || (x.version && p.version && (!sameWork(x,p)||x.workDay!==p.workDay)))) conflicting.add(k)
     if (p.version) {
@@ -62,7 +65,8 @@ export function observations(docs) {
 export function lookup(groups,item,day) {
   // An unlinked observation must not hide or inherit a previously verified work.
   for (const rows of groups) {
-    const match=rows.find(row=>row.workDay===day && sameWork(row,item))
+    const match=rows.find(row=>row.workDay===day && sameWork(row,item) &&
+      (!item.series||item.series===row.series) && (!item.goal||item.goal===row.goal))
     if (match) return match
   }
   return null

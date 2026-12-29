@@ -1,4 +1,5 @@
 import { ratings } from './ratings.mjs'
+import { reviewHistory } from './review-history.mjs'
 import { workId, slotId, driveLink, expected, filled, reviewed, jst, offset } from './core.mjs'
 import { $, el, icon, button, external, empty, intro, meter, header, option, meta, tag, alertBox, errorText } from './ui.mjs'
 import { session, save, draft, read } from './client.mjs'
@@ -28,6 +29,7 @@ function makeCard(data,entry,refreshCount) {
   }
   const sub=el('p','meta sub',entry.series+' ・ '+entry.goal+'狙い')
   const status=el('div','tags')
+  const history=reviewHistory(data,entry)
   const display=el('div','',block,sub)
   const rating=el('div','rating')
   rating.setAttribute('role','group')
@@ -50,6 +52,7 @@ function makeCard(data,entry,refreshCount) {
     for (const b of rating.children) b.setAttribute('aria-pressed',String(+b.value===score))
   }
   function savedLabel() {
+    if(history.open)history.dispatchEvent(new Event('reviewchange'))
     const applied=reviewed(data.feedback,entry)
     stamp.className='stamp'+(filled(entry)?' ok':'')
     stamp.replaceChildren(...(filled(entry)?[icon('check'),'保存済み']:['未入力']))
@@ -157,7 +160,7 @@ function makeCard(data,entry,refreshCount) {
   card.append(display,rating)
   if(editable)card.append(note)
   else if(entry.note)card.append(el('p','memo',entry.note))
-  card.append(message,status)
+  card.append(message,status,history)
   // Only refresh the label. Replacing a textarea here would drop focus or pending IME input.
   card.addEventListener('feedbackchange',()=>{
     if(!busy && !composing && !waiting.has(key) && !differs())savedLabel()

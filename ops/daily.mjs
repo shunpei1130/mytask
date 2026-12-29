@@ -2,6 +2,7 @@
 import { FIRST_DAY, HOME, STAGES, driveLink, expected, filled, isDay, isExempt, jst, offset, publicText, slotId, workId } from '../docs/core.mjs'
 import { instant, observations, validatePost } from '../docs/metrics.mjs'
 import { pcNotice } from '../docs/status.mjs'
+import { evidence as reviewEvidence } from './evidence.mjs'
 
 function check(test,reason) { if(!test)throw Error(reason) }
 function plain(s,n=250) {
@@ -61,7 +62,7 @@ export function register(day,cal,doc,verified) {
 export function compareReviews({day,calendar,reviews={},feedback={},unavailable=[],at15={}}) {
   validateCalendar(calendar)
   check(isDay(day),'対象日を指定')
-  const changes=[],issues=[],today=new Map()
+  const changes=[],issues=[],today=new Map(),eligible=[]
   for(let i=6;i>=0;i--) {
     const d=offset(day,-i)
     if(d<FIRST_DAY)continue
@@ -106,13 +107,14 @@ export function compareReviews({day,calendar,reviews={},feedback={},unavailable=
           continue
         }
         if(i===0)today.set(key,'評価あり')
+        eligible.push({day:d,entry:row})
         if(last && last.rev===row.rev)continue
         changes.push({day:d,id:d+'/'+workId(row)+'/'+row.rev,entry:structuredClone(row)})
       } catch(e) { issues.push({day:d,slot:key,reason:e.message}) }
     }
   }
   const inputs=Object.fromEntries(calendar.slots.map(s=>[slotId(s),isExempt(calendar,day,s)?'先行分・対象外':today.get(slotId(s))||'未確認']))
-  return {changes,issues,inputs}
+  return {changes,issues,inputs,eligible}
 }
 export function goal(day,now) {
   check(isDay(day)&&instant(now)&&Date.parse(now)>=at(day,'15:00'),'15時までは本番反映を行いません')
@@ -135,7 +137,9 @@ export function applyReviews(input,ideas={},now=new Date().toISOString()) {
 }
 export function startPlan(input,now=new Date().toISOString()) {
   const t=goal(input.day,now)
-  const {inputs}=compareReviews(input)
+  const scan=compareReviews(input)
+  const {inputs}=scan
+  const {current}=reviewEvidence(input,scan)
   const {calendar,plan}=input
   check(!plan || (plan.day===t && new Set(plan.slots.map(slotId)).size===plan.slots.length && plan.slots.every(p=>calendar.slots.some(c=>c.slot===p.slot&&slotId(c)===slotId(p)))),'再開対象が一致しません')
   const slots=calendar.slots.map(s=>{
@@ -148,6 +152,7 @@ export function startPlan(input,now=new Date().toISOString()) {
     }
     const row={account:s.account,time:s.time,slot:s.slot,environment:s.account==='dachill_club'?'windows':'cloud',
       input:inputs[key],stage:'pending',updatedAt:now}
+    if(!advance && current[key])row.reviewSource=current[key]
     if(advance) {
       row.advance=true;row.title=advance.title
       if(advance.verifiedStage==='filed'||input.verifiedAdvance?.includes(key))row.stage='filed'
@@ -228,7 +233,7 @@ export function appendBatch(day,previous,rows,calendar,now=new Date().toISOStrin
   for(const p of rows) {
     try {
       check(calendar.slots.some(s=>s.account===p.account),'対象外')
-      const safe=select(p,['account','postId','kind','source','title','publishedAt','measuredAt','views','likes','comments','saves','shares','completion','retention3','averageWatchSeconds','insightDay','workDay','time','version','goal','series'])
+      const safe=select(p,['account','postId','kind','source','title','publishedAt','measuredAt','views','likes','comments','saves','shares','completion','retention3','averageWatchSeconds','averagePhotos','newFollowers','insightDay','workDay','time','version','goal','series'])
       validatePost(safe,day)
       check(Date.parse(safe.measuredAt)<=Date.parse(now) && Date.parse(safe.measuredAt)>=at(day,'15:00'),'現在の計測値を確認できません')
       plain(safe.title,300)

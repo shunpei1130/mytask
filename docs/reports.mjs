@@ -1,9 +1,10 @@
 import { ratings } from './ratings.mjs'
 import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from './core.mjs'
-import { SOURCES, observations, lookup, rate, compare, postURL } from './metrics.mjs'
+import { SOURCES, lookup, rate, compare, postURL } from './metrics.mjs'
+import { evaluate, nextPlan, currentPlan } from './decisions.mjs'
+import { measurements } from './review-history.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
 import { health, freshness, planRows, pcNotice } from './status.mjs'
-import { read } from './client.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
 const percent = v=>v==null?'未取得':number(v)+'%'
@@ -21,36 +22,51 @@ function stats(groups,row) {
     : '比較できる同シリーズ・同形式・同程度の公開時間の投稿はまだありません。'
   const detail=el('details','',el('summary','','視聴指標と出典'),el('p','',
     SOURCES[row.source]+' ・ '+(row.kind==='photo'?'写真':'動画')+'\nいいね '+number(row.likes)+'　保存 '+number(row.saves)+'　コメント '+number(row.comments)+'\n平均視聴 '+(row.averageWatchSeconds==null?'未取得':number(row.averageWatchSeconds)+'秒')+'　完視聴 '+percent(row.completion)+'　3秒維持 '+percent(row.retention3)),
+    meta('シェア '+number(row.shares)+'　新規フォロワー '+number(row.newFollowers)+(row.kind==='photo'?'　平均閲覧枚数 '+number(row.averagePhotos):'')),
     row.insightDay?meta('視聴指標の更新日 '+row.insightDay):null,external(postURL(row),'公開投稿を開く ↗','small'))
   return [notes,summary,meta(comparison),detail]
 }
 export async function metrics(data,active) {
   const {day,calendar,entries,feedback,names}=data
   const panel=$('panel')
-  const latest=day>jst()?day:[offset(day,6),jst()].sort()[0]
-  const dates=Array.from({length:7},(_,i)=>offset(latest,-i)).filter(d=>d>='2026-12-26' && d<=jst())
-  const res=await Promise.allSettled(dates.map(d=>read('metrics/'+d+'.json')))
+  const {docs,groups,issues,missed,end}=await measurements(day,calendar)
   if(!active())return
-  const docs=res.filter((r,i)=>r.status==='fulfilled'&&r.value?.day===dates[i]&&Array.isArray(r.value.posts)).map(r=>r.value)
-  const {groups,issues}=observations(docs)
-  const missed=res.some((r,i)=>r.status==='rejected' || r.value && (r.value.day!==dates[i] || !Array.isArray(r.value.posts)))
   const visible=expected(calendar,day).map(s=>entries.find(e=>slotId(e)===slotId(s))).filter(Boolean)
   const matched=visible.filter(e=>lookup(groups,e,day)).length
   const head=intro('実績と改善','評価した作品に公開後の実績を照合。比較対象が5本未満の指標は暫定です。',meter(matched,visible.length,'実績を照合'))
   panel.replaceChildren(head)
+  const held=visible.filter(item=>evaluate(groups,item,day).hold)
+  const three=visible.filter(item=>item.score===3)
+  const brief=el('details','period',el('summary','',fmtDate(offset(end,-13))+'〜'+fmtDate(end)+'の公開実績　'+groups.length+'本を確認'))
+  brief.append(meta('公開投稿IDごとに1本。未取得分を除き、同じ投稿の複数回の計測はまとめています。'))
+  for(const id of new Set(calendar.slots.map(s=>s.account))) {
+    const count=groups.filter(([p])=>p.account===id).length
+    brief.append(el('div','pair',names[id],el('b','',count?count+'本':'未取得')))
+  }
+  panel.append(brief)
+  if(three.length)panel.append(meta('3点の'+three.length+'本のうち、判断保留 '+held.length+'本 ・ 同条件で比較可能 '+(three.length-held.length)+'本'))
   if (data.feedbackFailed || missed || issues || data.reviewFailed || data.reviewIssues) panel.append(alertBox('一部を照合できませんでした','読み取れない箇所や投稿IDが一致しないものは、集計に含めていません。'))
   const report=docs.find(x=>x.day===day)
   if(report?.note)panel.append(el('p','fine',report.note))
   const grid=el('div','cards')
   for (const item of visible) {
     const rec=reviewed(feedback,item)
-    const row=lookup(groups,item,day)
+    const {row,action,hold}=evaluate(groups,item,day)
     const card=el('article','card',header(item,names[item.account],tag(item.score?item.score+'点・'+ratings[item.score][0]:filled(item)?'メモのみ':'未入力','blue')),el('h3','',item.title))
     if (item.note)card.append(el('p','memo',item.note))
+    const current=currentPlan(data,item)
+    if(current?.experiment)card.append(paragraph('今回の変更',current.experiment))
     if(row)card.append(...stats(groups,row))
     else card.append(meta('公開実績は未取得'))
-    if (rec?.idea)card.append(paragraph('次に試すこと',rec.idea))
+    if(filled(item))card.append(paragraph(hold?'3点・判断保留':'次回の判断目安',action))
+    if (rec?.idea)card.append(paragraph('制作担当の改善案',rec.idea))
     else card.append(meta(data.feedbackFailed?'改善記録を確認できません':filled(item)?'取込待ち':'入力なし'))
+    const next=nextPlan(data,item,rec)
+    if(next) {
+      card.append(paragraph('翌日の制作記録（'+STAGES[next.stage]+'）',next.title+'\n'+next.experiment))
+      const after=lookup(groups,next,data.plan.day)
+      if(after)card.append(meta('翌日の結果　再生数 '+number(after.views)+' ・ '+after.goal+'率 '+percent(rate(after))+'（'+when(after.measuredAt)+' 計測）'))
+    }
     const prev=feedback.filter(x=>workId(x)===workId(item) && x.rev!==item.rev)
     if(prev.length)card.append(el('details','',el('summary','','過去の改善案　'+prev.length+'件'),...prev.map(x=>el('p','',(x.score?x.score+'点　':'')+(x.note||'')+'\n'+x.idea))))
     grid.append(card)

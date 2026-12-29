@@ -1,5 +1,7 @@
 // One read-only snapshot for the existing jobs. Never email, post or write to GitHub.
 import { ratings } from '../docs/ratings.mjs'
+import { metricDays } from '../docs/decisions.mjs'
+import { evidence } from './evidence.mjs'
 import { readFile } from 'node:fs/promises'
 import { join,resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -29,7 +31,7 @@ export function wanted(mode,day){
     add('runs',offset(day,-1))
   }else{
     add('plans',offset(day,1))
-    add('metrics',day)
+    for (const d of metricDays(day))add('metrics',d)
     for(let i=0;i<7;i++)for(const kind of ['reviews','feedback'])add(kind,offset(day,-i))
   }
   return [...set]
@@ -84,7 +86,10 @@ export async function brief(mode,day,load,at15={}) {
     input.reviews[d]=get('reviews',d)
     input.feedback[d]=get('feedback',d)
   }
-  const {changes,issues,inputs}=compareReviews(input)
+  const scan=compareReviews(input)
+  const {changes,issues,inputs}=scan
+  input.metricDocs=metricDays(day).map(d=>get('metrics',d)).filter(Boolean)
+  for(const doc of input.metricDocs)if(!Array.isArray(doc.posts))unread.push(path('metrics',doc.day))
   const byDay={}
   for (const {day:d,entry:e} of changes) {
     const {rev,score,note,keep,change,title,series,goal}=e
@@ -95,7 +100,7 @@ export async function brief(mode,day,load,at15={}) {
     metrics:metrics===undefined?'unavailable':metrics?.batch?.finishedAt?'finished':metrics?.batch?.startedAt?'verify':'check',
     plan:plan===undefined?'unavailable':plan===null?'new':'resume',
     scoreGuide:Object.fromEntries(Object.entries(ratings).map(([n,[,meaning]])=>[n,meaning])),
-    changes:changes.length,byDay,inputs,issues}
+    evidence:evidence(input,scan),changes:changes.length,byDay,inputs,issues}
 }
 
 export async function readCutoff(dir,day) {
