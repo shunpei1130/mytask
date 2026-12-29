@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:31:18.000+09:00",
+  "updatedAt": "2026-12-29T15:34:29.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -14,8 +14,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jpXL1tvHA15pr01ozX5irhbbySMiOKjd",
@@ -113,8 +113,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
@@ -155,8 +155,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
@@ -243,8 +243,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
@@ -313,8 +313,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1rVMWfjfDdaYjAqv0RvLZPeDa_G0qPIBW",
@@ -375,8 +375,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
@@ -399,8 +399,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
@@ -451,8 +451,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "creating",
-      "updatedAt": "2026-12-29T15:16:12.000+09:00",
+      "stage": "created",
+      "updatedAt": "2026-12-29T15:34:29.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1Jzyvk8LQateLa0wx_gtgyQqIpoOduhgF",
