@@ -3,7 +3,15 @@
   "from": "2026-12-16",
   "through": "2026-12-29",
   "scope": "初回の公開実績補完のみ",
-  "state": "sent",
+  "state": "received",
   "startedAt": "2026-12-29T04:33:18Z",
-  "confirmedAt": "2026-12-29T13:33:41+09:00"
+  "confirmedAt": "2026-12-29T13:33:41+09:00",
+  "completedAt": "2026-12-29T04:46:18Z",
+  "accounts": 8,
+  "reported": 181,
+  "imported": 169,
+  "reviewMatches": 40,
+  "excluded": 12,
+  "pending": 14,
+  "reauthNeeded": 0
 }
