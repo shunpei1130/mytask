@@ -1,21 +1,21 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:05:16.000+09:00",
+  "updatedAt": "2026-12-29T15:11:13.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "会場の入場口、駅から見えるのに入れない？",
+      "opening": "柵の向こうの入口と手元の案内図",
+      "experiment": "駅名より先に券面のゲート名を映す",
       "goal": "保存",
       "account": "mobby_oshi",
       "time": "08:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jpXL1tvHA15pr01ozX5irhbbySMiOKjd",
@@ -41,21 +41,23 @@
         "averagePhotos": null,
         "shares": null,
         "newFollowers": null
-      }
+      },
+      "answer": "ゲート名・指定経路・集合場所を出発前に照合",
+      "motive": "出発直前に見返せる3項目"
     },
     {
       "series": "推し活の困った、モビーが直す",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "銀テは1本、書いてある公演名はゼロ",
+      "opening": "無地の銀テと空の公演欄",
+      "experiment": "銀テが伸びて日付に重なる動きで始める",
       "goal": "コメント",
       "account": "matsuru_mobby",
       "time": "10:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
@@ -81,7 +83,9 @@
         "averagePhotos": null,
         "shares": 0,
         "newFollowers": 0
-      }
+      },
+      "answer": "拾った日の写真に公演名を添える開発案",
+      "motive": "何本の銀テが行き先不明か"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -100,17 +104,17 @@
     },
     {
       "series": "推しに言えなかったこと",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推しが手話でありがとうを返してくれた",
+      "opening": "手を振る代わりに便箋に手を置く",
+      "experiment": "返せなかった言葉を先に一行見せる",
       "goal": "コメント",
       "account": "oshiponte",
       "time": "11:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
@@ -136,21 +140,23 @@
         "averagePhotos": null,
         "shares": 0,
         "newFollowers": 0
-      }
+      },
+      "answer": "架空の手紙で次は私から伝えたいと返す",
+      "motive": "自分が返せなかった一言"
     },
     {
       "series": "今日のモビー",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きな子の分だけ雪だるまが小さい",
+      "opening": "雪玉を隠すモビーの手元に寄る",
+      "experiment": "上部の創作帯を外しシリーズ名は小物に移す",
       "goal": "コメント",
       "account": "mobbyofficial",
       "time": "12:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
@@ -176,21 +182,23 @@
         "averagePhotos": null,
         "shares": 0,
         "newFollowers": 0
-      }
+      },
+      "answer": "小さい方は相手の手のひらに載せるため。創作と末尾で示す",
+      "motive": "好きな人のために変えたこと"
     },
     {
       "series": "これ、何モビー？",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "休み時間に人が集まる順",
+      "opening": "机の周りにキャラと色分けした4段",
+      "experiment": "各段の説明を短い一言に絞る",
       "goal": "コメント",
       "account": "shigeru_oshi",
       "time": "12:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1iOouOhGRf--vC6sMqebWQ0xPPJ5kTE6h",
@@ -216,21 +224,23 @@
         "averagePhotos": null,
         "shares": 0,
         "newFollowers": 0
-      }
+      },
+      "answer": "話題を作る・誘う・聞く・待つの4通りを予想",
+      "motive": "自分の机に集まる理由との違い"
     },
     {
       "series": "推し活、ほんの一場面",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "初ライブの半券が消えた",
+      "opening": "空の手に落ちる白い紙",
+      "experiment": "落ちた物を先に大写しする",
       "goal": "コメント",
       "account": "matsuru_mobby_kun",
       "time": "13:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
@@ -256,21 +266,23 @@
         "averagePhotos": null,
         "shares": null,
         "newFollowers": null
-      }
+      },
+      "answer": "隣の子が拾った紙は、自分が落とした初ライブの半券",
+      "motive": "半券を何枚残しているか"
     },
     {
       "series": "恋のタイプ診断",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きな人から「今から会える？」",
+      "opening": "夜空の中央に突然の誘いと二択",
+      "experiment": "二択の答えを待ち合わせ前のしぐさで示す",
       "goal": "コメント",
       "account": "chokan_uranai",
       "time": "17:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1u4fL5U_XqX6nWbEE2JPsTdp2gDdJU2rL",
@@ -278,21 +290,23 @@
         "score": 5,
         "hold": false,
         "action": "仕上がりを維持する"
-      }
+      },
+      "answer": "返答と身支度の組合せで4タイプ",
+      "motive": "返事と本心が違う瞬間"
     },
     {
       "series": "もしも遠征先でやらかしたら",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "会場名は合ってるのに、列がない",
+      "opening": "同じ建物の大ホールと小ホールの矢印",
+      "experiment": "案内板を先に見せて間違いを探せるようにする",
       "goal": "コメント",
       "account": "mobby_oshi",
       "time": "18:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1rVMWfjfDdaYjAqv0RvLZPeDa_G0qPIBW",
@@ -300,21 +314,23 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "券面の小ホールを見つけて正しい列へ",
+      "motive": "自分が並び間違えた場所"
     },
     {
       "series": "モビーの推し活アプリ工場",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "グッズの予約、受け取りはいつ？",
+      "opening": "購入済みと未受取の札が一緒に落ちる",
+      "experiment": "受取前後の札を同時に見せる",
       "goal": "コメント",
       "account": "matsuru_mobby",
       "time": "18:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
@@ -322,7 +338,9 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "受取月ごとに未受取だけ残す試作",
+      "motive": "次に絞りたい項目"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
@@ -340,17 +358,17 @@
     },
     {
       "series": "推しに手紙が届くまで",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推しの住所、封筒に書くの？",
+      "opening": "宛名欄で止まるペン",
+      "experiment": "説明部分のテンポを前作比1.3倍で試聴し間を調整",
       "goal": "保存",
       "account": "oshiponte",
       "time": "19:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
@@ -358,21 +376,23 @@
         "score": 2,
         "hold": false,
         "action": "複数の修正点を整理し、優先順に直す"
-      }
+      },
+      "answer": "対象者確認・購入・案内先へ返送の順に見せる",
+      "motive": "投函前の宛先確認"
     },
     {
       "series": "今日のモビー",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きな人にだけ半分こができない",
+      "opening": "二つに割ったクッキーを何度も見比べる",
+      "experiment": "独自のモビー語と日本語字幕で伝える",
       "goal": "コメント",
       "account": "mobbyofficial",
       "time": "20:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
@@ -380,21 +400,23 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "大きい方を渡そうと迷い、結局両方差し出す創作",
+      "motive": "好きな人にどちらを渡すか"
     },
     {
-      "series": "モビー図鑑",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "series": "モビー別の反応",
+      "title": "テスト返却で最初に見る場所",
+      "opening": "答案の赤丸と4タイプの視線",
+      "experiment": "1段1動作に減らし一覧と理由を分ける",
       "goal": "保存",
       "account": "shigeru_oshi",
       "time": "20:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jv0JFwuB-AxcCRPzemHP42btWHQ_XsJ-",
@@ -402,21 +424,23 @@
         "score": 2,
         "hold": false,
         "action": "複数の修正点を整理し、優先順に直す"
-      }
+      },
+      "answer": "点数・平均・間違い・友達の顔を4段で比較",
+      "motive": "返却日に友達と見比べる早見表"
     },
     {
       "series": "もしも推しがいる世界で",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "もしも推しの声でしか開かない貯金箱があったら",
+      "opening": "鍵穴のない箱と最後の硬貨",
+      "experiment": "冒頭から箱の開かない音を聞かせる",
       "goal": "コメント",
       "account": "matsuru_mobby_kun",
       "time": "21:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1Jzyvk8LQateLa0wx_gtgyQqIpoOduhgF",
@@ -424,21 +448,23 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "録音には反応せずライブ会場の第一声で開き次の遠征費が出る",
+      "motive": "次の現場にいくら貯めるか"
     },
     {
       "series": "恋のタイプ別ランキング",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きなのに脈なしに見える順",
+      "opening": "そっけない返事と本音を上下に置く",
+      "experiment": "損をしそうな行動を冒頭に置き、嫌われるとは断定しない",
       "goal": "コメント",
       "account": "chokan_uranai",
       "time": "21:45",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-29T15:05:16.000+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-29T15:11:13.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1kPQ6cgpp2J0CyRO7y5TjKqBZzsGi5hqI",
@@ -446,7 +472,9 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "二択から4タイプを判別し誤解される理由を4位から1位まで示す",
+      "motive": "実際に誤解されたひと言"
     }
   ]
 }
