@@ -1,4 +1,5 @@
 // One read-only snapshot for the existing jobs. Never email, post or write to GitHub.
+import { ratings } from '../docs/ratings.mjs'
 import { readFile } from 'node:fs/promises'
 import { join,resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -93,6 +94,7 @@ export async function brief(mode,day,load,at15={}) {
   return {...out,target:t,started:run?.afternoon?.startedAt??null,
     metrics:metrics===undefined?'unavailable':metrics?.batch?.finishedAt?'finished':metrics?.batch?.startedAt?'verify':'check',
     plan:plan===undefined?'unavailable':plan===null?'new':'resume',
+    scoreGuide:Object.fromEntries(Object.entries(ratings).map(([n,[,meaning]])=>[n,meaning])),
     changes:changes.length,byDay,inputs,issues}
 }
 

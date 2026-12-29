@@ -1,3 +1,4 @@
+import { ratings } from './ratings.mjs'
 import { workId, slotId, driveLink, expected, filled, reviewed, jst, offset } from './core.mjs'
 import { $, el, icon, button, external, empty, intro, meter, header, option, meta, tag, alertBox, errorText } from './ui.mjs'
 import { session, save, draft, read } from './client.mjs'
@@ -46,7 +47,7 @@ function makeCard(data,entry,refreshCount) {
   note.value=restored?restored.note:entry.note
   const differs=()=>score!==entry.score || note.value!==entry.note
   function updateButtons() {
-    for (const b of rating.children) b.setAttribute('aria-pressed',String(+b.textContent===score))
+    for (const b of rating.children) b.setAttribute('aria-pressed',String(+b.value===score))
   }
   function savedLabel() {
     const applied=reviewed(data.feedback,entry)
@@ -141,7 +142,10 @@ function makeCard(data,entry,refreshCount) {
   }
   for(let n=1;n<=5;n++) {
     const b=button(String(n),'',()=>{score=n;dirty()})
-    b.setAttribute('aria-label',n+'点')
+    const [label,meaning]=ratings[n]
+    b.value=String(n)
+    b.append(el('small','',label))
+    b.setAttribute('aria-label',n+'点 '+meaning)
     b.disabled=!editable
     rating.append(b)
   }
@@ -177,6 +181,11 @@ export function reviews(data) {
   measure()
   const guide=session()?'作品名でDriveを開けます。点数・メモは片方だけでも自動保存されます。':'作品名でDriveを開けます。点数やメモは本人のGitHubログインで編集できます。'
   panel.replaceChildren(intro('TikTokのレビュー',guide,box))
+  const scale=el('section','scale',el('h3','','点数の目安'))
+  for(const [n,[,meaning]] of Object.entries(ratings)) {
+    scale.append(el('p','',el('b','',n+'点'),meaning))
+  }
+  panel.append(scale)
   if(reviewFailed) {panel.append(alertBox('評価を読み込めませんでした','再読み込みしてください。'));return}
   if(data.reviewIssues)panel.append(alertBox('照合が必要な記録が '+data.reviewIssues+' 件あります','作品の版や素材を特定できない記録だけ、入力を保留しています。'))
   const skip=calendar.slots.length-slots.length

@@ -1,3 +1,4 @@
+import { ratings } from './ratings.mjs'
 import { STAGES, slotId, expected, reviewed, filled, offset, jst, workId } from './core.mjs'
 import { SOURCES, observations, lookup, rate, compare, postURL } from './metrics.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox } from './ui.mjs'
@@ -44,7 +45,7 @@ export async function metrics(data,active) {
   for (const item of visible) {
     const rec=reviewed(feedback,item)
     const row=lookup(groups,item,day)
-    const card=el('article','card',header(item,names[item.account],tag(item.score?item.score+'点':filled(item)?'メモのみ':'未入力','blue')),el('h3','',item.title))
+    const card=el('article','card',header(item,names[item.account],tag(item.score?item.score+'点・'+ratings[item.score][0]:filled(item)?'メモのみ':'未入力','blue')),el('h3','',item.title))
     if (item.note)card.append(el('p','memo',item.note))
     if(row)card.append(...stats(groups,row))
     else card.append(meta('公開実績は未取得'))
