@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:28:12.000+09:00",
+  "updatedAt": "2026-12-29T15:30:19.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -197,8 +197,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:28:12.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:30:19.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1iOouOhGRf--vC6sMqebWQ0xPPJ5kTE6h",
@@ -227,7 +227,9 @@
       },
       "answer": "話題を作る・誘う・聞く・待つの4通りを予想",
       "motive": "自分の机に集まる理由との違い",
-      "version": "drive:1s-iwvpTt5CUuxZ8qZJ6M889tPlaHSh56"
+      "version": "drive:1s-iwvpTt5CUuxZ8qZJ6M889tPlaHSh56",
+      "claim": "2026-12-30/shigeru_oshi/12:30/drive:1s-iwvpTt5CUuxZ8qZJ6M889tPlaHSh56",
+      "startedSendingAt": "2026-12-29T15:30:19.000+09:00"
     },
     {
       "series": "推し活、ほんの一場面",
@@ -282,8 +284,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:28:12.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:30:19.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1u4fL5U_XqX6nWbEE2JPsTdp2gDdJU2rL",
@@ -294,7 +296,9 @@
       },
       "answer": "返答と身支度の組合せで4タイプ",
       "motive": "返事と本心が違う瞬間",
-      "version": "drive:1hd5nlfYLA-0NXuDThVnMQmgbO-jeDLiX"
+      "version": "drive:1hd5nlfYLA-0NXuDThVnMQmgbO-jeDLiX",
+      "claim": "2026-12-30/chokan_uranai/17:30/drive:1hd5nlfYLA-0NXuDThVnMQmgbO-jeDLiX",
+      "startedSendingAt": "2026-12-29T15:30:19.000+09:00"
     },
     {
       "series": "もしも遠征先でやらかしたら",
@@ -417,8 +421,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:28:12.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:30:19.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jv0JFwuB-AxcCRPzemHP42btWHQ_XsJ-",
@@ -429,7 +433,9 @@
       },
       "answer": "点数・平均・間違い・友達の顔を4段で比較",
       "motive": "返却日に友達と見比べる早見表",
-      "version": "drive:1l2TwjzYw6Nu_RSZ6pbuLSkuEkSmm1IWl"
+      "version": "drive:1l2TwjzYw6Nu_RSZ6pbuLSkuEkSmm1IWl",
+      "claim": "2026-12-30/shigeru_oshi/20:30/drive:1l2TwjzYw6Nu_RSZ6pbuLSkuEkSmm1IWl",
+      "startedSendingAt": "2026-12-29T15:30:19.000+09:00"
     },
     {
       "series": "もしも推しがいる世界で",
@@ -466,8 +472,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:28:12.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:30:19.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1kPQ6cgpp2J0CyRO7y5TjKqBZzsGi5hqI",
@@ -478,7 +484,9 @@
       },
       "answer": "二択から4タイプを判別し誤解される理由を4位から1位まで示す",
       "motive": "実際に誤解されたひと言",
-      "version": "drive:1Xu-9M7IQzGgkYwT17GOCKvsghKDPTnOe"
+      "version": "drive:1Xu-9M7IQzGgkYwT17GOCKvsghKDPTnOe",
+      "claim": "2026-12-30/chokan_uranai/21:45/drive:1Xu-9M7IQzGgkYwT17GOCKvsghKDPTnOe",
+      "startedSendingAt": "2026-12-29T15:30:19.000+09:00"
     }
   ]
 }
