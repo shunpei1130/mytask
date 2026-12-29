@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:42:32.000+09:00",
+  "updatedAt": "2026-12-29T15:43:01.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -14,8 +14,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1jpXL1tvHA15pr01ozX5irhbbySMiOKjd",
@@ -44,7 +44,9 @@
       },
       "answer": "ゲート名・指定経路・集合場所を出発前に照合",
       "motive": "出発直前に見返せる3項目",
-      "version": "drive:110MJzRTrlQZzulVzOUAolRGkis-HeLVY"
+      "version": "drive:110MJzRTrlQZzulVzOUAolRGkis-HeLVY",
+      "claim": "2026-12-30/mobby_oshi/08:00/drive:110MJzRTrlQZzulVzOUAolRGkis-HeLVY",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "推し活の困った、モビーが直す",
@@ -57,8 +59,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:42:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
@@ -87,7 +89,9 @@
       },
       "answer": "拾った日の写真に公演名を添える開発案",
       "motive": "何本の銀テが行き先不明か",
-      "version": "drive:1z00l0SaHni2oy1WYLQ3ZZyQv1wg-dgK2"
+      "version": "drive:1z00l0SaHni2oy1WYLQ3ZZyQv1wg-dgK2",
+      "claim": "2026-12-30/matsuru_mobby/10:30/drive:1z00l0SaHni2oy1WYLQ3ZZyQv1wg-dgK2",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -115,8 +119,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
@@ -145,7 +149,9 @@
       },
       "answer": "架空の手紙で次は私から伝えたいと返す",
       "motive": "自分が返せなかった一言",
-      "version": "drive:1ydzOxKSOeu4l3QnyERAH7JFqpisdGcSF"
+      "version": "drive:1ydzOxKSOeu4l3QnyERAH7JFqpisdGcSF",
+      "claim": "2026-12-30/oshiponte/11:30/drive:1ydzOxKSOeu4l3QnyERAH7JFqpisdGcSF",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "今日のモビー",
@@ -158,8 +164,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
@@ -188,7 +194,9 @@
       },
       "answer": "小さい方は相手の手のひらに載せるため。創作と末尾で示す",
       "motive": "好きな人のために変えたこと",
-      "version": "drive:1KAU_LQZhXiulpj_5fYMoIbfHTAymPD49"
+      "version": "drive:1KAU_LQZhXiulpj_5fYMoIbfHTAymPD49",
+      "claim": "2026-12-30/mobbyofficial/12:00/drive:1KAU_LQZhXiulpj_5fYMoIbfHTAymPD49",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "これ、何モビー？",
@@ -247,8 +255,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
@@ -277,7 +285,9 @@
       },
       "answer": "隣の子が拾った紙は、自分が落とした初ライブの半券",
       "motive": "半券を何枚残しているか",
-      "version": "drive:1pgTVp4EdiGJN2GdW2ti0F-zEX69mGXQR"
+      "version": "drive:1pgTVp4EdiGJN2GdW2ti0F-zEX69mGXQR",
+      "claim": "2026-12-30/matsuru_mobby_kun/13:00/drive:1pgTVp4EdiGJN2GdW2ti0F-zEX69mGXQR",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "恋のタイプ診断",
@@ -320,8 +330,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1rVMWfjfDdaYjAqv0RvLZPeDa_G0qPIBW",
@@ -332,7 +342,9 @@
       },
       "answer": "券面の小ホールを見つけて正しい列へ",
       "motive": "自分が並び間違えた場所",
-      "version": "drive:1ONMAskOSEKAxb2T4GrqYUuMyWUcWv8i_"
+      "version": "drive:1ONMAskOSEKAxb2T4GrqYUuMyWUcWv8i_",
+      "claim": "2026-12-30/mobby_oshi/18:00/drive:1ONMAskOSEKAxb2T4GrqYUuMyWUcWv8i_",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "モビーの推し活アプリ工場",
@@ -345,8 +357,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:42:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
@@ -357,7 +369,9 @@
       },
       "answer": "受取月ごとに未受取だけ残す試作",
       "motive": "次に絞りたい項目",
-      "version": "drive:1SZMOvxWGXl9NGOwEjttJUltbbxK8s7pt"
+      "version": "drive:1SZMOvxWGXl9NGOwEjttJUltbbxK8s7pt",
+      "claim": "2026-12-30/matsuru_mobby/18:30/drive:1SZMOvxWGXl9NGOwEjttJUltbbxK8s7pt",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
@@ -384,8 +398,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
@@ -396,7 +410,9 @@
       },
       "answer": "対象者確認・購入・案内先へ返送の順に見せる",
       "motive": "投函前の宛先確認",
-      "version": "drive:1p4SCvXZumbYdHCDg38p4DzjT9DuJ2lka"
+      "version": "drive:1p4SCvXZumbYdHCDg38p4DzjT9DuJ2lka",
+      "claim": "2026-12-30/oshiponte/19:30/drive:1p4SCvXZumbYdHCDg38p4DzjT9DuJ2lka",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "今日のモビー",
@@ -409,8 +425,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
@@ -421,7 +437,9 @@
       },
       "answer": "大きい方を渡そうと迷い、結局両方差し出す創作",
       "motive": "好きな人にどちらを渡すか",
-      "version": "drive:1lYzfcmss3f7M6ZlGYKm0ThkKJIEQNrAn"
+      "version": "drive:1lYzfcmss3f7M6ZlGYKm0ThkKJIEQNrAn",
+      "claim": "2026-12-30/mobbyofficial/20:00/drive:1lYzfcmss3f7M6ZlGYKm0ThkKJIEQNrAn",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "モビー別の反応",
@@ -462,8 +480,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "ready",
-      "updatedAt": "2026-12-29T15:41:32.000+09:00",
+      "stage": "sending",
+      "updatedAt": "2026-12-29T15:43:01.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1Jzyvk8LQateLa0wx_gtgyQqIpoOduhgF",
@@ -474,7 +492,9 @@
       },
       "answer": "録音には反応せずライブ会場の第一声で開き次の遠征費が出る",
       "motive": "次の現場にいくら貯めるか",
-      "version": "drive:1jXEy4T94m1HgUCn9TyfPNMIx72YU8qZR"
+      "version": "drive:1jXEy4T94m1HgUCn9TyfPNMIx72YU8qZR",
+      "claim": "2026-12-30/matsuru_mobby_kun/21:00/drive:1jXEy4T94m1HgUCn9TyfPNMIx72YU8qZR",
+      "startedSendingAt": "2026-12-29T15:43:01.000+09:00"
     },
     {
       "series": "恋のタイプ別ランキング",
