@@ -1,0 +1,173 @@
+{
+  "day": "2026-12-29",
+  "records": [
+    {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "version": "drive:1jpXL1tvHA15pr01ozX5irhbbySMiOKjd",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "駅名より先に券面のゲート名を映す",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "10:30",
+      "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "銀テが伸びて日付に重なる動きで始める",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "11:30",
+      "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "返せなかった言葉を先に一行見せる",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "12:00",
+      "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
+      "rev": 5,
+      "score": 4,
+      "note": "おしい！今日の創作みたいなヘッダー？のようなやつ無くせばよい。テーマとか内容はすごくいい。",
+      "keep": [],
+      "change": [],
+      "idea": "上部の創作帯を外しシリーズ名は小物に移す",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "12:30",
+      "version": "drive:1iOouOhGRf--vC6sMqebWQ0xPPJ5kTE6h",
+      "rev": 3,
+      "score": 5,
+      "note": "画像1枚の文字数が少し多い。内容はいい。",
+      "keep": [],
+      "change": [],
+      "idea": "各段の説明を短い一言に絞る",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "13:00",
+      "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "落ちた物を先に大写しする",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "17:30",
+      "version": "drive:1u4fL5U_XqX6nWbEE2JPsTdp2gDdJU2rL",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "二択の答えを待ち合わせ前のしぐさで示す",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "mobby_oshi",
+      "time": "18:00",
+      "version": "drive:1rVMWfjfDdaYjAqv0RvLZPeDa_G0qPIBW",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "案内板を先に見せて間違いを探せるようにする",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "18:30",
+      "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "受取前後の札を同時に見せる",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "19:30",
+      "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
+      "rev": 3,
+      "score": 2,
+      "note": "1.3倍に動画の速度上げたい。話すスピードが遅い",
+      "keep": [],
+      "change": [],
+      "idea": "説明部分のテンポを前作比1.3倍で試聴し間を調整",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "20:00",
+      "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
+      "rev": 10,
+      "score": 3,
+      "note": "1個のアイディアだが、話すのはちゃんと日本語じゃなくてよくわからないモビー語みたいなイメージはミニオンの声みたいな。我々は字幕を見て内容を理解した方が面白いかも。次回試そう。",
+      "keep": [],
+      "change": [],
+      "idea": "独自のモビー語と日本語字幕で伝える",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "20:30",
+      "version": "drive:1jv0JFwuB-AxcCRPzemHP42btWHQ_XsJ-",
+      "rev": 4,
+      "score": 2,
+      "note": "1枚あたりの文字数が多い。内容はいい。",
+      "keep": [],
+      "change": [],
+      "idea": "1段1動作に減らし一覧と理由を分ける",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "21:00",
+      "version": "drive:1Jzyvk8LQateLa0wx_gtgyQqIpoOduhgF",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "冒頭から箱の開かない音を聞かせる",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "21:45",
+      "version": "drive:1kPQ6cgpp2J0CyRO7y5TjKqBZzsGi5hqI",
+      "rev": 5,
+      "score": 3,
+      "note": "もっとスクロールしたら今日絶対に好きな人に嫌われる、みたいなネガティブパワーで止めるの次やってみよう。",
+      "keep": [],
+      "change": [],
+      "idea": "損をしそうな行動を冒頭に置き、嫌われるとは断定しない",
+      "appliedAt": "2026-12-29T15:11:07.000+09:00"
+    }
+  ]
+}
