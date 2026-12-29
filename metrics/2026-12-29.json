@@ -1,6 +1,6 @@
 {
   "day": "2026-12-29",
-  "note": "12/16〜29の初回補完。8担当の報告181本から12本を照合保留とし、169本を追加。うち本人レビューの作品版と一致したのは40本。担当ごとに計測終了時刻を記載。 午後8担当97件。12/23〜29公開分、各担当の計測終了時刻を記載。補完保留14枠の公開ID・題名を再確認。版未確定は関連付け保留。朗読は7件とも公開範囲は全員、再生0、適格性は未確認。",
+  "note": "12/16〜29の初回補完。8担当の報告181本から12本を照合保留とし、169本を追加。うち本人レビューの作品版と一致したのは40本。担当ごとに計測終了時刻を記載。 午後8担当97件。12/23〜29公開分、各担当の計測終了時刻を記載。補完保留14枠の公開ID・題名を再確認。版未確定は関連付け保留。朗読は7件とも公開範囲は全員、再生0、適格性は未確認。 午後の再照合で投稿情報のキャプション・実素材・担当・日時・形式を確認し11件に作品版を追加。題名とキャプションが一致しない3件は版を保留。",
   "backfill": {
     "from": "2026-12-16",
     "through": "2026-12-29",
@@ -60,50 +60,8 @@
     },
     "pending": [
       {
-        "account": "matsuru_mobby",
-        "day": "2026-12-26",
-        "time": "10:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
         "account": "oshiponte",
         "day": "2026-12-26",
-        "time": "11:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "chokan_uranai",
-        "day": "2026-12-26",
-        "time": "17:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "matsuru_mobby",
-        "day": "2026-12-26",
-        "time": "18:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "oshiponte",
-        "day": "2026-12-26",
-        "time": "19:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "matsuru_mobby_kun",
-        "day": "2026-12-26",
-        "time": "21:00",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "matsuru_mobby",
-        "day": "2026-12-27",
-        "time": "10:30",
-        "reason": "前回と公開IDが異なる"
-      },
-      {
-        "account": "oshiponte",
-        "day": "2026-12-27",
         "time": "11:30",
         "reason": "投稿の内容を再照合"
       },
@@ -114,34 +72,10 @@
         "reason": "前回と公開IDが異なる"
       },
       {
-        "account": "matsuru_mobby",
-        "day": "2026-12-27",
-        "time": "18:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "oshiponte",
-        "day": "2026-12-27",
-        "time": "19:30",
-        "reason": "投稿の内容を再照合"
-      },
-      {
-        "account": "mobbyofficial",
-        "day": "2026-12-27",
-        "time": "20:00",
-        "reason": "作品版を再照合"
-      },
-      {
         "account": "shigeru_oshi",
         "day": "2026-12-27",
         "time": "20:30",
         "reason": "前回と公開IDが異なる"
-      },
-      {
-        "account": "shigeru_oshi",
-        "day": "2026-12-28",
-        "time": "20:30",
-        "reason": "作品版を再照合"
       }
     ],
     "measuredWindowsJst": {
@@ -153,7 +87,97 @@
       "oshiponte": "13:38–13:42",
       "dachill_club": "13:37–13:45",
       "chokan_uranai": "13:34–13:44"
-    }
+    },
+    "rechecked": [
+      {
+        "account": "matsuru_mobby_kun",
+        "day": "2026-12-26",
+        "time": "21:00",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723241271967370504"
+      },
+      {
+        "account": "chokan_uranai",
+        "day": "2026-12-26",
+        "time": "17:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723180905996684550"
+      },
+      {
+        "account": "matsuru_mobby",
+        "day": "2026-12-27",
+        "time": "18:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723561048015523124"
+      },
+      {
+        "account": "matsuru_mobby",
+        "day": "2026-12-27",
+        "time": "10:30",
+        "reason": "前回と公開IDが異なる",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723560524922883334"
+      },
+      {
+        "account": "matsuru_mobby",
+        "day": "2026-12-26",
+        "time": "18:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723237249109904648"
+      },
+      {
+        "account": "matsuru_mobby",
+        "day": "2026-12-26",
+        "time": "10:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723236729716493575"
+      },
+      {
+        "account": "oshiponte",
+        "day": "2026-12-27",
+        "time": "19:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723561126239259924"
+      },
+      {
+        "account": "oshiponte",
+        "day": "2026-12-27",
+        "time": "11:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723560650663841045"
+      },
+      {
+        "account": "oshiponte",
+        "day": "2026-12-26",
+        "time": "19:30",
+        "reason": "投稿の内容を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723239163109199122"
+      },
+      {
+        "account": "mobbyofficial",
+        "day": "2026-12-27",
+        "time": "20:00",
+        "reason": "作品版を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723560510188277012"
+      },
+      {
+        "account": "shigeru_oshi",
+        "day": "2026-12-28",
+        "time": "20:30",
+        "reason": "作品版を再照合",
+        "checkedAt": "2026-12-29T15:45:20.000+09:00",
+        "postId": "7723952628865977621"
+      }
+    ]
   },
   "posts": [
     {
@@ -3739,7 +3763,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:10:00+09:00"
+      "measuredAt": "2026-12-29T15:10:00+09:00",
+      "workDay": "2026-12-26",
+      "time": "21:00",
+      "version": "d3a2e874ca3882d87139",
+      "series": "もしも推しがいる世界で",
+      "goal": "コメント"
     },
     {
       "account": "matsuru_mobby_kun",
@@ -3897,7 +3926,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:11:00+09:00"
+      "measuredAt": "2026-12-29T15:11:00+09:00",
+      "workDay": "2026-12-26",
+      "time": "17:30",
+      "version": "8013d0f2608f72bb4516",
+      "series": "辛口恋愛占い｜あの人の本音",
+      "goal": "コメント"
     },
     {
       "account": "chokan_uranai",
@@ -4611,7 +4645,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:11:00+09:00"
+      "measuredAt": "2026-12-29T15:11:00+09:00",
+      "workDay": "2026-12-27",
+      "time": "18:30",
+      "version": "76d36efb5209f1db0d8a",
+      "series": "モビーの推し活アプリ工場",
+      "goal": "コメント"
     },
     {
       "account": "matsuru_mobby",
@@ -4630,7 +4669,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:11:00+09:00"
+      "measuredAt": "2026-12-29T15:11:00+09:00",
+      "workDay": "2026-12-27",
+      "time": "10:30",
+      "version": "4365265906cf24f7d345",
+      "series": "推し活の困った、モビーが直す",
+      "goal": "コメント"
     },
     {
       "account": "matsuru_mobby",
@@ -4649,7 +4693,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:11:00+09:00"
+      "measuredAt": "2026-12-29T15:11:00+09:00",
+      "workDay": "2026-12-26",
+      "time": "18:30",
+      "version": "e5d9b924a7d79831e82c",
+      "series": "モビーの推し活アプリ工場",
+      "goal": "コメント"
     },
     {
       "account": "matsuru_mobby",
@@ -4668,7 +4717,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:11:00+09:00"
+      "measuredAt": "2026-12-29T15:11:00+09:00",
+      "workDay": "2026-12-26",
+      "time": "10:30",
+      "version": "3be1c92198e5614f44c5",
+      "series": "推し活の困った、モビーが直す",
+      "goal": "コメント"
     },
     {
       "account": "matsuru_mobby",
@@ -4873,7 +4927,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:12:00+09:00"
+      "measuredAt": "2026-12-29T15:12:00+09:00",
+      "workDay": "2026-12-27",
+      "time": "19:30",
+      "version": "0529311f5d168640ab72",
+      "series": "推しに手紙が届くまで",
+      "goal": "保存"
     },
     {
       "account": "oshiponte",
@@ -4892,7 +4951,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:12:00+09:00"
+      "measuredAt": "2026-12-29T15:12:00+09:00",
+      "workDay": "2026-12-27",
+      "time": "11:30",
+      "version": "896dc6ab9011ea7f5968",
+      "series": "推しに言えなかったこと",
+      "goal": "コメント"
     },
     {
       "account": "oshiponte",
@@ -4911,7 +4975,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:12:00+09:00"
+      "measuredAt": "2026-12-29T15:12:00+09:00",
+      "workDay": "2026-12-26",
+      "time": "19:30",
+      "version": "9203596925baa5072bb6",
+      "series": "推しに手紙が届くまで",
+      "goal": "保存"
     },
     {
       "account": "oshiponte",
@@ -5135,7 +5204,12 @@
       "retention3": null,
       "averagePhotos": null,
       "source": "muse",
-      "measuredAt": "2026-12-29T15:13:00+09:00"
+      "measuredAt": "2026-12-29T15:13:00+09:00",
+      "workDay": "2026-12-27",
+      "time": "20:00",
+      "version": "59d7ff78db1e9ccd30e1",
+      "series": "モビーの街で暮らしてみた",
+      "goal": "コメント"
     },
     {
       "account": "mobbyofficial",
@@ -5349,7 +5423,12 @@
       "averageWatchSeconds": 4.95,
       "newFollowers": 0,
       "retention3": null,
-      "averagePhotos": null
+      "averagePhotos": null,
+      "workDay": "2026-12-28",
+      "time": "20:30",
+      "version": "ad1db0cce8f3765519a2",
+      "series": "モビー図鑑",
+      "goal": "保存"
     },
     {
       "account": "shigeru_oshi",
