@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:58:58.000+09:00",
+  "updatedAt": "2026-12-29T16:04:00.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -124,7 +124,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "sent",
-      "updatedAt": "2026-12-29T15:43:27.000+09:00",
+      "updatedAt": "2026-12-29T16:04:00.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1QLExlcpC92owDyOEaDkiAc02amHNapFe",
@@ -156,7 +156,12 @@
       "version": "drive:1ydzOxKSOeu4l3QnyERAH7JFqpisdGcSF",
       "claim": "2026-12-30/oshiponte/11:30/drive:1ydzOxKSOeu4l3QnyERAH7JFqpisdGcSF",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
-      "sentAt": "2026-12-29T15:43:27.000+09:00"
+      "sentAt": "2026-12-29T15:43:27.000+09:00",
+      "pause": {
+        "reason": "予約結果の照合待ち",
+        "next": "再送せず、日時・素材・設定と予約結果を再照合",
+        "owner": false
+      }
     },
     {
       "series": "今日のモビー",
@@ -416,7 +421,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "sent",
-      "updatedAt": "2026-12-29T15:43:27.000+09:00",
+      "updatedAt": "2026-12-29T16:04:00.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1zaCds4x4UKot3q_PRtA2X8ouocjB4gO4",
@@ -430,7 +435,12 @@
       "version": "drive:1p4SCvXZumbYdHCDg38p4DzjT9DuJ2lka",
       "claim": "2026-12-30/oshiponte/19:30/drive:1p4SCvXZumbYdHCDg38p4DzjT9DuJ2lka",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
-      "sentAt": "2026-12-29T15:43:27.000+09:00"
+      "sentAt": "2026-12-29T15:43:27.000+09:00",
+      "pause": {
+        "reason": "予約結果の照合待ち",
+        "next": "再送せず、日時・素材・設定と予約結果を再照合",
+        "owner": false
+      }
     },
     {
       "series": "今日のモビー",
