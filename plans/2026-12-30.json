@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:41:32.000+09:00",
+  "updatedAt": "2026-12-29T15:42:32.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -57,8 +57,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "checked",
-      "updatedAt": "2026-12-29T15:41:21.000+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-29T15:42:32.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
@@ -86,7 +86,8 @@
         "newFollowers": 0
       },
       "answer": "拾った日の写真に公演名を添える開発案",
-      "motive": "何本の銀テが行き先不明か"
+      "motive": "何本の銀テが行き先不明か",
+      "version": "drive:1z00l0SaHni2oy1WYLQ3ZZyQv1wg-dgK2"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -344,8 +345,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "checked",
-      "updatedAt": "2026-12-29T15:41:21.000+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-29T15:42:32.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
@@ -355,7 +356,8 @@
         "action": "再生数の取得待ち。良し悪しは判断保留"
       },
       "answer": "受取月ごとに未受取だけ残す試作",
-      "motive": "次に絞りたい項目"
+      "motive": "次に絞りたい項目",
+      "version": "drive:1SZMOvxWGXl9NGOwEjttJUltbbxK8s7pt"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
