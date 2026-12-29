@@ -1,7 +1,7 @@
 {
   "day": "2026-12-30",
   "scheduledFor": "2026-12-29",
-  "updatedAt": "2026-12-29T15:58:25.000+09:00",
+  "updatedAt": "2026-12-29T15:58:58.000+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -60,8 +60,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1FNaF7vwiK0abV7GqfoEchBHFe2qHYXIi",
@@ -94,7 +94,8 @@
       "claim": "2026-12-30/matsuru_mobby/10:30/drive:1z00l0SaHni2oy1WYLQ3ZZyQv1wg-dgK2",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -168,8 +169,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1V7lpmMApfTcrEMqg6EqItQ12KfGbR0N3",
@@ -202,7 +203,8 @@
       "claim": "2026-12-30/mobbyofficial/12:00/drive:1KAU_LQZhXiulpj_5fYMoIbfHTAymPD49",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "これ、何モビー？",
@@ -263,8 +265,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1LmajyngL60B3apCSqdB7l85W78j_L5dP",
@@ -297,7 +299,8 @@
       "claim": "2026-12-30/matsuru_mobby_kun/13:00/drive:1pgTVp4EdiGJN2GdW2ti0F-zEX69mGXQR",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "恋のタイプ診断",
@@ -368,8 +371,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1opcjxI-_0ksUnzaCgpNsCf9s9KK9avWE",
@@ -384,7 +387,8 @@
       "claim": "2026-12-30/matsuru_mobby/18:30/drive:1SZMOvxWGXl9NGOwEjttJUltbbxK8s7pt",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
@@ -439,8 +443,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1r831SD0M7p1Kbfb2TEPn1nZM54E3iU_4",
@@ -455,7 +459,8 @@
       "claim": "2026-12-30/mobbyofficial/20:00/drive:1lYzfcmss3f7M6ZlGYKm0ThkKJIEQNrAn",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "モビー別の反応",
@@ -498,8 +503,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "confirmed",
-      "updatedAt": "2026-12-29T15:58:25.000+09:00",
+      "stage": "filed",
+      "updatedAt": "2026-12-29T15:58:58.000+09:00",
       "reviewSource": {
         "day": "2026-12-29",
         "version": "drive:1Jzyvk8LQateLa0wx_gtgyQqIpoOduhgF",
@@ -514,7 +519,8 @@
       "claim": "2026-12-30/matsuru_mobby_kun/21:00/drive:1jXEy4T94m1HgUCn9TyfPNMIx72YU8qZR",
       "startedSendingAt": "2026-12-29T15:43:01.000+09:00",
       "sentAt": "2026-12-29T15:43:27.000+09:00",
-      "confirmedAt": "2026-12-29T15:58:25.000+09:00"
+      "confirmedAt": "2026-12-29T15:58:25.000+09:00",
+      "filedAt": "2026-12-29T15:58:58.000+09:00"
     },
     {
       "series": "恋のタイプ別ランキング",
