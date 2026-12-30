@@ -1,7 +1,7 @@
 {
   "day": "2026-12-31",
   "scheduledFor": "2026-12-30",
-  "updatedAt": "2026-12-30T15:25:42+09:00",
+  "updatedAt": "2026-12-30T15:28:08+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -9,8 +9,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "遠征前の最終チェック",
       "title": "遠征の夜、帰りのバスは何日発？",
       "opening": "予約画面の0時15分に日付の違うカレンダーを重ねる",
@@ -18,7 +18,8 @@
       "experiment": "日付をまたぐ瞬間だけカレンダーをめくる",
       "goal": "保存",
       "lesson": "T 帰りの切符を取る前に3点を引き直す",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3"
     },
     {
       "account": "matsuru_mobby",
@@ -26,8 +27,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "推し活の困った、モビーが直す",
       "title": "同じ曲を現場で何回聴いた？",
       "opening": "同じ曲名のセットリストが工場に3枚届く",
@@ -35,7 +36,8 @@
       "experiment": "3枚を重ねて合計を出す",
       "goal": "コメント",
       "lesson": "A 自分の最多曲の回数を言いたい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH"
     },
     {
       "account": "dachill_club",
@@ -52,8 +54,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "推しに言えなかったこと",
       "title": "推しがマイクを客席に向けた瞬間",
       "opening": "歌えない私の前にマイク",
@@ -61,7 +63,8 @@
       "experiment": "声が出た瞬間に筆跡を重ねる",
       "goal": "コメント",
       "lesson": "F 一緒に歌えたあの日の一言を残したい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8"
     },
     {
       "account": "mobbyofficial",
@@ -69,8 +72,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "今日のモビー",
       "title": "好きな人の前だけおみくじを隠す",
       "opening": "街の屋台でくじを伏せる診断の住民",
@@ -78,7 +81,8 @@
       "experiment": "最後に二枚を並べる",
       "goal": "コメント",
       "lesson": "F 好きな人に隠したものを話したい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_"
     },
     {
       "account": "shigeru_oshi",
@@ -104,8 +108,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "推し活、ほんの一場面",
       "title": "母が推しの名前を知っていた",
       "opening": "母が逆さのうちわをすぐ直す",
@@ -113,7 +117,8 @@
       "experiment": "裏返す手元で答えを明かす",
       "goal": "コメント",
       "lesson": "F 家族が覚えた推しの人数を言いたい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY"
     },
     {
       "account": "chokan_uranai",
@@ -139,8 +144,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "もしも遠征先でやらかしたら",
       "title": "遠征先で同じキャリーが二つ",
       "opening": "荷物のタグが同色の二台を寄せる",
@@ -148,7 +153,8 @@
       "experiment": "持ち手の印だけ先に見せる",
       "goal": "コメント",
       "lesson": "T 自分だけの目印を教えたい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d"
     },
     {
       "account": "matsuru_mobby",
@@ -156,8 +162,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "モビーの推し活アプリ工場",
       "title": "ペンライトの色、何色目で推し？",
       "opening": "十回押した後と一度で順番が分かるメモを並べる",
@@ -165,7 +171,8 @@
       "experiment": "色を通し番号と一緒に出す",
       "goal": "コメント",
       "lesson": "T 次に色順表に欲しい情報がある",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2"
     },
     {
       "account": "dachill_club",
@@ -182,8 +189,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "推しに手紙が届くまで",
       "title": "ファンレター、購入前にどこを見る？",
       "opening": "便箋の横に同名の発信者カード二枚",
@@ -191,7 +198,8 @@
       "experiment": "購入前の照合箇所を指で順に追う",
       "goal": "保存",
       "lesson": "T 購入前に宛先と受付内容を見返す",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq"
     },
     {
       "account": "mobbyofficial",
@@ -199,8 +207,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "今日のモビー",
       "title": "好きな子の絵馬だけ読めない",
       "opening": "街の絵馬の前で背を向ける住民",
@@ -208,7 +216,8 @@
       "experiment": "願いが叶ったことを二人の足跡で見せる",
       "goal": "コメント",
       "lesson": "F 一緒にしたいことを一言で書ける",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK"
     },
     {
       "account": "shigeru_oshi",
@@ -234,8 +243,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:25:03+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:28:08+09:00",
       "series": "もしも推しがいる世界で",
       "title": "もしも拍手を持ち帰れたら",
       "opening": "ライブ帰りのコートのポケットが鳴る",
@@ -243,7 +252,8 @@
       "experiment": "音の主を最後に手拍子の癖で明かす",
       "goal": "コメント",
       "lesson": "F 自分ならいつ拍手を使うか話したい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99"
     },
     {
       "account": "chokan_uranai",
