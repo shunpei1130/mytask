@@ -14,9 +14,18 @@
     "ownerCount": 0,
     "received": true
   },
-  "updatedAt": "2026-12-30T15:03:56+09:00",
+  "updatedAt": "2026-12-30T15:26:36+09:00",
   "afternoon": {
     "startedAt": "2026-12-30T15:03:56+09:00",
-    "target": "2026-12-31"
+    "target": "2026-12-31",
+    "imported": 0,
+    "unfilled": 14,
+    "unregistered": 1,
+    "unverified": 0,
+    "excludedAdvance": 1,
+    "planned": 14,
+    "created": 14,
+    "checked": 14,
+    "metricsStatus": "受付停止中・未送信"
   }
 }
