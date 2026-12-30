@@ -1,7 +1,7 @@
 {
   "day": "2026-12-31",
   "scheduledFor": "2026-12-30",
-  "updatedAt": "2026-12-30T15:25:03+09:00",
+  "updatedAt": "2026-12-30T15:25:42+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -86,8 +86,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:23:06+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:25:42+09:00",
       "series": "これ、何モビー？",
       "title": "クラス写真で真ん中にいる順",
       "opening": "左右の顔の間に4色の順位表",
@@ -95,7 +95,8 @@
       "experiment": "各段を集合の瞬間の一言にする",
       "goal": "コメント",
       "lesson": "A 私はいつも端、と実際の位置を話せる",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS"
     },
     {
       "account": "matsuru_mobby_kun",
@@ -120,8 +121,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:23:06+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:25:42+09:00",
       "series": "恋のタイプ診断",
       "title": "好きな人と目が合ったら？",
       "opening": "星空に目線と次の行動の二択",
@@ -129,7 +130,8 @@
       "experiment": "視線が戻るまでの行動を結果にする",
       "goal": "コメント",
       "lesson": "A 見返すふりで友達を見るなど自分の癖を話せる",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5"
     },
     {
       "account": "mobby_oshi",
@@ -214,8 +216,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:23:06+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:25:42+09:00",
       "series": "モビー別の反応",
       "title": "冬休みのクラス通話、最後まで残る順",
       "opening": "通話終了前の一言を色別に4段配置",
@@ -223,7 +225,8 @@
       "experiment": "最終ページに退出の決め手を再掲",
       "goal": "保存",
       "lesson": "T 次の通話で友達の抜け方と答え合わせ",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R"
     },
     {
       "account": "matsuru_mobby_kun",
@@ -248,8 +251,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "checked",
-      "updatedAt": "2026-12-30T15:23:06+09:00",
+      "stage": "ready",
+      "updatedAt": "2026-12-30T15:25:42+09:00",
       "series": "恋のタイプ別ランキング",
       "title": "恋が目線でバレる順",
       "opening": "創作の順位とその場で引ける二択",
@@ -257,7 +260,8 @@
       "experiment": "友達からどう見えるかで順位付け",
       "goal": "コメント",
       "lesson": "A 隠したつもりでバレた経験を言いたい",
-      "keep": "正式シリーズと時間帯・形式を維持"
+      "keep": "正式シリーズと時間帯・形式を維持",
+      "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl"
     }
   ]
 }
