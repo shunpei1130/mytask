@@ -13,5 +13,10 @@
     "registered": 14,
     "ownerCount": 0,
     "received": true
+  },
+  "updatedAt": "2026-12-30T15:03:56+09:00",
+  "afternoon": {
+    "startedAt": "2026-12-30T15:03:56+09:00",
+    "target": "2026-12-31"
   }
 }
