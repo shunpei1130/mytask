@@ -1,7 +1,7 @@
 {
   "day": "2026-12-31",
   "scheduledFor": "2026-12-30",
-  "updatedAt": "2026-12-30T15:28:08+09:00",
+  "updatedAt": "2026-12-30T15:28:43+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -10,7 +10,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "遠征前の最終チェック",
       "title": "遠征の夜、帰りのバスは何日発？",
       "opening": "予約画面の0時15分に日付の違うカレンダーを重ねる",
@@ -19,7 +19,12 @@
       "goal": "保存",
       "lesson": "T 帰りの切符を取る前に3点を引き直す",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3"
+      "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "matsuru_mobby",
@@ -28,7 +33,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "推し活の困った、モビーが直す",
       "title": "同じ曲を現場で何回聴いた？",
       "opening": "同じ曲名のセットリストが工場に3枚届く",
@@ -37,7 +42,12 @@
       "goal": "コメント",
       "lesson": "A 自分の最多曲の回数を言いたい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH"
+      "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "dachill_club",
@@ -55,7 +65,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "推しに言えなかったこと",
       "title": "推しがマイクを客席に向けた瞬間",
       "opening": "歌えない私の前にマイク",
@@ -64,7 +74,12 @@
       "goal": "コメント",
       "lesson": "F 一緒に歌えたあの日の一言を残したい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8"
+      "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "mobbyofficial",
@@ -73,7 +88,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "今日のモビー",
       "title": "好きな人の前だけおみくじを隠す",
       "opening": "街の屋台でくじを伏せる診断の住民",
@@ -82,7 +97,12 @@
       "goal": "コメント",
       "lesson": "F 好きな人に隠したものを話したい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_"
+      "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "shigeru_oshi",
@@ -91,7 +111,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:25:42+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "これ、何モビー？",
       "title": "クラス写真で真ん中にいる順",
       "opening": "左右の顔の間に4色の順位表",
@@ -100,7 +120,12 @@
       "goal": "コメント",
       "lesson": "A 私はいつも端、と実際の位置を話せる",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS"
+      "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "matsuru_mobby_kun",
@@ -109,7 +134,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "推し活、ほんの一場面",
       "title": "母が推しの名前を知っていた",
       "opening": "母が逆さのうちわをすぐ直す",
@@ -118,7 +143,12 @@
       "goal": "コメント",
       "lesson": "F 家族が覚えた推しの人数を言いたい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY"
+      "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "chokan_uranai",
@@ -127,7 +157,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:25:42+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "恋のタイプ診断",
       "title": "好きな人と目が合ったら？",
       "opening": "星空に目線と次の行動の二択",
@@ -136,7 +166,12 @@
       "goal": "コメント",
       "lesson": "A 見返すふりで友達を見るなど自分の癖を話せる",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5"
+      "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "mobby_oshi",
@@ -145,7 +180,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "もしも遠征先でやらかしたら",
       "title": "遠征先で同じキャリーが二つ",
       "opening": "荷物のタグが同色の二台を寄せる",
@@ -154,7 +189,12 @@
       "goal": "コメント",
       "lesson": "T 自分だけの目印を教えたい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d"
+      "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "matsuru_mobby",
@@ -163,7 +203,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "モビーの推し活アプリ工場",
       "title": "ペンライトの色、何色目で推し？",
       "opening": "十回押した後と一度で順番が分かるメモを並べる",
@@ -172,7 +212,12 @@
       "goal": "コメント",
       "lesson": "T 次に色順表に欲しい情報がある",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2"
+      "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "dachill_club",
@@ -190,7 +235,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "推しに手紙が届くまで",
       "title": "ファンレター、購入前にどこを見る？",
       "opening": "便箋の横に同名の発信者カード二枚",
@@ -199,7 +244,12 @@
       "goal": "保存",
       "lesson": "T 購入前に宛先と受付内容を見返す",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq"
+      "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "mobbyofficial",
@@ -208,7 +258,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "今日のモビー",
       "title": "好きな子の絵馬だけ読めない",
       "opening": "街の絵馬の前で背を向ける住民",
@@ -217,7 +267,12 @@
       "goal": "コメント",
       "lesson": "F 一緒にしたいことを一言で書ける",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK"
+      "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "shigeru_oshi",
@@ -226,7 +281,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:25:42+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "モビー別の反応",
       "title": "冬休みのクラス通話、最後まで残る順",
       "opening": "通話終了前の一言を色別に4段配置",
@@ -235,7 +290,12 @@
       "goal": "保存",
       "lesson": "T 次の通話で友達の抜け方と答え合わせ",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R"
+      "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "matsuru_mobby_kun",
@@ -244,7 +304,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:28:08+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "もしも推しがいる世界で",
       "title": "もしも拍手を持ち帰れたら",
       "opening": "ライブ帰りのコートのポケットが鳴る",
@@ -253,7 +313,12 @@
       "goal": "コメント",
       "lesson": "F 自分ならいつ拍手を使うか話したい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99"
+      "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     },
     {
       "account": "chokan_uranai",
@@ -262,7 +327,7 @@
       "environment": "cloud",
       "input": "未入力",
       "stage": "ready",
-      "updatedAt": "2026-12-30T15:25:42+09:00",
+      "updatedAt": "2026-12-30T15:28:43+09:00",
       "series": "恋のタイプ別ランキング",
       "title": "恋が目線でバレる順",
       "opening": "創作の順位とその場で引ける二択",
@@ -271,7 +336,12 @@
       "goal": "コメント",
       "lesson": "A 隠したつもりでバレた経験を言いたい",
       "keep": "正式シリーズと時間帯・形式を維持",
-      "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl"
+      "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl",
+      "pause": {
+        "reason": "前日分の保存申請で受付停止中。変更内容の末尾が省略され、追記のみと確認できない。",
+        "next": "受付再開後に当日履歴、空き、同じ版の未依頼を照合し、未来枠だけ依頼。",
+        "owner": false
+      }
     }
   ]
 }
