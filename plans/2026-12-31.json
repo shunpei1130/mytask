@@ -1,7 +1,7 @@
 {
   "day": "2026-12-31",
   "scheduledFor": "2026-12-30",
-  "updatedAt": "2026-12-30T15:05:09+09:00",
+  "updatedAt": "2026-12-30T15:09:34+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -9,8 +9,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "遠征前の最終チェック",
+      "title": "遠征の夜、帰りのバスは何日発？",
+      "opening": "予約画面の0時15分に日付の違う切符を重ねる",
+      "answer": "翌日の日付・乗り場・集合時刻を乗車前に照合",
+      "experiment": "日付をまたぐ瞬間だけカレンダーをめくる",
+      "goal": "保存",
+      "lesson": "T 帰りの切符を取る前に3点を引き直す",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "matsuru_mobby",
@@ -18,8 +26,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "推し活の困った、モビーが直す",
+      "title": "同じ曲を現場で何回聴いた？",
+      "opening": "同じ曲名のセットリストが工場に3枚届く",
+      "answer": "試作で公演別の印を数え3回と出す",
+      "experiment": "紙が重なるたびカウンターを回す",
+      "goal": "コメント",
+      "lesson": "A 自分の最多曲の回数を言いたい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "dachill_club",
@@ -36,8 +52,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "推しに言えなかったこと",
+      "title": "推しがマイクを客席に向けた瞬間",
+      "opening": "歌えない私の前にマイク",
+      "answer": "隣の歌声で一緒に歌えたお礼を便箋へ書く架空例",
+      "experiment": "声が出た瞬間に筆跡を重ねる",
+      "goal": "コメント",
+      "lesson": "F 一緒に歌えたあの日の一言を残したい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "mobbyofficial",
@@ -45,8 +69,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "今日のモビー",
+      "title": "好きな人の前だけおみくじを隠す",
+      "opening": "街の屋台でくじを伏せる診断の住民",
+      "answer": "恋の欄に目の前の人とあり、向かいも同じくじを伏せていた創作",
+      "experiment": "最後に二枚を並べる",
+      "goal": "コメント",
+      "lesson": "F 好きな人に隠したものを話したい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "shigeru_oshi",
@@ -54,8 +86,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "これ、何モビー？",
+      "title": "クラス写真で真ん中にいる順",
+      "opening": "左右の顔の間に4色の順位表",
+      "answer": "4文字から写真での立ち位置と理由を引く予想",
+      "experiment": "各段を集合の瞬間の一言にする",
+      "goal": "コメント",
+      "lesson": "A 私はいつも端、と実際の位置を話せる",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "matsuru_mobby_kun",
@@ -63,8 +103,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "推し活、ほんの一場面",
+      "title": "推しの名前だけ読める母",
+      "opening": "母が逆さのうちわをすぐ直す",
+      "answer": "毎晩練習を見ていた母が名前を覚えた",
+      "experiment": "裏返す手元で答えを明かす",
+      "goal": "コメント",
+      "lesson": "F 家族が覚えた推しの人数を言いたい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "chokan_uranai",
@@ -72,8 +120,16 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "恋のタイプ診断",
+      "title": "好きな人と目が合ったら？",
+      "opening": "星空に目線と次の行動の二択",
+      "answer": "二つの答えで4タイプとつい出る仕草を示す",
+      "experiment": "視線が戻るまでの行動を結果にする",
+      "goal": "コメント",
+      "lesson": "A 見返すふりで友達を見るなど自分の癖を話せる",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "mobby_oshi",
@@ -81,8 +137,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "もしも遠征先でやらかしたら",
+      "title": "遠征先で同じキャリーが二つ",
+      "opening": "荷物のタグが同色の二台を寄せる",
+      "answer": "開ける前に名札の違いに気づき係員に伝えて自分の荷物を確認",
+      "experiment": "持ち手の印だけ先に見せる",
+      "goal": "コメント",
+      "lesson": "T 自分だけの目印を教えたい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "matsuru_mobby",
@@ -90,8 +154,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "モビーの推し活アプリ工場",
+      "title": "ペンライトの色、何色目で推し？",
+      "opening": "十回押した後と一度で順番が分かるメモを並べる",
+      "answer": "機種ごとの色順を登録する開発案で迷わず確認",
+      "experiment": "色を通し番号と一緒に出す",
+      "goal": "コメント",
+      "lesson": "T 次に色順表に欲しい情報がある",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "dachill_club",
@@ -108,8 +180,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "推しに手紙が届くまで",
+      "title": "ファンレター、購入前にどこを見る？",
+      "opening": "便箋の横に同名の発信者カード二枚",
+      "answer": "対象発信者か確認し本人の受付ページで内容を見て購入、返信や到着日保証なし",
+      "experiment": "購入前の照合箇所を指で順に追う",
+      "goal": "保存",
+      "lesson": "T 購入前に宛先と受付内容を見返す",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "mobbyofficial",
@@ -117,8 +197,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "今日のモビー",
+      "title": "好きな子の絵馬だけ読めない",
+      "opening": "街の絵馬の前で背を向ける住民",
+      "answer": "読まずに本人に願いを聞くと一緒に初詣、もう叶っていた創作",
+      "experiment": "願いが叶ったことを二人の足跡で見せる",
+      "goal": "コメント",
+      "lesson": "F 一緒にしたいことを一言で書ける",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "shigeru_oshi",
@@ -126,8 +214,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "モビー別の反応",
+      "title": "冬休みのクラス通話、最後まで残る順",
+      "opening": "通話終了前の一言を色別に4段配置",
+      "answer": "4文字で抜けるタイミングと理由を引く予想",
+      "experiment": "最終ページに退出の決め手を再掲",
+      "goal": "保存",
+      "lesson": "T 次の通話で友達の抜け方と答え合わせ",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "matsuru_mobby_kun",
@@ -135,8 +231,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "もしも推しがいる世界で",
+      "title": "もしも拍手を持ち帰れたら",
+      "opening": "ライブ帰りのコートのポケットが鳴る",
+      "answer": "面接前に出した最後の拍手は一緒に行った友達の応援だった",
+      "experiment": "音の主を最後に手拍子の癖で明かす",
+      "goal": "コメント",
+      "lesson": "F 自分ならいつ拍手を使うか話したい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     },
     {
       "account": "chokan_uranai",
@@ -144,8 +248,16 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未入力",
-      "stage": "pending",
-      "updatedAt": "2026-12-30T15:05:09+09:00"
+      "stage": "planned",
+      "updatedAt": "2026-12-30T15:09:34+09:00",
+      "series": "恋のタイプ別ランキング",
+      "title": "恋が目線でバレる順",
+      "opening": "創作の順位とその場で引ける二択",
+      "answer": "全4タイプを4位から1位まで視線が動く理由付きで示す",
+      "experiment": "友達からどう見えるかで順位付け",
+      "goal": "コメント",
+      "lesson": "A 隠したつもりでバレた経験を言いたい",
+      "keep": "正式シリーズと時間帯・形式を維持"
     }
   ]
 }
