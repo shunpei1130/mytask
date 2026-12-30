@@ -1,0 +1,151 @@
+{
+  "day": "2026-12-31",
+  "scheduledFor": "2026-12-30",
+  "updatedAt": "2026-12-30T15:05:09+09:00",
+  "slots": [
+    {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "10:30",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "dachill_club",
+      "time": "11:00",
+      "slot": "01",
+      "environment": "windows",
+      "input": "先行分・対象外",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "11:30",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "12:00",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "12:30",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "13:00",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "17:30",
+      "slot": "01",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "mobby_oshi",
+      "time": "18:00",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "18:30",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "dachill_club",
+      "time": "19:00",
+      "slot": "02",
+      "environment": "windows",
+      "input": "未確認",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "19:30",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "20:00",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "20:30",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "21:00",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "21:45",
+      "slot": "02",
+      "environment": "cloud",
+      "input": "未入力",
+      "stage": "pending",
+      "updatedAt": "2026-12-30T15:05:09+09:00"
+    }
+  ]
+}
