@@ -1,0 +1,12 @@
+{
+  "day": "2026-12-31",
+  "morning": {
+    "state": "sending",
+    "startedAt": "2026-12-31T09:02:00+09:00",
+    "expected": 16,
+    "registered": 14,
+    "ownerCount": 1,
+    "pcDay": "2027-01-01",
+    "pcTimes": ["11:00", "19:00"]
+  }
+}
