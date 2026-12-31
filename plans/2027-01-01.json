@@ -1,7 +1,7 @@
 {
   "day": "2027-01-01",
   "scheduledFor": "2026-12-31",
-  "updatedAt": "2026-12-31T15:06:30+09:00",
+  "updatedAt": "2026-12-31T16:38:01+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -15,7 +15,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3",
@@ -26,7 +26,12 @@
       },
       "answer": "列の前に手を空け、手袋は同じポケットへ。券を表示",
       "lesson": "T 両手がふさがる前に確認",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "推し活の困った、モビーが直す",
@@ -40,7 +45,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH",
@@ -51,7 +56,12 @@
       },
       "answer": "重複をまとめ訪問県を数える開発案",
       "lesson": "A 自分の県数を自慢",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -79,7 +89,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8",
@@ -90,7 +100,12 @@
       },
       "answer": "待ってくれた間に初めて一緒に歌えたと書く架空例",
       "lesson": "A 自分を待ってくれた一瞬",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "今日のモビー",
@@ -104,7 +119,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_",
@@ -115,7 +130,12 @@
       },
       "answer": "貸すつもりが二人で巻く",
       "lesson": "A 照れて言えなかった台詞",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "これ、何モビー？",
@@ -128,8 +148,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "stage": "creating",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS",
@@ -140,7 +160,12 @@
       },
       "answer": "四つの行動から負けず嫌いが出る瞬間を予想",
       "lesson": "A 普段静かなのに札だけは譲れない",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。執筆依頼済み、回答と初見確認は未照合。",
+        "next": "再送せず既存稿を確認後、Taskで初見確認。"
+      }
     },
     {
       "series": "推し活、ほんの一場面",
@@ -154,7 +179,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY",
@@ -165,7 +190,12 @@
       },
       "answer": "観客の歌声だけでサビが続き三秒で指揮者になる",
       "lesson": "A 忘れられない秒数",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "恋のタイプ診断",
@@ -179,7 +209,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5",
@@ -190,7 +220,12 @@
       },
       "answer": "行動と声掛けの二問で四つの気遣いタイプ",
       "lesson": "A 自分の照れ隠しを話す",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "もしも遠征先でやらかしたら",
@@ -204,7 +239,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d",
@@ -215,7 +250,12 @@
       },
       "answer": "言い出せず立っていた自分が号車違いに気づく",
       "lesson": "A 指摘しなくてよかった安堵",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "モビーの推し活アプリ工場",
@@ -229,7 +269,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2",
@@ -240,7 +280,12 @@
       },
       "answer": "未訪問だけに絞る工場での開発案",
       "lesson": "A 次に地図に足したい機能",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
@@ -268,7 +313,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq",
@@ -279,7 +324,12 @@
       },
       "answer": "対象の発信者のセットを購入、届いた便箋で下書きの分量を確認して清書",
       "lesson": "T 清書の直前に見返す",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "今日のモビー",
@@ -293,7 +343,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK",
@@ -304,7 +354,12 @@
       },
       "answer": "投げられず足元に転がすと相手も同じ場所へ返す",
       "lesson": "A 好きな人につい手加減した経験",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "モビー別の反応",
@@ -317,8 +372,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "stage": "creating",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R",
@@ -329,7 +384,12 @@
       },
       "answer": "開けるタイミング順と四タイプの違い",
       "lesson": "T 友達と開封場所を照合",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。執筆依頼済み、回答と初見確認は未照合。",
+        "next": "再送せず既存稿を確認後、Taskで初見確認。"
+      }
     },
     {
       "series": "もしも推しがいる世界で",
@@ -343,7 +403,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99",
@@ -354,7 +414,12 @@
       },
       "answer": "最後の一音が消えても口ずさめたのは自分だった",
       "lesson": "A 忘れられない一曲",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     },
     {
       "series": "恋のタイプ別ランキング",
@@ -368,7 +433,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T15:06:30+09:00",
+      "updatedAt": "2026-12-31T16:38:01+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl",
@@ -379,7 +444,12 @@
       },
       "answer": "カイロを渡す場面で好意が伝わりやすい順と理由",
       "lesson": "A 本当は誰にでもする気遣い",
-      "keep": "正式枠・形式と視聴者自身が答えられる結末"
+      "keep": "正式枠・形式と視聴者自身が答えられる結末",
+      "pause": {
+        "owner": true,
+        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
+        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+      }
     }
   ]
 }
