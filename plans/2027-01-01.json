@@ -1,21 +1,21 @@
 {
   "day": "2027-01-01",
   "scheduledFor": "2026-12-31",
-  "updatedAt": "2026-12-31T15:01:35+09:00",
+  "updatedAt": "2026-12-31T15:06:30+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "遠征の防寒、手袋をしたまま入れる？",
+      "opening": "手袋の指で電子券が開かない",
+      "experiment": "一画面に一つの確認事項だけを残し、字幕と見出しの重複を削る",
       "goal": "保存",
       "account": "mobby_oshi",
       "time": "08:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3",
@@ -23,21 +23,24 @@
         "score": 2,
         "hold": false,
         "action": "複数の修正点を整理し、優先順に直す"
-      }
+      },
+      "answer": "列の前に手を空け、手袋は同じポケットへ。券を表示",
+      "lesson": "T 両手がふさがる前に確認",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "推し活の困った、モビーが直す",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推しに会った県はいくつ？",
+      "opening": "同じ県にピンが二つ",
+      "experiment": "工場と操作を分け、集計前後の変化を一つずつ見せる。修正後を新基準にする",
       "goal": "コメント",
       "account": "matsuru_mobby",
       "time": "10:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH",
@@ -45,7 +48,10 @@
         "score": 2,
         "hold": false,
         "action": "複数の修正点を整理し、優先順に直す"
-      }
+      },
+      "answer": "重複をまとめ訪問県を数える開発案",
+      "lesson": "A 自分の県数を自慢",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "30秒でドパガキ昔話",
@@ -63,17 +69,17 @@
     },
     {
       "series": "推しに言えなかったこと",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推しが歌い出しを待ってくれた",
+      "opening": "息を整える一拍",
+      "experiment": "反応が変わった瞬間から便箋の一行へつなぐ",
       "goal": "コメント",
       "account": "oshiponte",
       "time": "11:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8",
@@ -81,21 +87,24 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "待ってくれた間に初めて一緒に歌えたと書く架空例",
+      "lesson": "A 自分を待ってくれた一瞬",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
-      "series": "診断したら、住みついた。",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "series": "今日のモビー",
+      "title": "好きな人にだけ貸せないマフラー",
+      "opening": "長い端を引っ込める",
+      "experiment": "最後だけ友人に話す自然な問いにし、声に出して確認する",
       "goal": "コメント",
       "account": "mobbyofficial",
       "time": "12:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_",
@@ -103,21 +112,24 @@
         "score": 4,
         "hold": false,
         "action": "良い部分を残して1か所だけ直す"
-      }
+      },
+      "answer": "貸すつもりが二人で巻く",
+      "lesson": "A 照れて言えなかった台詞",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "これ、何モビー？",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "かるたで本気になる順",
+      "opening": "桃地の左右に顔、中央に赤い題と四段",
+      "experiment": "表紙の各段を短い動詞に絞り説明を中面へ移す",
       "goal": "コメント",
       "account": "shigeru_oshi",
       "time": "12:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS",
@@ -125,21 +137,24 @@
         "score": 4,
         "hold": false,
         "action": "良い部分を残して1か所だけ直す"
-      }
+      },
+      "answer": "四つの行動から負けず嫌いが出る瞬間を予想",
+      "lesson": "A 普段静かなのに札だけは譲れない",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "推し活、ほんの一場面",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推しが歌を止めた三秒",
+      "opening": "音符が消えた舞台",
+      "experiment": "家族と持ち物の筋を外し、音が消えた瞬間を起点にゼロから組む",
       "goal": "コメント",
       "account": "matsuru_mobby_kun",
       "time": "13:00",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY",
@@ -147,21 +162,24 @@
         "score": 1,
         "hold": false,
         "action": "ゼロから作り直す"
-      }
+      },
+      "answer": "観客の歌声だけでサビが続き三秒で指揮者になる",
+      "lesson": "A 忘れられない秒数",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "恋のタイプ診断",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きな人の手が冷たそうなら？",
+      "opening": "星空の下、カイロの渡し方を二択",
+      "experiment": "同じ二択二問と行動の答えを維持し、恋の場面だけ変える",
       "goal": "コメント",
       "account": "chokan_uranai",
       "time": "17:30",
       "slot": "01",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5",
@@ -169,21 +187,24 @@
         "score": 5,
         "hold": false,
         "action": "仕上がりを維持する"
-      }
+      },
+      "answer": "行動と声掛けの二問で四つの気遣いタイプ",
+      "lesson": "A 自分の照れ隠しを話す",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "もしも遠征先でやらかしたら",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "遠征帰り、隣の人が私の席に",
+      "opening": "同じ座席番号の切符が重なる",
+      "experiment": "周囲に迷惑をかけたくなくて言い出せない瞬間を見せ、体験を話す理由にする",
       "goal": "コメント",
       "account": "mobby_oshi",
       "time": "18:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d",
@@ -191,21 +212,24 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "言い出せず立っていた自分が号車違いに気づく",
+      "lesson": "A 指摘しなくてよかった安堵",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "モビーの推し活アプリ工場",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "推し活の地図、行ってない県は？",
+      "opening": "色の抜けた県のピース",
+      "experiment": "操作前と操作後で変わる一点を同じ位置で比較する",
       "goal": "コメント",
       "account": "matsuru_mobby",
       "time": "18:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2",
@@ -213,7 +237,10 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "未訪問だけに絞る工場での開発案",
+      "lesson": "A 次に地図に足したい機能",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
@@ -231,17 +258,17 @@
     },
     {
       "series": "推しに手紙が届くまで",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "ファンレター、書き出しの前に",
+      "opening": "便箋にペン先が止まる",
+      "experiment": "迷いやすい選択を実物の便箋で解く",
       "goal": "保存",
       "account": "oshiponte",
       "time": "19:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq",
@@ -249,21 +276,24 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "対象の発信者のセットを購入、届いた便箋で下書きの分量を確認して清書",
+      "lesson": "T 清書の直前に見返す",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
-      "series": "モビーの街で暮らしてみた",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "series": "今日のモビー",
+      "title": "好きな人の前でだけ負ける雪合戦",
+      "opening": "雪玉を構えたまま固まる",
+      "experiment": "重複する創作アニメの注記を外し、台詞と問いを自然な口語で確認する",
       "goal": "コメント",
       "account": "mobbyofficial",
       "time": "20:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK",
@@ -271,21 +301,24 @@
         "score": 2,
         "hold": false,
         "action": "複数の修正点を整理し、優先順に直す"
-      }
+      },
+      "answer": "投げられず足元に転がすと相手も同じ場所へ返す",
+      "lesson": "A 好きな人につい手加減した経験",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "モビー別の反応",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "福袋を開ける場所でわかる学校モビー",
+      "opening": "薄紫の縁に左右の顔と四色の段",
+      "experiment": "友達と照合できる短い行動一覧で締める",
       "goal": "保存",
       "account": "shigeru_oshi",
       "time": "20:30",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R",
@@ -293,21 +326,24 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "開けるタイミング順と四タイプの違い",
+      "lesson": "T 友達と開封場所を照合",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "もしも推しがいる世界で",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "もしも推しの歌が一日一音ずつ消えたら",
+      "opening": "五線譜から音符が一つ落ちる",
+      "experiment": "冒頭の音が結末で別の意味になる構成を試す",
       "goal": "コメント",
       "account": "matsuru_mobby_kun",
       "time": "21:00",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99",
@@ -315,21 +351,24 @@
         "score": 3,
         "hold": true,
         "action": "再生数の取得待ち。良し悪しは判断保留"
-      }
+      },
+      "answer": "最後の一音が消えても口ずさめたのは自分だった",
+      "lesson": "A 忘れられない一曲",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     },
     {
       "series": "恋のタイプ別ランキング",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "好きな人に優しさが伝わる順",
+      "opening": "紺地に短い二択と四つのタイプ",
+      "experiment": "順位と理由が同じ行にある構成を保ち、題材だけ変える",
       "goal": "コメント",
       "account": "chokan_uranai",
       "time": "21:45",
       "slot": "02",
       "environment": "cloud",
       "input": "評価あり",
-      "stage": "pending",
-      "updatedAt": "2026-12-31T15:01:35+09:00",
+      "stage": "planned",
+      "updatedAt": "2026-12-31T15:06:30+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl",
@@ -337,7 +376,10 @@
         "score": 5,
         "hold": false,
         "action": "仕上がりを維持する"
-      }
+      },
+      "answer": "カイロを渡す場面で好意が伝わりやすい順と理由",
+      "lesson": "A 本当は誰にでもする気遣い",
+      "keep": "正式枠・形式と視聴者自身が答えられる結末"
     }
   ]
 }
