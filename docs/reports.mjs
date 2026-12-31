@@ -4,7 +4,7 @@ import { SOURCES, lookup, rate, compare, postURL } from './metrics.mjs'
 import { evaluate, nextPlan, currentPlan } from './decisions.mjs'
 import { measurements } from './review-history.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox, option } from './ui.mjs'
-import { health, freshness, planRows, pcNotice, bookingAlerts } from './status.mjs'
+import { health, freshness, planRows, pcNotice, bookingAlerts, studioObservation } from './status.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
 const percent = v=>v==null?'未取得':number(v)+'%'
@@ -165,6 +165,9 @@ function renderPlan(data) {
     const card=el('article','card',header(slot,names[slot.account],tag(status,row?.stage==='published'||pre?'ok':row?.pause?'warn':'')))
     card.append(el('h3','',row?.title || pre?.title || row?.series || slot.series.join(' ／ ')))
     card.append(el('div','tags',tag(pre?'レビュー対象外':slot.account==='dachill_club'?'Windows':'クラウド'),!pre&&tag(row?.input || '評価未確認'),row?.goal&&tag(row.goal)))
+    const observation=studioObservation(row,t)
+    if(observation)card.append(meta('Studio　'+when(observation.reportedAt)+' の報告で'+
+      (observation.result==='empty'?'空きでした。':'予約状況を確認できませんでした。')))
     if(row?.opening)card.append(paragraph('冒頭と本編の答え',row.opening))
     if(row?.experiment)card.append(paragraph('今回の改善',row.experiment))
     if(row?.pause)card.append(alertBox((row.pause.owner?'要対応 ・ ':'保留 ・ ')+row.pause.reason,row.pause.next))

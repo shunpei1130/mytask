@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { freshness, health, validate, planRows, bookingStatus, bookingAlerts } from '../docs/status.mjs'
+import { freshness, health, validate, planRows, bookingStatus, bookingAlerts, studioObservation } from '../docs/status.mjs'
 
 const day='2026-12-28', tomorrow='2026-12-29'
 const ts=(d,h)=>d+'T'+h+':00+09:00'
@@ -67,6 +67,39 @@ const jan='2027-01-01', dec='2026-12-31'
 const cal={slots:slots.map((s,i)=>({...s,account:i<2?'dachill_club':s.account,slot:i%2?'02':'01',
   time:i===2?'08:00':s.time,name:i===2?'遠征モビー':s.account})),exempt:[]}
 const planFor=(d,stage)=>({day:d,slots:cal.slots.map(s=>({...s,stage}))})
+const report=(r,result='empty')=>({slot:jan+'/'+r.account+'/'+r.time,result,reportedAt:ts(jan,'06:58')})
+test('Studio observations keep empty, inaccessible and missing slots separate from verified bookings',()=>{
+  const p=planFor(jan,'planned'),now=ts(jan,'07:05')
+  const [a,b,c,d,e]=p.slots
+  a.studioCheck=report(a,'unavailable')
+  b.studioCheck=report(b)
+  c.studioCheck=report(c)
+  d.studioCheck=report(d)
+  d.stage='sent'
+  e.studioCheck=report(e)
+  e.stage='filed'
+  const counts=bookingStatus(cal,jan,p,now)
+  assert.deepEqual(counts.studio,{empty:2,unavailable:1})
+  assert.equal(counts.confirmed,1)
+  assert.equal(counts.waiting,1)
+  const [alert]=bookingAlerts({day:jan,calendar:cal,todayPlan:p},now)
+  assert.match(alert.detail,/2枠が空きでした。1枠はStudioで確認できませんでした/)
+  assert.equal(studioObservation(c,jan,now).result,'empty')
+  assert.equal(studioObservation({...c,claim:'held'},jan,now),null)
+  assert.equal(studioObservation({...c,advance:true},jan,now),null)
+  p.slots.push({...c})
+  assert.deepEqual(bookingStatus(cal,jan,p,now).studio,{empty:1,unavailable:1})
+})
+test('Untrusted, stale, wrong-account or future observations cannot report an empty slot',()=>{
+  const r=planFor(jan,'pending').slots[2],now=ts(jan,'09:00')
+  for(const marks of [{slot:jan+'/other/08:00'},{result:'confirmed'},{reportedAt:'bad'},
+    {reportedAt:ts(jan,'08:01')},{reportedAt:ts('2026-12-30','23:59')},{reportedAt:ts('2026-12-32','05:30')}]){
+    assert.equal(studioObservation({...r,studioCheck:{...report(r),...marks}},jan,now),null)
+  }
+  assert.equal(studioObservation({...r,studioCheck:report(r)},jan,ts(jan,'06:00')),null)
+  assert.equal(studioObservation({...r,studioCheck:report(r)},dec,now),null)
+  assert.equal(studioObservation({...r,studioCheck:report(r)},jan,now).result,'empty')
+})
 test('A completed job with unfinished reservations stays visible across midnight JST',()=>{
   const plan=planFor(jan,'planned')
   for(const [i,r] of plan.slots.entries()){

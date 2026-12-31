@@ -1,4 +1,4 @@
-import { jst, offset, slotId, driveLink, isExempt, STAGES, STATES } from './core.mjs'
+import { jst, offset, slotId, driveLink, isExempt, isDay, STAGES, STATES } from './core.mjs'
 const MIN = 60_000
 const time = (day,clock)=>Date.parse(day+'T'+clock+':00+09:00')
 const object = v=>v!==null && typeof v==='object' && !Array.isArray(v)
@@ -53,13 +53,27 @@ export function planRows(calendar,day,plan) {
   }).filter(Boolean)
 }
 
+// A read-only Studio observation is historical. It never grants a send claim.
+export function studioObservation(row,day,now=Date.now()){
+  const check=row?.studioCheck
+  if(!object(check) || !isDay(day) || check.slot!==day+'/'+slotId(row) || row.claim || row.advance
+    || !['pending','planned','creating','created','checked','ready'].includes(row.stage)
+    || !['empty','unavailable'].includes(check.result) || typeof check.reportedAt!=='string')return null
+  if(!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?\+09:00$/.test(check.reportedAt)
+    || !isDay(check.reportedAt.slice(0,10)))return null
+  const stamp=Date.parse(check.reportedAt)
+  if(!(stamp<=+new Date(now)) || stamp<time(offset(day,-1),'00:00') || stamp>=time(day,row.time))return null
+  return {result:check.result,reportedAt:check.reportedAt}
+}
+
 // The calendar is the denominator. Never infer a vacancy from a missing record.
 // This reports what is known and cannot grant permission to send or resend.
 export function bookingStatus(calendar,day,plan,now=Date.now()) {
   const valid=plan?.day===day && Array.isArray(plan.slots)
   const rows=valid?plan.slots:[]
   const result={day,total:calendar.slots.length,confirmed:0,published:0,unverified:0,
-    preparing:0,pc:0,ready:0,waiting:0,paused:0,unknown:0,elapsed:0,next:null}
+    preparing:0,pc:0,ready:0,waiting:0,paused:0,unknown:0,elapsed:0,next:null,
+    studio:{empty:0,unavailable:0}}
   for(const s of [...calendar.slots].sort((a,b)=>a.time.localeCompare(b.time))) {
     const matches=rows.filter(r=>r && slotId(s)===slotId(r))
     const r=matches.length===1?matches[0]:null
@@ -71,6 +85,8 @@ export function bookingStatus(calendar,day,plan,now=Date.now()) {
       continue
     }
     result.unverified++
+    const observation=stage && studioObservation(r,day,now)
+    if(observation)result.studio[observation.result]++
     if(!stage)result.unknown++
     else if(r.claim || ['sending','sent'].includes(stage))result.waiting++
     else if(stage==='ready')result.ready++
@@ -97,9 +113,11 @@ export function bookingAlerts(data,now=Date.now()){
     const parts=[]
     if(s.next)parts.push('次の未確認枠は'+s.next.time+'の'+s.next.name+'です。')
     if(s.elapsed)parts.push('時刻を過ぎた'+s.elapsed+'枠は照合のみです。')
-    const counts=[['preparing','準備・制作・検品中'],['pc','PC開始待ち'],['ready','依頼前'],['waiting','送信・返信の照合待ち'],['unknown','記録未確認']]
+    const counts=[['preparing','制作・検品段階'],['pc','PC開始待ち'],['ready','依頼前'],['waiting','送信・返信の照合待ち'],['unknown','記録未確認']]
       .filter(([key])=>s[key]).map(([key,name])=>name+' '+s[key]+'枠')
     parts.push(counts.join('、')+'。')
+    if(s.studio.empty)parts.push('Studioで確認した時点では'+s.studio.empty+'枠が空きでした。')
+    if(s.studio.unavailable)parts.push(s.studio.unavailable+'枠はStudioで確認できませんでした。')
     if(s.waiting)parts.push('送信・返信の照合待ちは再送しません。')
     out.push({day:target,title:label+'の予約確認 '+s.confirmed+'/'+s.total+'枠'+(s.paused?'　保留 '+s.paused+'枠':''),detail:parts.join('')})
   }
