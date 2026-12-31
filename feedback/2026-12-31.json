@@ -1,0 +1,173 @@
+{
+  "day": "2026-12-31",
+  "records": [
+    {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "version": "drive:1BaMBDoRkfPK2h-IkHH8WS8jqvzT0j9E3",
+      "rev": 3,
+      "score": 2,
+      "note": "1フレームあたりの文字数が多すぎる",
+      "keep": [],
+      "change": [],
+      "idea": "一画面に一つの確認事項だけを残し、字幕と見出しの重複を削る",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "10:30",
+      "version": "drive:1vINIXfu0QBi6xDlZfoeTVNac51gFHCNH",
+      "rev": 1,
+      "score": 2,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "工場と操作を分け、集計前後の変化を一つずつ見せる。修正後を新基準にする",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "11:30",
+      "version": "drive:1-57quf-LKCh_wZDueVRi5dmAVM5mzAx8",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は反応が変わった瞬間から便箋の一行へつなぐ",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "12:00",
+      "version": "drive:1QWh52-fMSF2RFJ35iBXe6BkDxhX9hE9_",
+      "rev": 6,
+      "score": 4,
+      "note": "君なら何を隠す？という最後の日本語がそんな日本語の使い方しない。コメントのさせ方だけ日本語をもっと精度上げて。",
+      "keep": [],
+      "change": [],
+      "idea": "最後だけ友人に話す自然な問いにし、声に出して確認する",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "12:30",
+      "version": "drive:1FVF-aHDciQqsU3f2Tva8jDJLa_t9_MRS",
+      "rev": 2,
+      "score": 4,
+      "note": "1枚あたりの文字数が多いから減らして",
+      "keep": [],
+      "change": [],
+      "idea": "表紙の各段を短い動詞に絞り説明を中面へ移す",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "13:00",
+      "version": "drive:14Jo88vZsxUfTbr6yB8zrTSEnc-Hjy5HY",
+      "rev": 2,
+      "score": 1,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "家族と持ち物の筋を外し、音が消えた瞬間を起点にゼロから組む",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "17:30",
+      "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "同じ二択二問と行動の答えを維持し、恋の場面だけ変える",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "mobby_oshi",
+      "time": "18:00",
+      "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d",
+      "rev": 6,
+      "score": 3,
+      "note": "コメントや保存する理由が弱い。人間の深層心理に絡ませる必要があるので深層心理について学んでから制作して。",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は周囲に迷惑をかけたくなくて言い出せない瞬間を見せ、体験を話す理由にする",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "matsuru_mobby",
+      "time": "18:30",
+      "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は操作前と操作後で変わる一点を同じ位置で比較する",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "oshiponte",
+      "time": "19:30",
+      "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は迷いやすい選択を実物の便箋で解く",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "time": "20:00",
+      "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK",
+      "rev": 3,
+      "score": 2,
+      "note": "創作アニメ、の記載が不要。あと日本語はGeminiを通して。変。",
+      "keep": [],
+      "change": [],
+      "idea": "重複する創作アニメの注記を外し、台詞と問いを自然な口語で確認する",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "shigeru_oshi",
+      "time": "20:30",
+      "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は友達と照合できる短い行動一覧で締める",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "time": "21:00",
+      "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99",
+      "rev": 1,
+      "score": 3,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "再生比較は保留。検証候補は冒頭の音が結末で別の意味になる構成を試す",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "time": "21:45",
+      "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl",
+      "rev": 1,
+      "score": 5,
+      "note": "",
+      "keep": [],
+      "change": [],
+      "idea": "順位と理由が同じ行にある構成を保ち、題材だけ変える",
+      "appliedAt": "2026-12-31T15:03:57+09:00"
+    }
+  ]
+}
