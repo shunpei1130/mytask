@@ -13,5 +13,10 @@
     ],
     "sentAt": "2026-12-31T09:06:03+09:00",
     "receivedConfirmed": true
-  }
+  },
+  "afternoon": {
+    "startedAt": "2026-12-31T15:00:09+09:00",
+    "target": "2027-01-01"
+  },
+  "updatedAt": "2026-12-31T15:00:09+09:00"
 }
