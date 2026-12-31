@@ -4,7 +4,7 @@ import { SOURCES, lookup, rate, compare, postURL } from './metrics.mjs'
 import { evaluate, nextPlan, currentPlan } from './decisions.mjs'
 import { measurements } from './review-history.mjs'
 import { $, el, button, tag, meta, external, empty, intro, meter, header, fmtDate, when, alertBox, option } from './ui.mjs'
-import { health, freshness, planRows, pcNotice } from './status.mjs'
+import { health, freshness, planRows, pcNotice, bookingAlerts } from './status.mjs'
 
 const number = v=>v==null?'未取得':v.toLocaleString('ja-JP',{maximumFractionDigits:2})
 const percent = v=>v==null?'未取得':number(v)+'%'
@@ -130,7 +130,8 @@ export function plan(data) {
 function renderPlan(data) {
   const {day,calendar,names}=data
   const nextDay=offset(day,1)
-  const t=data.showPlan || (data.todayPlan && !data.plan && day>=jst()?day:nextDay)
+  const t=data.showPlan || (day===jst() && bookingAlerts(data).some(a=>a.day===day) ? day :
+    data.todayPlan && !data.plan && day>=jst()?day:nextDay)
   const plan=t===day?data.todayPlan:data.plan
   const failed=t===day?data.todayPlanFailed:data.planFailed
   const panel=$('panel')
@@ -177,6 +178,15 @@ function renderPlan(data) {
 export function alerts(data) {
   const area=$('alerts')
   area.replaceChildren()
+  for(const item of bookingAlerts(data)){
+    const show=button('枠を確認','small',()=>{
+      data.showPlan=item.day
+      $('views').querySelector('[data-view="plan"]').click()
+      $('views').scrollIntoView({block:'start'})
+    })
+    show.setAttribute('aria-label',fmtDate(item.day)+'の制作と予約を確認')
+    area.append(alertBox(item.title,item.detail,el('div','tools',show)))
+  }
   const grouped=new Map()
   function add(issue){
     if(!issue?.owner || issue.resolvedAt || !issue.reason || !issue.next) return
@@ -185,8 +195,17 @@ export function alerts(data) {
     grouped.get(key).add(issue.target||'運用')
   }
   for(const it of data.openIssues||[])add(it)
-  for(const p of [data.todayPlan,data.plan])for(const row of p?.slots||[])if(row.pause)add({...row.pause,target:fmtDate(p.day)+' '+data.names[row.account]+' '+row.time})
+  const hasSummary=grouped.size>0
   for(const [label,targets] of grouped) area.append(alertBox('要対応　'+[...targets].join('・'),label))
+  grouped.clear()
+  for(const p of [data.todayPlan,data.plan])for(const row of p?.slots||[])if(row.pause)add({...row.pause,target:fmtDate(p.day)+' '+data.names[row.account]+' '+row.time})
+  if(grouped.size){
+    const total=[...grouped.values()].reduce((n,g)=>n+g.size,0)
+    const details=el('details','period',el('summary','','枠ごとの要対応　'+total+'枠'))
+    details.open=!hasSummary || total<=3
+    for(const [label,targets] of grouped)details.append(alertBox([...targets].join('・'),label))
+    area.append(details)
+  }
   if(data.day===jst() && Date.now()>=Date.parse(data.day+'T09:00:00+09:00')){
     const pc=pcNotice(data.day,data.calendar,data.planFailed?undefined:data.plan)
     if(pc)area.append(alertBox(pc.verify?'ダチルの進捗を確認中':pc.reason,pc.verify?pc.reason:pc.next))
@@ -199,7 +218,7 @@ export function alerts(data) {
     if(morning?.state==='sent')times.push('朝の案内　送信済み '+when(morning.sentAt))
     if(morning?.state==='sending')times.push('朝の案内　送信結果を確認中')
     if(afternoon?.startedAt)times.push('午後の処理　'+when(afternoon.startedAt)+' 開始')
-    if(afternoon?.finishedAt)times.push(when(afternoon.finishedAt)+' 終了')
+    if(afternoon?.finishedAt)times.push(when(afternoon.finishedAt)+(afternoon.state==='paused'||afternoon.paused>0?' 一部保留':' 処理終了'))
     if(times.length)area.append(el('div','tags run-times',...times.map(t=>tag(t))))
   }
   if (typeof summary==='string')area.append(el('p','fine',when(updatedAt)+'　'+summary))

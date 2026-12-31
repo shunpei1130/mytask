@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { freshness, health, validate, planRows } from '../docs/status.mjs'
+import { freshness, health, validate, planRows, bookingStatus, bookingAlerts } from '../docs/status.mjs'
 
 const day='2026-12-28', tomorrow='2026-12-29'
 const ts=(d,h)=>d+'T'+h+':00+09:00'
@@ -61,4 +61,55 @@ test('Distinguish an unknown send result from a pending response or missing move
   assert.equal(freshness({...row,stage:'filed'},tomorrow,now),null)
   assert.equal(freshness({...row,pause:{}},tomorrow,now),null)
   assert.match(freshness({...row,stage:'creating'},day,now),/予定時刻/)
+})
+
+const jan='2027-01-01', dec='2026-12-31'
+const cal={slots:slots.map((s,i)=>({...s,account:i<2?'dachill_club':s.account,slot:i%2?'02':'01',
+  time:i===2?'08:00':s.time,name:i===2?'遠征モビー':s.account})),exempt:[]}
+const planFor=(d,stage)=>({day:d,slots:cal.slots.map(s=>({...s,stage}))})
+test('A completed job with unfinished reservations stays visible across midnight JST',()=>{
+  const plan=planFor(jan,'planned')
+  for(const [i,r] of plan.slots.entries()){
+    if(i<2)r.stage='pending'
+    else {r.pause={owner:true};if(i<4)r.stage='creating'}
+  }
+  const run={afternoon:{finishedAt:ts(dec,'16:39'),state:'paused'}}
+  const old={calendar:cal,day:dec,run,plan,todayPlan:planFor(dec,'filed')}
+  const [warning]=bookingAlerts(old,ts(dec,'16:40'))
+  assert.match(warning.title,/明日の予約確認 0\/16枠.*保留 14枠/)
+  assert.equal(bookingAlerts(old,ts(jan,'00:00')).length,0)
+  const today={calendar:cal,day:jan,todayPlan:plan}
+  const [gap]=bookingAlerts(today,ts(jan,'04:12'))
+  assert.match(gap.title,/今日の予約確認 0\/16枠/)
+  assert.match(gap.detail,/08:00の遠征モビー.*14枠.*PC開始待ち 2枠/)
+  assert.match(bookingAlerts(today,ts(jan,'08:00'))[0].detail,/過ぎた1枠は照合のみ/)
+  assert.equal(bookingAlerts({...today,todayPlan:planFor(jan,'confirmed')},ts(jan,'05:00')).length,0)
+})
+test('Send claims, ID confirmation and published posts stay separate; past times never become next',()=>{
+  const p=planFor(jan,'filed')
+  for(const [i,stage] of ['confirmed','published','sending','sent','ready','ready'].entries())p.slots[i].stage=stage
+  p.slots[4].claim='already-held'
+  const now=ts(jan,'11:00')
+  const s=bookingStatus(cal,jan,p,now)
+  assert.deepEqual([s.confirmed,s.published,s.waiting,s.ready,s.elapsed,s.next.time],[12,1,3,1,2,'19:00'])
+  const [alert]=bookingAlerts({calendar:cal,day:jan,todayPlan:p},now)
+  assert.match(alert.detail,/再送しません/)
+  assert.equal(bookingStatus(cal,jan,p,ts(jan,'23:50')).next,null)
+})
+test('Missing, failed, mismatched and duplicate data are not proof of a booking or a vacancy',()=>{
+  const now=ts(jan,'07:00')
+  const data={day:jan,calendar:cal,todayPlanFailed:true}
+  assert.match(bookingAlerts(data,now)[0].title,/照合できません/)
+  assert.equal(bookingStatus(cal,jan,null,now).unknown,16)
+  assert.equal(bookingStatus(cal,jan,planFor(dec,'filed'),now).unknown,16)
+  const p=planFor(jan,'filed')
+  p.slots.push({...p.slots[1]})
+  p.slots[3].slot='01'
+  assert.equal(bookingStatus(cal,jan,p,now).unknown,2)
+  const checked=validate({calendar:cal,day:jan,todayPlan:p})
+  assert.equal(checked.todayPlanFailed,true)
+  assert.equal(checked.todayPlan.slots.length,14)
+  assert.equal(bookingStatus(calendar,tomorrow,null,ts(day,'16:00')).confirmed,2)
+  assert.equal(bookingAlerts({calendar:cal,day:jan,todayPlan:planFor(jan,'filed'),
+    plan:planFor('2027-01-02','pending'),run:{afternoon:{startedAt:ts(jan,'15:02')}}},ts(jan,'15:20')).length,0)
 })

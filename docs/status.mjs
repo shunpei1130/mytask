@@ -35,7 +35,8 @@ export function validate(data) {
     const doc=data[key]
     if(!doc)continue
     if(!Array.isArray(doc.slots)){data[key]=null;data[key+'Failed']=true;continue}
-    const slots=doc.slots.filter(r=>unique(doc.slots,r) && Object.hasOwn(STAGES,r.stage))
+    const slots=doc.slots.filter(r=>unique(doc.slots,r) && Object.hasOwn(STAGES,r.stage)
+      && calendar.slots.some(s=>slotId(s)===slotId(r) && r.slot===s.slot))
     if(slots.length!==doc.slots.length)data[key+'Failed']=true
     data[key]={...doc,slots}
   }
@@ -50,6 +51,65 @@ export function planRows(calendar,day,plan) {
     if(advance.verifiedStage!=='filed')return item
     return {...s,...item,advance:true,stage:item?.stage==='published'?'published':'filed',title:advance.title}
   }).filter(Boolean)
+}
+
+// The calendar is the denominator. Never infer a vacancy from a missing record.
+// This reports what is known and cannot grant permission to send or resend.
+export function bookingStatus(calendar,day,plan,now=Date.now()) {
+  const valid=plan?.day===day && Array.isArray(plan.slots)
+  const rows=valid?plan.slots:[]
+  const result={day,total:calendar.slots.length,confirmed:0,published:0,unverified:0,
+    preparing:0,pc:0,ready:0,waiting:0,paused:0,unknown:0,elapsed:0,next:null}
+  for(const s of [...calendar.slots].sort((a,b)=>a.time.localeCompare(b.time))) {
+    const matches=rows.filter(r=>r && slotId(s)===slotId(r))
+    const r=matches.length===1?matches[0]:null
+    const advance=calendar.exempt.some(x=>x.day===day && slotId(x)===slotId(s) && x.verifiedStage==='filed')
+    const stage=r && r.slot===s.slot && Object.hasOwn(STAGES,r.stage)?r.stage:null
+    if(advance || ['confirmed','filed','published'].includes(stage)){
+      result.confirmed++
+      if(stage==='published')result.published++
+      continue
+    }
+    result.unverified++
+    if(!stage)result.unknown++
+    else if(r.claim || ['sending','sent'].includes(stage))result.waiting++
+    else if(stage==='ready')result.ready++
+    else if(s.account==='dachill_club' && stage==='pending' && !r.version)result.pc++
+    else result.preparing++
+    if(r?.pause && !r.pause.resolvedAt)result.paused++
+    if(time(day,s.time)<=+new Date(now))result.elapsed++
+    else if(!result.next)result.next={time:s.time,name:s.name||s.account}
+  }
+  return result
+}
+
+export function bookingAlerts(data,now=Date.now()){
+  const {day,calendar,run}=data
+  if(day!==jst(now) || day<'2026-12-29')return []
+  const out=[]
+  const report=(target,plan,failed,label)=>{
+    if(failed || (plan && (plan.day!==target || !Array.isArray(plan.slots)))){
+      out.push({day:target,title:label+'の予約記録を照合できません',detail:'未確認の枠は、空きと判断せずに再照合してください。'})
+      return
+    }
+    const s=bookingStatus(calendar,target,plan,now)
+    if(!s.unverified)return
+    const parts=[]
+    if(s.next)parts.push('次の未確認枠は'+s.next.time+'の'+s.next.name+'です。')
+    if(s.elapsed)parts.push('時刻を過ぎた'+s.elapsed+'枠は照合のみです。')
+    const counts=[['preparing','準備・制作・検品中'],['pc','PC開始待ち'],['ready','依頼前'],['waiting','送信・返信の照合待ち'],['unknown','記録未確認']]
+      .filter(([key])=>s[key]).map(([key,name])=>name+' '+s[key]+'枠')
+    parts.push(counts.join('、')+'。')
+    if(s.waiting)parts.push('送信・返信の照合待ちは再送しません。')
+    out.push({day:target,title:label+'の予約確認 '+s.confirmed+'/'+s.total+'枠'+(s.paused?'　保留 '+s.paused+'枠':''),detail:parts.join('')})
+  }
+  report(day,data.todayPlan,data.todayPlanFailed,'今日')
+  const a=run?.afternoon
+  const next=offset(day,1)
+  if(a?.finishedAt || a?.state==='paused' || data.plan?.slots?.some(r=>r?.pause && !r.pause.resolvedAt)
+    || (+new Date(now)>=time(day,'15:30') && a?.startedAt && +new Date(now)-Date.parse(a.startedAt)>=120*MIN))
+    report(next,data.plan,data.planFailed,'明日')
+  return out
 }
 // The reminder is independent of today's reviews and never authorizes a booking.
 export function pcNotice(day,calendar,plan) {
