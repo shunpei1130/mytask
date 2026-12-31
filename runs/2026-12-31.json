@@ -16,7 +16,45 @@
   },
   "afternoon": {
     "startedAt": "2026-12-31T15:00:09+09:00",
-    "target": "2027-01-01"
+    "target": "2027-01-01",
+    "finishedAt": "2026-12-31T16:39:42+09:00",
+    "state": "paused",
+    "expected": 16,
+    "reviewRegistered": 14,
+    "imported": 28,
+    "byDay": {
+      "2026-12-30": 14,
+      "2026-12-31": 14
+    },
+    "unscored": 0,
+    "unconfirmed": 0,
+    "missing": 2,
+    "missingInWindow": 3,
+    "remainingChanges": 0,
+    "metricsRequest": {
+      "state": "blocked",
+      "reason": "保存申請の確認中で受付停止。未送信。"
+    },
+    "metricsAdded": 0,
+    "metricsAccounts": 0,
+    "priorPostCount": 152,
+    "priorExcluded": 2,
+    "planned": 14,
+    "creating": 2,
+    "created": 0,
+    "checked": 0,
+    "ready": 0,
+    "sending": 0,
+    "sent": 0,
+    "confirmed": 0,
+    "filed": 0,
+    "published": 0,
+    "advanceFiled": 0,
+    "windowsPending": 2,
+    "paused": 14,
+    "registered": 0,
+    "next": "制作画面の確認後、シゲルは依頼済みの原稿を照合。他は台本から。受付再開後に履歴と未来枠の空きを照合。"
   },
-  "updatedAt": "2026-12-31T15:00:09+09:00"
+  "updatedAt": "2026-12-31T16:39:42+09:00",
+  "summary": "12月30日・31日の評価各14件を反映。1月1日16枠中、クラウド14本を企画、うちシゲル2本は執筆依頼済み。制作画面の確認待ち。ダチル2本はPC待ち。完成・検品合格・予約依頼・予約確認・04移動・公開確認は各0。受付停止で当日実績未取得。"
 }
