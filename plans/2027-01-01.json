@@ -1,7 +1,7 @@
 {
   "day": "2027-01-01",
   "scheduledFor": "2026-12-31",
-  "updatedAt": "2027-01-01T14:46:29+09:00",
+  "updatedAt": "2027-01-01T10:11:26.086Z",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -85,7 +85,7 @@
       "environment": "windows",
       "input": "前日同枠の作品登録なし",
       "stage": "creating",
-      "updatedAt": "2027-01-01T14:44:57+09:00",
+      "updatedAt": "2027-01-01T10:11:26.071Z",
       "studioCheck": {
         "slot": "2027-01-01/dachill_club/11:00",
         "result": "empty",
@@ -93,9 +93,9 @@
       },
       "startedAt": "2027-01-01T14:42:17+09:00",
       "pause": {
-        "reason": "時刻を過ぎたため投稿対象外",
-        "next": "本人指定で制作のみ。振替・再依頼なし",
-        "owner": false
+        "owner": false,
+        "reason": "予定時刻を経過。PCで制作・映像と音声の検査を完了",
+        "next": "制作のみ。予約・振替・再依頼なし"
       }
     },
     {
@@ -355,13 +355,18 @@
       "environment": "windows",
       "input": "前日同枠の作品登録なし",
       "stage": "creating",
-      "updatedAt": "2027-01-01T14:44:57+09:00",
+      "updatedAt": "2027-01-01T10:11:26.086Z",
       "studioCheck": {
         "slot": "2027-01-01/dachill_club/19:00",
         "result": "empty",
         "reportedAt": "2027-01-01T07:00:00+09:00"
       },
-      "startedAt": "2027-01-01T14:42:17+09:00"
+      "startedAt": "2027-01-01T14:42:17+09:00",
+      "pause": {
+        "owner": false,
+        "reason": "予定時刻を経過。PCで制作・映像と音声の検査を完了",
+        "next": "制作のみ。予約・振替・再依頼なし"
+      }
     },
     {
       "series": "推しに手紙が届くまで",
