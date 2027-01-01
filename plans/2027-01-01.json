@@ -1,7 +1,7 @@
 {
   "day": "2027-01-01",
   "scheduledFor": "2026-12-31",
-  "updatedAt": "2027-01-01T14:44:57+09:00",
+  "updatedAt": "2027-01-01T14:46:29+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -250,7 +250,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1iNAuX8Wyi6R5H40dvTXgOriYaAERA4M5",
@@ -264,8 +264,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。配置の事前確認済み。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/chokan_uranai/17:30",
@@ -285,7 +285,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12MbStba6Y0d5rRS5U2dNqSI4G-jz7P-d",
@@ -299,8 +299,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。配置の事前確認済み。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/mobby_oshi/18:00",
@@ -320,7 +320,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1RXT55RlC0buD3zz3jwBsZYTMupTj5MH2",
@@ -334,8 +334,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。予約枠の空きも未確認。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/matsuru_mobby/18:30",
@@ -375,7 +375,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:12rAn91BYUkD88UTjdr9wVu9zQJQWQRNq",
@@ -389,8 +389,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。予約枠の空きも未確認。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/oshiponte/19:30",
@@ -410,7 +410,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1igPCWSm5f_rhz1ItFmFQ8LgNTmHSTxwK",
@@ -424,8 +424,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/mobbyofficial/20:00",
@@ -445,7 +445,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "creating",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1SWStVUbsUt6i7FII8_VICz_5aCLOam4R",
@@ -459,8 +459,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。執筆依頼済み、回答と初見確認は未照合。",
-        "next": "再送せず既存稿を確認後、Taskで初見確認。"
+        "reason": "指定の台本制作画面がサインアウト中。配置の事前確認済み。",
+        "next": "既存の夜稿を再送せずTaskで確認。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/shigeru_oshi/20:30",
@@ -480,7 +480,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:19Qa-ctReh0LQ1PsGDuff5F1v2EzAtd99",
@@ -494,8 +494,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。予約枠の空きも未確認。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/matsuru_mobby_kun/21:00",
@@ -515,7 +515,7 @@
       "environment": "cloud",
       "input": "評価あり",
       "stage": "planned",
-      "updatedAt": "2026-12-31T16:38:01+09:00",
+      "updatedAt": "2027-01-01T14:46:29+09:00",
       "reviewSource": {
         "day": "2026-12-31",
         "version": "drive:1AURMmwyqSO4DYR83KCFy6kBhqg5LSrrl",
@@ -529,8 +529,8 @@
       "keep": "正式枠・形式と視聴者自身が答えられる結末",
       "pause": {
         "owner": true,
-        "reason": "台本制作画面で本人確認が必要。台本未依頼。",
-        "next": "既存履歴と作業先を照合後、Taskで台本を仕上げる。"
+        "reason": "指定の台本制作画面がサインアウト中。配置の事前確認済み。",
+        "next": "再ログイン後に履歴を照合し、未依頼ならTaskで執筆。検品後に空きを再確認。"
       },
       "studioCheck": {
         "slot": "2027-01-01/chokan_uranai/21:45",
