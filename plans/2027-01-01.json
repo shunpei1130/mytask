@@ -1,7 +1,7 @@
 {
   "day": "2027-01-01",
   "scheduledFor": "2026-12-31",
-  "updatedAt": "2027-01-01T14:42:17+09:00",
+  "updatedAt": "2027-01-01T14:44:57+09:00",
   "slots": [
     {
       "series": "遠征前の最終チェック",
@@ -75,9 +75,9 @@
     },
     {
       "series": "30秒でドパガキ昔話",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "鼻 第1話 短くなったのに笑われた",
+      "opening": "鼻を短くしたら、もっと笑われた。",
+      "experiment": "登場する鏡を0.5秒で下げ、本人と後ろの人の表情を同時に見せる",
       "goal": "コメント",
       "account": "dachill_club",
       "time": "11:00",
@@ -85,7 +85,7 @@
       "environment": "windows",
       "input": "前日同枠の作品登録なし",
       "stage": "creating",
-      "updatedAt": "2027-01-01T14:42:17+09:00",
+      "updatedAt": "2027-01-01T14:44:57+09:00",
       "studioCheck": {
         "slot": "2027-01-01/dachill_club/11:00",
         "result": "empty",
@@ -345,9 +345,9 @@
     },
     {
       "series": "ドパガキ昔話｜主人公の言い分",
-      "title": "",
-      "opening": "",
-      "experiment": "",
+      "title": "ごん狐 第1話 栗をくれたのは誰",
+      "opening": "ぼくの栗、神様がくれたって？",
+      "experiment": "栗が前足を離れ、ごんの視線が追うまでを冒頭0.5秒に収める",
       "goal": "コメント",
       "account": "dachill_club",
       "time": "19:00",
@@ -355,7 +355,7 @@
       "environment": "windows",
       "input": "前日同枠の作品登録なし",
       "stage": "creating",
-      "updatedAt": "2027-01-01T14:42:17+09:00",
+      "updatedAt": "2027-01-01T14:44:57+09:00",
       "studioCheck": {
         "slot": "2027-01-01/dachill_club/19:00",
         "result": "empty",
