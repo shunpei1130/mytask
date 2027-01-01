@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:48:52+09:00",
+  "updatedAt": "2027-01-02T05:51:56+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -338,8 +338,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sent",
-      "updatedAt": "2027-01-02T05:43:59+09:00",
+      "stage": "filed",
+      "updatedAt": "2027-01-02T05:51:56+09:00",
       "title": "もしも推しのライブの余韻が駅で量れたら",
       "opening": "改札で余韻が重すぎると鳴る",
       "answer": "軽くするため友達に感想を話すと二人の目盛りが増え、結局一駅歩く",
