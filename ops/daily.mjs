@@ -1,7 +1,7 @@
 // Daily operations are invoked by the existing jobs. No scheduler or credentials here.
 import { FIRST_DAY, HOME, STAGES, driveLink, expected, filled, isDay, isExempt, jst, offset, publicText, slotId, workId } from '../docs/core.mjs'
 import { instant, observations, validatePost } from '../docs/metrics.mjs'
-import { pcNotice } from '../docs/status.mjs'
+import { pcNotice, bookingStatus } from '../docs/status.mjs'
 import { evidence as reviewEvidence } from './evidence.mjs'
 
 function check(test,reason) { if(!test)throw Error(reason) }
@@ -249,7 +249,21 @@ export function appendBatch(day,previous,rows,calendar,now=new Date().toISOStrin
   doc.batch={...doc.batch,finishedAt:now,added:resumed+appended,excluded:issues.length}
   return {doc,appended,issues}
 }
-export function morning(day,cal,review,attention=[],status='unknown',nextPlan) {
+export function bookingLine(day,cal,plan,now=Date.now()) {
+  check(isDay(day),'対象日を確認')
+  const s=bookingStatus(validateCalendar(cal),day,plan,now)
+  if(!Array.isArray(plan?.slots) || plan.day!==day || plan.slots.length!==s.total || s.unknown)
+    return '予約状況は集計できませんでした。各枠の記録を確認してください。'
+  const parts=['予約確認 '+s.confirmed+'/'+s.total+'枠。']
+  if(s.studio.empty)parts.push('Studioで確認した時点では'+s.studio.empty+'枠が空きでした。')
+  if(s.studio.unavailable)parts.push(s.studio.unavailable+'枠はStudioで確認できませんでした。')
+  if(s.next)parts.push('次の未確認枠は'+s.next.time+'の'+String(s.next.name).replace(/[\r\n]/g,' ')+'です。')
+  if(s.elapsed)parts.push('予定時刻を過ぎた'+s.elapsed+'枠は照合のみです。')
+  if(s.waiting)parts.push('送信・返信の確認待ち'+s.waiting+'枠は再送しません。')
+  if(s.pc)parts.push('当日分のPC開始待ちは'+s.pc+'枠です。')
+  return parts.join('')
+}
+export function morning(day,cal,review,attention=[],status='unknown',nextPlan,todayPlan,now=Date.now()) {
   check(isDay(day),'対象日を確認')
   const total=expected(validateCalendar(cal),day).length
   const list=review?.day===day?review.entries.filter(r=>!isExempt(cal,day,r)):[]
@@ -257,7 +271,7 @@ export function morning(day,cal,review,attention=[],status='unknown',nextPlan) {
   const link=HOME+'?date='+day
   const subject='【mytask】'+day
   const pc=pcNotice(day,cal,nextPlan)
-  const body=[link,'',...new Set(owners.map(o=>'要対応　'+o.target+'　'+o.reason+'　'+o.next)),
+  const body=[link,bookingLine(day,cal,todayPlan,now),'',...new Set(owners.map(o=>'要対応　'+o.target+'　'+o.reason+'　'+o.next)),
     ...(pc?[pc.reason+(pc.next?' '+pc.next:'')]:[]),
     review?.day===day?'レビュー '+list.length+' / '+total+'本　入力済み '+list.filter(filled).length+'本':'当日のレビューは取得できませんでした。',
     '作品名から開き、本人ログイン後に1〜5点かメモを入力できます。採点は任意です。','15時に直近7日間の変更を反映します。'].join('\n')

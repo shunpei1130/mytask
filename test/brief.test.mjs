@@ -3,13 +3,53 @@ import assert from 'node:assert/strict'
 import {brief,wanted} from '../ops/brief.mjs'
 import {slotId} from '../docs/core.mjs'
 import {pcNotice} from '../docs/status.mjs'
-import {morning} from '../ops/daily.mjs'
+import {morning,bookingLine} from '../ops/daily.mjs'
+import {checkBooking} from '../ops/check-booking.mjs'
 const day='2026-12-29',before='2026-12-28'
 const slots=Array.from({length:16},(_,i)=>({account:i<2?'dachill_club':'team_'+Math.floor(i/2),slot:i%2?'02':'01',time:i%2?'19:00':'11:00',series:['枠']}))
 const calendar={slots,exempt:[[day,0],[day,1],['2026-12-30',0]].map(([day,i])=>({day,...slots[i]}))}
 const review={...slots[2],title:'原稿',goal:'保存',series:'枠',folder:'testfolder',version:'drive:testfolder',
   media:'https://drive.google.com/drive/folders/testfolder',rev:1,score:4,note:'評価メモ',keep:[],change:[],updatedAt:day+'T08:14:00+09:00'}
 const owner={owner:true,target:'本人',reason:'確認',next:'ログイン'}
+const today='2027-01-01',now=today+'T09:01:23+09:00'
+function mixedChecks(){
+  const doc={day:today,slots:slots.map((s,i)=>({...s,stage:i<2?'pending':'planned',
+    studioCheck:{slot:today+'/'+slotId(s),reportedAt:today+'T06:58:22+09:00',result:i<6?'unavailable':'empty'}}))}
+  return doc
+}
+
+test('朝の集計とメールは同じ行を使い、空き10・確認不能6の取り違えを拒否',async()=>{
+  const plan=mixedChecks()
+  const line=bookingLine(today,calendar,plan,now)
+  assert.match(line,/予約確認 0\/16枠。.*10枠が空きでした。6枠はStudioで確認できませんでした/)
+  const m=morning(today,calendar,null,[],'verified_absent',null,plan,now)
+  assert.equal(m.body.split('\n')[1],line)
+  assert.doesNotThrow(()=>checkBooking(m.body.replaceAll('\n','\r\n'),today,line))
+  for(const b of [m.body.replace('10枠','11枠').replace('6枠は','5枠は'),
+    m.body.replace('予約確認 0','予約確認 1'),m.body.replace(today,'2027-01-02'),
+    m.body+'\n空き確認11枠、照合できず5枠。',m.body+'\n'+line]){
+    assert.throws(()=>checkBooking(b,today,line))
+  }
+  const snapshot=await brief('morning',today,make({['plans/'+today+'.json']:plan}))
+  assert.equal(snapshot.bookingLine,bookingLine(today,calendar,plan))
+})
+
+test('照合後に依頼した枠や予約が成立した枠を空きに含めない',()=>{
+  const plan=mixedChecks()
+  for(const [i,stage] of ['sending','sent','confirmed','filed','published'].entries())plan.slots[6+i].stage=stage
+  const line=bookingLine(today,calendar,plan,now)
+  assert.match(line,/予約確認 3\/16枠。.*5枠が空きでした。6枠はStudioで確認できませんでした。.*確認待ち2枠/)
+  assert.match(bookingLine(today,calendar,plan,today+'T20:00:00+09:00'),/過ぎた13枠は照合のみ/)
+})
+
+test('欠損や重複は空き件数を推定せず集計不能と知らせる',()=>{
+  const plan=mixedChecks()
+  const repeated=structuredClone(plan)
+  repeated.slots[1]=repeated.slots[0]
+  for(const v of [null,undefined,repeated,{day:before,slots:plan.slots},{...plan,slots:plan.slots.slice(1)}]){
+    assert.equal(bookingLine(today,calendar,v,now),'予約状況は集計できませんでした。各枠の記録を確認してください。')
+  }
+})
 const make=(extra={},bad=[])=>async name=>{
   if(bad.includes(name))throw Error('unavailable')
   return ({'calendar.json':calendar,'tasks.json':{items:[{status:'完了',title:'済'},{status:'対応待ち',title:'作業',next:'確認'}]},

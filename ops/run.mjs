@@ -10,7 +10,7 @@ import {evidence} from './evidence.mjs'
 import {allowedPath,isDay,jst,offset,FIRST_DAY} from '../docs/core.mjs'
 import {compareReviews,applyReviews,startPlan,advance,register,appendBatch,morning} from './daily.mjs'
 
-export async function loadData(dir,day) {
+export async function loadData(dir,day,mode) {
   if(!isDay(day))throw Error('対象日を確認')
   const get=async path=>{
     if(!allowedPath(path)) throw Error('ファイル不一致')
@@ -27,6 +27,7 @@ export async function loadData(dir,day) {
     }catch{input.unavailable.push(d)}
   }
   input.plan=await get('plans/'+offset(day,1)+'.json')
+  if(mode==='morning')input.todayPlan=await get('plans/'+day+'.json')
   input.metricDocs=await Promise.all(metricDays(day).map(d=>get('metrics/'+d+'.json')))
   input.metrics=input.metricDocs[0]
   input.at15=await readCutoff(dir,day)
@@ -47,11 +48,11 @@ const commands={
   transition:x=>advance(x.plan,x.calendar,x.event),
   batch:x=>appendBatch(x.day,x.metrics,x.posts,x.calendar),
   register:x=>register(x.day,x.calendar,x.reviews?.[x.day],x.verified),
-  morning:x=>morning(x.day,x.calendar,x.reviews?.[x.day],x.attention,x.delivery,x.plan)
+  morning:x=>morning(x.day,x.calendar,x.reviews?.[x.day],x.attention,x.delivery,x.plan,x.todayPlan)
 }
 const [cmd='scan',dir,day=jst()]=process.argv.slice(2)
 if(!Object.hasOwn(commands,cmd))throw Error('動作を指定してください')
-const source=dir&&dir!=='-'?await loadData(dir,day):{}
+const source=dir&&dir!=='-'?await loadData(dir,day,cmd):{}
 const args=(dir&&dir!=='-'&&['scan','morning','evidence'].includes(cmd))?{}:await piped()
 const output=commands[cmd]({...source,...args})
 process.stdout.write(JSON.stringify(output,null,2)+'\n')
