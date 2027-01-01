@@ -47,8 +47,11 @@
       "missingRegistration": 3
     },
     "metrics": {
-      "added": 0,
-      "waiting": true
+      "added": 79,
+      "waiting": false,
+      "checkedAt": "2027-01-01T23:02:52+09:00",
+      "accounts": 8,
+      "excluded": 0
     },
     "planned": 14,
     "pcPending": 2,
@@ -59,7 +62,40 @@
     "confirmed": 0,
     "filed": 0,
     "published": 0,
-    "next": "1月2日08:00 遠征。実績の回答と台本の受付履歴を再確認。"
+    "next": "1月2日08:00 遠征と写真4枠から、受付履歴・下書きを突合。未依頼の台本だけを依頼し、検品・03照合・空き再確認後に予約。実績照会は履歴確認のみ。",
+    "expected": 16,
+    "reviewRegistered": 0,
+    "imported": 0,
+    "byDay": {},
+    "unscored": 0,
+    "unconfirmed": 16,
+    "missing": 0,
+    "missingInWindow": 3,
+    "remainingChanges": 0,
+    "metricsAdded": 79,
+    "metricsAccounts": 8,
+    "priorPostCount": 167,
+    "priorExcluded": 2,
+    "creating": 0,
+    "sending": 0,
+    "advanceFiled": 0,
+    "windowsPending": 2,
+    "paused": 14,
+    "registered": 0,
+    "studio": {
+      "empty": 14,
+      "unavailable": 2,
+      "pending": 0,
+      "checkedAt": "2027-01-01T23:02:52+09:00"
+    },
+    "firstUnconfirmed": {
+      "account": "mobby_oshi",
+      "time": "08:00",
+      "day": "2027-01-02"
+    },
+    "reason": "指定の台本連携が未接続。台本・予約とも今回の送信なし。",
+    "finishedAt": "2027-01-01T23:02:52+09:00"
   },
-  "updatedAt": "2027-01-01T22:54:55+09:00"
+  "updatedAt": "2027-01-01T23:02:52+09:00",
+  "summary": "1月2日16枠。クラウド企画14、PC待ち2。評価90件照合、追加0、1月1日分16枠未確認。実績8担当79件。空き14、照合不能2、未回答0。台本連携待ち。完成・検品・予約依頼・予約確認・04移動・公開確認は各0。"
 }
