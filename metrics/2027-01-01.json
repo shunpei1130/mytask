@@ -770,12 +770,7 @@
       "averageWatchSeconds": 3.38,
       "retention3": null,
       "averagePhotos": null,
-      "newFollowers": 0,
-      "workDay": "2026-12-28",
-      "time": "21:45",
-      "version": "163f85f1926859cc8c8c",
-      "series": "恋のタイプ別ランキング",
-      "goal": "コメント"
+      "newFollowers": 0
     },
     {
       "account": "chokan_uranai",
@@ -794,12 +789,7 @@
       "averageWatchSeconds": 4.38,
       "retention3": null,
       "averagePhotos": null,
-      "newFollowers": 0,
-      "workDay": "2026-12-28",
-      "time": "17:30",
-      "version": "e6c90adc1f31b175f2cd",
-      "series": "恋のタイプ診断",
-      "goal": "コメント"
+      "newFollowers": 0
     },
     {
       "account": "chokan_uranai",
@@ -818,12 +808,7 @@
       "averageWatchSeconds": 3.85,
       "retention3": null,
       "averagePhotos": null,
-      "newFollowers": 0,
-      "workDay": "2026-12-27",
-      "time": "21:45",
-      "version": "f4edc52f14fae6df9976",
-      "series": "恋のタイプ別ランキング",
-      "goal": "コメント"
+      "newFollowers": 0
     },
     {
       "account": "chokan_uranai",
@@ -842,12 +827,7 @@
       "averageWatchSeconds": 3.79,
       "retention3": null,
       "averagePhotos": null,
-      "newFollowers": 0,
-      "workDay": "2026-12-27",
-      "time": "17:30",
-      "version": "7cadf77ef94594157008",
-      "series": "恋のタイプ診断",
-      "goal": "コメント"
+      "newFollowers": 0
     },
     {
       "account": "chokan_uranai",
@@ -866,12 +846,7 @@
       "averageWatchSeconds": 4.14,
       "retention3": null,
       "averagePhotos": null,
-      "newFollowers": 0,
-      "workDay": "2026-12-26",
-      "time": "21:45",
-      "version": "264a38ff593ecc9c0ef7",
-      "series": "誕生日恋占い",
-      "goal": "保存"
+      "newFollowers": 0
     },
     {
       "account": "chokan_uranai",
@@ -1107,5 +1082,5 @@
     "added": 49,
     "excluded": 0
   },
-  "note": "5担当49件を受領。各計測区間の終了分を使用。残り3担当確認中。メロス3件を含む。祀るは10件中9件が0再生、全件公開設定、適格性は未確認。"
+  "note": "5担当49件。計測区間の終了分を使用。メロス3件含む。旧記録と同じ日時で公開IDが異なる場合は版の紐付けを保留。祀るは10件中9件が0再生、公開設定は全件「誰でも」、適格性未確認。残る3担当は回答待ち。"
 }
