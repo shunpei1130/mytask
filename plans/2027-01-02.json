@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T06:02:08+09:00",
+  "updatedAt": "2027-01-02T06:02:12+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -222,8 +222,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sending",
-      "updatedAt": "2027-01-02T06:02:08+09:00",
+      "stage": "sent",
+      "updatedAt": "2027-01-02T06:02:12+09:00",
       "title": "交換したトレカ、どれがまだ手元にある？",
       "opening": "交換した一枚が所持一覧に残っている",
       "answer": "試作で一枚を交換済みに移し、思い出は残して手持ちだけ一枚減らす",
