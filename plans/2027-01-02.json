@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:29:46+09:00",
+  "updatedAt": "2027-01-02T05:40:02+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -95,8 +95,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "planned",
-      "updatedAt": "2027-01-02T04:55:57+09:00",
+      "stage": "ready",
+      "updatedAt": "2027-01-02T05:39:55+09:00",
       "title": "好きな人の前でだけ自販機に詳しい",
       "opening": "売り切れのココアを前に二人が立つ",
       "answer": "次の自販機まで案内した子のポケットにも、同じココアが二本",
@@ -105,16 +105,12 @@
       "series": "今日のモビー",
       "goal": "コメント",
       "keep": "恋愛のしぐさ",
-      "pause": {
-        "reason": "Windows側の同一依頼で台本の結果待ち。再送禁止。",
-        "next": "共通台帳で元の依頼の完了を照合して制作。",
-        "owner": false
-      },
       "studioCheck": {
         "slot": "2027-01-02/mobbyofficial/12:00",
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "empty"
-      }
+      },
+      "version": "7d0459c473e457487486"
     },
     {
       "account": "shigeru_oshi",
@@ -149,8 +145,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "planned",
-      "updatedAt": "2027-01-02T04:55:57+09:00",
+      "stage": "ready",
+      "updatedAt": "2027-01-02T05:40:02+09:00",
       "title": "終演後、耳に残ったのは隣の声",
       "opening": "照明がついても隣の人が小さく数えている",
       "answer": "数えていたのはアンコールの回数ではなく、泣いた自分に渡すティッシュの枚数",
@@ -159,16 +155,12 @@
       "series": "推し活、ほんの一場面",
       "goal": "コメント",
       "keep": "一場面のオチ",
-      "pause": {
-        "reason": "Windows側の同一依頼で台本の結果待ち。再送禁止。",
-        "next": "共通台帳で元の依頼の完了を照合して制作。",
-        "owner": false
-      },
       "studioCheck": {
         "slot": "2027-01-02/matsuru_mobby_kun/13:00",
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "empty"
-      }
+      },
+      "version": "fac42cdb05829a3047e2"
     },
     {
       "account": "chokan_uranai",
