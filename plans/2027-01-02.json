@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:43:39+09:00",
+  "updatedAt": "2027-01-02T05:43:53+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -146,8 +146,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "ready",
-      "updatedAt": "2027-01-02T05:40:02+09:00",
+      "stage": "sending",
+      "updatedAt": "2027-01-02T05:43:53+09:00",
       "title": "終演後、耳に残ったのは隣の声",
       "opening": "照明がついても隣の人が小さく数えている",
       "answer": "数えていたのはアンコールの回数ではなく、泣いた自分に渡すティッシュの枚数",
@@ -161,7 +161,8 @@
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "empty"
       },
-      "version": "fac42cdb05829a3047e2"
+      "version": "fac42cdb05829a3047e2",
+      "claim": "2027-01-02/matsuru_mobby_kun/13:00/fac42cdb05829a3047e2"
     },
     {
       "account": "chokan_uranai",
@@ -337,8 +338,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "ready",
-      "updatedAt": "2027-01-02T05:41:07+09:00",
+      "stage": "sending",
+      "updatedAt": "2027-01-02T05:43:53+09:00",
       "title": "もしも推しのライブの余韻が駅で量れたら",
       "opening": "改札で余韻が重すぎると鳴る",
       "answer": "軽くするため友達に感想を話すと二人の目盛りが増え、結局一駅歩く",
@@ -352,7 +353,8 @@
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "empty"
       },
-      "version": "b919788333627145e801"
+      "version": "b919788333627145e801",
+      "claim": "2027-01-02/matsuru_mobby_kun/21:00/b919788333627145e801"
     },
     {
       "account": "chokan_uranai",
