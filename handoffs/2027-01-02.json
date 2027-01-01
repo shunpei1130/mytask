@@ -1,0 +1,81 @@
+{
+  "day": "2027-01-02",
+  "owner": "home",
+  "scope": "cloud",
+  "previousRun": "2027-01-01",
+  "previousFinishedAt": "2027-01-01T23:02:52+09:00",
+  "state": "claimed",
+  "slots": [
+    {
+      "account": "oshiponte",
+      "slot": "02",
+      "time": "19:30"
+    },
+    {
+      "account": "oshiponte",
+      "slot": "01",
+      "time": "11:30"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "slot": "02",
+      "time": "21:00"
+    },
+    {
+      "account": "matsuru_mobby_kun",
+      "slot": "01",
+      "time": "13:00"
+    },
+    {
+      "account": "chokan_uranai",
+      "slot": "02",
+      "time": "21:45"
+    },
+    {
+      "account": "chokan_uranai",
+      "slot": "01",
+      "time": "17:30"
+    },
+    {
+      "account": "matsuru_mobby",
+      "slot": "02",
+      "time": "18:30"
+    },
+    {
+      "account": "matsuru_mobby",
+      "slot": "01",
+      "time": "10:30"
+    },
+    {
+      "account": "shigeru_oshi",
+      "slot": "02",
+      "time": "20:30"
+    },
+    {
+      "account": "shigeru_oshi",
+      "slot": "01",
+      "time": "12:30"
+    },
+    {
+      "account": "mobby_oshi",
+      "slot": "02",
+      "time": "18:00"
+    },
+    {
+      "account": "mobby_oshi",
+      "slot": "01",
+      "time": "08:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "slot": "02",
+      "time": "20:00"
+    },
+    {
+      "account": "mobbyofficial",
+      "slot": "01",
+      "time": "12:00"
+    }
+  ],
+  "note": "本人承認による未送信14枠の再開担当。旧処理の再起動禁止。空き・予約成立は別途確認。"
+}
