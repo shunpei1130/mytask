@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:26:31+09:00",
+  "updatedAt": "2027-01-02T05:29:46+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -269,8 +269,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sent",
-      "updatedAt": "2027-01-02T05:21:30+09:00",
+      "stage": "filed",
+      "updatedAt": "2027-01-02T05:29:46+09:00",
       "title": "便箋の最後に一行しか残らなかったら",
       "opening": "最後の罫線でペンが止まる",
       "answer": "伝えたい場面を一つ選び、感謝の一文で結ぶ例を公式便箋で示す",
