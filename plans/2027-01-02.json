@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:21:58+09:00",
+  "updatedAt": "2027-01-02T05:26:20+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -71,8 +71,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sent",
-      "updatedAt": "2027-01-02T05:21:30+09:00",
+      "stage": "filed",
+      "updatedAt": "2027-01-02T05:26:20+09:00",
       "title": "推しがステージを降りる直前に拾ったもの",
       "opening": "暗転しかけた舞台で足が止まる",
       "answer": "落ちた銀テを拾い、届かなかった端の席へ渡してくれたお礼を架空の手紙にする",
