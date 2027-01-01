@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T05:43:53+09:00",
+  "updatedAt": "2027-01-02T05:43:59+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -146,8 +146,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sending",
-      "updatedAt": "2027-01-02T05:43:53+09:00",
+      "stage": "sent",
+      "updatedAt": "2027-01-02T05:43:59+09:00",
       "title": "終演後、耳に残ったのは隣の声",
       "opening": "照明がついても隣の人が小さく数えている",
       "answer": "数えていたのはアンコールの回数ではなく、泣いた自分に渡すティッシュの枚数",
@@ -338,8 +338,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "sending",
-      "updatedAt": "2027-01-02T05:43:53+09:00",
+      "stage": "sent",
+      "updatedAt": "2027-01-02T05:43:59+09:00",
       "title": "もしも推しのライブの余韻が駅で量れたら",
       "opening": "改札で余韻が重すぎると鳴る",
       "answer": "軽くするため友達に感想を話すと二人の目盛りが増え、結局一駅歩く",
