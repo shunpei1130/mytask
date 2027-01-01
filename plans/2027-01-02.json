@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T04:42:12+09:00",
+  "updatedAt": "2027-01-02T04:43:49+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -182,8 +182,8 @@
       "slot": "01",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "planned",
-      "updatedAt": "2027-01-01T23:02:31+09:00",
+      "stage": "checked",
+      "updatedAt": "2027-01-02T04:43:49+09:00",
       "title": "好きな人と写真を撮るなら？",
       "opening": "二人の間に一人ぶんの隙間。誘う？ 待つ？",
       "answer": "誘うか待つか、隣に行くかその場にいるかで、直球・場所取り・招待待ち・見守りの4タイプ",
@@ -193,15 +193,16 @@
       "goal": "コメント",
       "keep": "二択二問",
       "pause": {
-        "reason": "指定の台本連携が未接続。今回の送信なし。",
-        "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
-        "owner": false
+        "owner": false,
+        "reason": "写真2枚の検品完了。予約枠の空きが未確認。",
+        "next": "Studioの空き・未依頼を照合後に納品。"
       },
       "studioCheck": {
         "slot": "2027-01-02/chokan_uranai/17:30",
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "unavailable"
-      }
+      },
+      "version": "c311cd1ecda96d2a5fef"
     },
     {
       "account": "mobby_oshi",
