@@ -1,7 +1,17 @@
 {
   "day": "2027-01-01",
   "morning": {
-    "state": "sending",
-    "startedAt": "2027-01-01T09:00:05+09:00"
+    "state": "sent",
+    "startedAt": "2027-01-01T09:00:05+09:00",
+    "sentAt": "2027-01-01T09:01:23+09:00",
+    "expected": 16,
+    "registered": 0,
+    "ownerCount": 5,
+    "pcDay": "2027-01-02",
+    "pcTimes": [
+      "11:00",
+      "19:00"
+    ],
+    "receivedConfirmed": true
   }
 }
