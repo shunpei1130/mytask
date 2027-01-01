@@ -31,7 +31,11 @@
   },
   "afternoon": {
     "startedAt": "2027-01-01T22:46:16+09:00",
-    "target": "2027-01-02"
+    "target": "2027-01-02",
+    "metricsRequest": {
+      "state": "sending",
+      "startedAt": "2027-01-01T22:48:37+09:00"
+    }
   },
-  "updatedAt": "2027-01-01T22:46:16+09:00"
+  "updatedAt": "2027-01-01T22:48:37+09:00"
 }
