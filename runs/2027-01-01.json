@@ -36,7 +36,30 @@
       "state": "sent",
       "startedAt": "2027-01-01T22:48:37+09:00",
       "sentAt": "2027-01-01T22:49:24+09:00"
-    }
+    },
+    "state": "paused",
+    "review": {
+      "checkedAt": "2027-01-01T22:54:33+09:00",
+      "matched": 90,
+      "added": 0,
+      "unconfirmed": 16,
+      "unentered": 0,
+      "missingRegistration": 3
+    },
+    "metrics": {
+      "added": 0,
+      "waiting": true
+    },
+    "planned": 14,
+    "pcPending": 2,
+    "created": 0,
+    "checked": 0,
+    "ready": 0,
+    "sent": 0,
+    "confirmed": 0,
+    "filed": 0,
+    "published": 0,
+    "next": "1月2日08:00 遠征。実績の回答と台本の受付履歴を再確認。"
   },
-  "updatedAt": "2027-01-01T22:49:24+09:00"
+  "updatedAt": "2027-01-01T22:54:55+09:00"
 }
