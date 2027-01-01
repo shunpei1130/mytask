@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-01T22:52:41+09:00",
+  "updatedAt": "2027-01-01T22:57:53+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -32,7 +32,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "参戦した日、カレンダーでは何色？",
       "opening": "予定と参加済みが同じ色で並ぶ",
       "answer": "参加済みだけに足跡を付け、実際に行った日数を数える試作",
@@ -45,6 +45,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/matsuru_mobby/10:30",
+        "reportedAt": "2027-01-01T22:55:43+09:00",
+        "result": "empty"
       }
     },
     {
@@ -54,7 +59,12 @@
       "environment": "windows",
       "input": "未確認",
       "stage": "pending",
-      "updatedAt": "2027-01-01T22:49:28+09:00"
+      "updatedAt": "2027-01-01T22:57:53+09:00",
+      "studioCheck": {
+        "slot": "2027-01-02/dachill_club/11:00",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "empty"
+      }
     },
     {
       "account": "oshiponte",
@@ -107,7 +117,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "冬休み、クラスのグループ名を変えそうな順",
       "opening": "一晩で変わったクラス名と元に戻す指",
       "answer": "学校モビー全タイプを提案する子からそっと戻す子まで行動で順位づけ",
@@ -120,6 +130,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/shigeru_oshi/12:30",
+        "reportedAt": "2027-01-01T22:55:43+09:00",
+        "result": "empty"
       }
     },
     {
@@ -129,7 +144,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "終演後、耳に残ったのは隣の声",
       "opening": "照明がついても隣の人が小さく数えている",
       "answer": "数えていたのはアンコールの回数ではなく、泣いた自分に渡すティッシュの枚数",
@@ -142,6 +157,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/matsuru_mobby_kun/13:00",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "empty"
       }
     },
     {
@@ -151,7 +171,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "好きな人と写真を撮るなら？",
       "opening": "二人の間に一人ぶんの隙間。誘う？ 待つ？",
       "answer": "誘うか待つか、隣に行くかその場にいるかで、直球・場所取り・招待待ち・見守りの4タイプ",
@@ -164,6 +184,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/chokan_uranai/17:30",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "unavailable"
       }
     },
     {
@@ -195,7 +220,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "交換したトレカ、どれがまだ手元にある？",
       "opening": "交換した一枚が所持一覧に残っている",
       "answer": "試作で一枚を交換済みに移し、思い出は残して手持ちだけ一枚減らす",
@@ -208,6 +233,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/matsuru_mobby/18:30",
+        "reportedAt": "2027-01-01T22:55:43+09:00",
+        "result": "empty"
       }
     },
     {
@@ -217,7 +247,12 @@
       "environment": "windows",
       "input": "未確認",
       "stage": "pending",
-      "updatedAt": "2027-01-01T22:49:28+09:00"
+      "updatedAt": "2027-01-01T22:57:53+09:00",
+      "studioCheck": {
+        "slot": "2027-01-02/dachill_club/19:00",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "empty"
+      }
     },
     {
       "account": "oshiponte",
@@ -270,7 +305,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "冬休み明け、久々に友達を見つけたら",
       "opening": "廊下の両端で同時に気づく二人",
       "answer": "学校モビー別に走る・手を振る・隣に並ぶなど再会の行動を一覧にする",
@@ -283,6 +318,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/shigeru_oshi/20:30",
+        "reportedAt": "2027-01-01T22:55:43+09:00",
+        "result": "empty"
       }
     },
     {
@@ -292,7 +332,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "もしも推しのライブの余韻が駅で量れたら",
       "opening": "改札で余韻が重すぎると鳴る",
       "answer": "軽くするため友達に感想を話すと二人の目盛りが増え、結局一駅歩く",
@@ -305,6 +345,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/matsuru_mobby_kun/21:00",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "empty"
       }
     },
     {
@@ -314,7 +359,7 @@
       "environment": "cloud",
       "input": "未確認",
       "stage": "planned",
-      "updatedAt": "2027-01-01T22:52:41+09:00",
+      "updatedAt": "2027-01-01T22:57:53+09:00",
       "title": "好きな人との写真、撮り直しを頼める順",
       "opening": "半目の写真を見てもう一枚と言える？",
       "answer": "誘うか待つかと隣へ行くかで判別。創作順位は4位見守り、3位招待待ち、2位場所取り、1位直球。各行に行動理由を添える",
@@ -327,6 +372,11 @@
         "reason": "指定の台本連携が未接続。今回の送信なし。",
         "next": "受付履歴と下書きを突合し、未依頼分だけ台本を依頼する。",
         "owner": false
+      },
+      "studioCheck": {
+        "slot": "2027-01-02/chokan_uranai/21:45",
+        "reportedAt": "2027-01-01T22:57:30+09:00",
+        "result": "unavailable"
       }
     }
   ]
