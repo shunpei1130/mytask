@@ -1,7 +1,7 @@
 {
   "day": "2027-01-02",
   "scheduledFor": "2027-01-01",
-  "updatedAt": "2027-01-02T06:01:01+09:00",
+  "updatedAt": "2027-01-02T06:02:08+09:00",
   "slots": [
     {
       "account": "mobby_oshi",
@@ -222,8 +222,8 @@
       "slot": "02",
       "environment": "cloud",
       "input": "未確認",
-      "stage": "ready",
-      "updatedAt": "2027-01-02T06:01:01+09:00",
+      "stage": "sending",
+      "updatedAt": "2027-01-02T06:02:08+09:00",
       "title": "交換したトレカ、どれがまだ手元にある？",
       "opening": "交換した一枚が所持一覧に残っている",
       "answer": "試作で一枚を交換済みに移し、思い出は残して手持ちだけ一枚減らす",
@@ -237,7 +237,8 @@
         "reportedAt": "2027-01-01T23:02:31+09:00",
         "result": "empty"
       },
-      "version": "298389cadd3ee82ae68c"
+      "version": "298389cadd3ee82ae68c",
+      "claim": "2027-01-02/matsuru_mobby/18:30/298389cadd3ee82ae68c"
     },
     {
       "account": "dachill_club",
