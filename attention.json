@@ -38,7 +38,9 @@
       "target": "1月1日分のStudio確認（エンジニアモビー・Oshi-Ponte・祀る）",
       "owner": true,
       "reason": "Apple側で3担当の予約状況を確認できませんでした。",
-      "next": "MuseのApple側で、この3担当だけTikTok Studioに再ログインしてください。確認後、6枠の予約の有無を照合します。"
+      "next": "MuseのApple側で、この3担当だけTikTok Studioに再ログインしてください。確認後、6枠の予約の有無を照合します。",
+      "resolvedAt": "2027-01-01T23:02:21+09:00",
+      "resolution": "8担当のログインを確認。再認証不要。過去の予約成立は推定しない。"
     },
     {
       "target": "1月2日分の台本制作（クラウド14枠）",
