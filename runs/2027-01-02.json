@@ -18,9 +18,13 @@
     "startedAt": "2027-01-02T15:00:00+09:00",
     "target": "2027-01-03",
     "metricsRequest": {
-      "state": "sending",
-      "startedAt": "2027-01-02T15:03:46+09:00"
-    }
+      "state": "sent",
+      "startedAt": "2027-01-02T15:03:46+09:00",
+      "sentAt": "2027-01-02T15:04:19+09:00"
+    },
+    "imported": 0,
+    "unfilled": 10,
+    "unregistered": 6
   },
-  "updatedAt": "2027-01-02T15:03:46+09:00"
+  "updatedAt": "2027-01-02T15:04:19+09:00"
 }
