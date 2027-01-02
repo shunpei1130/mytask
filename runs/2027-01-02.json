@@ -24,7 +24,13 @@
     },
     "imported": 0,
     "unfilled": 10,
-    "unregistered": 6
+    "unregistered": 6,
+    "planned": 14,
+    "plannedAt": "2027-01-02T15:08:37+09:00",
+    "windowsPending": 2,
+    "scriptRequests": 0,
+    "driveMatches": 0,
+    "metricsStatus": "照会済み・集計中"
   },
-  "updatedAt": "2027-01-02T15:04:19+09:00"
+  "updatedAt": "2027-01-02T15:08:42+09:00"
 }
