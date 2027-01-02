@@ -30,7 +30,31 @@
     "windowsPending": 2,
     "scriptRequests": 0,
     "driveMatches": 0,
-    "metricsStatus": "照会済み・集計中"
+    "metricsStatus": "照会受付済み・本人確認による制限あり。計測結果待ち",
+    "state": "paused",
+    "finishedAt": "2027-01-02T15:13:50+09:00",
+    "reviewChanges": 0,
+    "unconfirmed": 6,
+    "missingReviewDays": [
+      "2027-01-01"
+    ],
+    "metricsAdded": 0,
+    "historicalPosts": 163,
+    "created": 0,
+    "checked": 0,
+    "ready": 0,
+    "requested": 0,
+    "confirmed": 0,
+    "filed": 0,
+    "published": 0,
+    "advance": 0,
+    "existingConfirmed": 0,
+    "registered": 0,
+    "unconfirmedSlots": 16,
+    "firstUnconfirmed": "2027-01-03 08:00 @mobby_oshi",
+    "reason": "台本連携が利用不可。予約状況は回答待ち。",
+    "next": "照会の返信と台本受付履歴を再照合し、遠征08:00と写真4枠から再開。ダチルはWindows開始待ち。"
   },
-  "updatedAt": "2027-01-02T15:08:42+09:00"
+  "updatedAt": "2027-01-02T15:13:50+09:00",
+  "summary": "1月3日分16枠。クラウド14枠は企画保存、Windows2枠は開始待ち。予約確認0。最初の未確認は08:00遠征。実績照会済み、回答待ち。"
 }
